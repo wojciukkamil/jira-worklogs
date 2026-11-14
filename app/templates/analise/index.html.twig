@@ -1,0 +1,732 @@
+{% extends 'layout/layout.html.twig' %}
+
+{% block content %}
+    <div class="wrapper">
+        <div class="main-panel">
+            {% include 'layout/header.html.twig' %}
+
+            <div class="container">
+                <div class="page-inner">
+
+                    <div id="envBanner" class="card text-white border-0 shadow">
+                        <div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-3 py-3">
+                            <div>
+                                <div class="text-uppercase small opacity-75">Aktywne środowisko</div>
+                                <div id="envName" class="fw-bold" style="font-size: 2rem; line-height: 1.1;"></div>
+                            </div>
+                            <div class="btn-group btn-group-lg" role="group" aria-label="Środowisko">
+                                <input type="radio" class="btn-check" name="environment" id="envTesting" value="testing" autocomplete="off" checked>
+                                <label class="btn btn-light fw-bold" for="envTesting">Testing</label>
+                                <input type="radio" class="btn-check" name="environment" id="envStaging" value="staging" autocomplete="off">
+                                <label class="btn btn-light fw-bold" for="envStaging">Staging</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Filtry</div>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-3">
+
+                                <div class="col-lg-3">
+                                    <fieldset class="border rounded p-3 h-100">
+                                        <legend class="float-none w-auto px-2 fs-6 fw-bold">Dane</legend>
+                                        <div class="row g-3">
+                                            <div class="col-12">
+                                                <label class="form-label" for="source">Źródło</label>
+                                                <select class="form-select" id="source">
+                                                    <option value="polisowanie">Polisowanie</option>
+                                                    <option value="ofertowanie">Ofertowanie</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+                                </div>
+
+                                <div class="col-lg-3">
+                                    <fieldset class="border rounded p-3 h-100">
+                                        <legend class="float-none w-auto px-2 fs-6 fw-bold">Taryfa</legend>
+                                        <div class="row g-3">
+                                            <div class="col-12">
+                                                <label class="form-label" for="policy">Taryfa</label>
+                                                <select class="form-select" id="policy"><option value="">Wszystkie</option></select>
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label" for="version">Wersja</label>
+                                                <select class="form-select" id="version"><option value="">Wszystkie</option></select>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+                                </div>
+
+                                <div class="col-lg-6">
+                                    <fieldset class="border rounded p-3 h-100">
+                                        <legend class="float-none w-auto px-2 fs-6 fw-bold">Zakres dat</legend>
+                                        <div class="row g-3">
+                                            <div class="col-6 col-md-4 col-lg-3">
+                                                <label class="form-label" for="scope">Zakres</label>
+                                                <select class="form-select" id="scope">
+                                                    <option value="all">Wszystko</option>
+                                                    <option value="year">Rok</option>
+                                                    <option value="month">Miesiąc w roku</option>
+                                                    <option value="week">Tydzień w miesiącu</option>
+                                                    <option value="day">Wybrany dzień</option>
+                                                    <option value="range">Przedział dat</option>
+                                                </select>
+                                            </div>
+
+                                            <div class="col-6 col-md-4 col-lg-2 scope-field" data-scopes="year month week">
+                                                <label class="form-label" for="scopeYear">Rok</label>
+                                                <input type="number" class="form-control" id="scopeYear" min="2000" max="2100">
+                                            </div>
+
+                                            <div class="col-6 col-md-4 col-lg-2 scope-field" data-scopes="month week">
+                                                <label class="form-label" for="scopeMonth">Miesiąc</label>
+                                                <select class="form-select" id="scopeMonth">
+                                                    <option value="1">Styczeń</option><option value="2">Luty</option>
+                                                    <option value="3">Marzec</option><option value="4">Kwiecień</option>
+                                                    <option value="5">Maj</option><option value="6">Czerwiec</option>
+                                                    <option value="7">Lipiec</option><option value="8">Sierpień</option>
+                                                    <option value="9">Wrzesień</option><option value="10">Październik</option>
+                                                    <option value="11">Listopad</option><option value="12">Grudzień</option>
+                                                </select>
+                                            </div>
+
+                                            <div class="col-12 col-md-6 col-lg-3 scope-field" data-scopes="week">
+                                                <label class="form-label" for="scopeWeek">Tydzień</label>
+                                                <select class="form-select" id="scopeWeek"></select>
+                                            </div>
+
+                                            <div class="col-6 col-md-4 col-lg-2 scope-field" data-scopes="day">
+                                                <label class="form-label" for="scopeDay">Dzień</label>
+                                                <input type="date" class="form-control" id="scopeDay">
+                                            </div>
+
+                                            <div class="col-6 col-md-4 col-lg-2 scope-field" data-scopes="range">
+                                                <label class="form-label" for="dateFrom">Data od</label>
+                                                <input type="date" class="form-control" id="dateFrom">
+                                            </div>
+
+                                            <div class="col-6 col-md-4 col-lg-2 scope-field" data-scopes="range">
+                                                <label class="form-label" for="dateTo">Data do</label>
+                                                <input type="date" class="form-control" id="dateTo">
+                                            </div>
+                                        </div>
+                                    </fieldset>
+                                </div>
+
+                                <div class="col-12">
+                                    <fieldset class="border rounded p-3">
+                                        <legend class="float-none w-auto px-2 fs-6 fw-bold">Prezentacja</legend>
+                                        <div class="row g-3">
+                                            <div class="col-6 col-md-4 col-lg-2">
+                                                <label class="form-label" for="viewMode">Widok</label>
+                                                <select class="form-select" id="viewMode">
+                                                    <option value="day">Dzienny</option>
+                                                    <option value="week">Tygodniowy</option>
+                                                    <option value="month">Miesięczny</option>
+                                                    <option value="year">Roczny</option>
+                                                </select>
+                                            </div>
+
+                                            <div class="col-6 col-md-4 col-lg-3">
+                                                <label class="form-label" for="measure">Miara</label>
+                                                <select class="form-select" id="measure">
+                                                    <option value="median" selected>Mediana</option>
+                                                    <option value="avg">Średnia arytmetyczna</option>
+                                                    <option value="weighted">Średnia ważona (wagą jest czas trwania)</option>
+                                                    <option value="geometric">Średnia geometryczna</option>
+                                                    <option value="harmonic">Średnia harmoniczna</option>
+                                                    <option value="rms">Średnia kwadratowa (RMS)</option>
+                                                </select>
+                                            </div>
+
+                                            <div class="col-6 col-md-4 col-lg-3">
+                                                <label class="form-label" for="chartType">Typ wykresu</label>
+                                                <select class="form-select" id="chartType">
+                                                    <option value="line">Liniowy</option>
+                                                    <option value="bar">Słupkowy</option>
+                                                    <option value="horizontalBar">Słupkowy poziomy</option>
+                                                </select>
+                                            </div>
+
+                                            <div class="col-6 col-md-4 col-lg-2 d-flex align-items-end ms-lg-auto">
+                                                <button id="applyFilter" type="button" class="btn btn-primary w-100">
+                                                    <i class="fa fa-filter"></i> Filtruj
+                                                </button>
+                                                <button id="exportCsv" type="button" class="btn btn-outline-secondary w-100 ms-2">
+                                                    <i class="fa fa-download"></i> CSV
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card border-primary shadow">
+                                <div class="card-header bg-primary text-white">
+                                    <div class="card-title text-white">Statystyki</div>
+                                </div>
+                                <div class="card-body" id="stats"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-header"><div class="card-title">Statusy (cars.car_state_name)</div></div>
+                                <div class="card-body" id="countsState"></div>
+                            </div>
+                            <div class="card">
+                                <div class="card-header"><div class="card-title">Taryfy</div></div>
+                                <div class="card-body" id="countsPolicy"></div>
+                            </div>
+                            <div class="card">
+                                <div class="card-header"><div class="card-title">Wersje</div></div>
+                                <div class="card-body" id="countsVersion"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card">
+                                <div class="card-header"><div class="card-title" id="chartTitle">Wykres czasu polisowania</div></div>
+                                <div class="card-body">
+                                    <div class="chart-container" style="height: 320px;">
+                                        <canvas id="chart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="loading" class="loader" style="display:none; z-index:10000;"></div>
+
+    <script>
+        function setLoading(isLoading) {
+            const display = isLoading ? "block" : "none";
+            document.getElementById("loading").style.display = display;
+            document.querySelector(".loader-overlay").style.display = display;
+        }
+
+        // ----------------------
+        // DANE (GET /analise/data)
+        // ----------------------
+        let currentData = [];
+        let loadToken = 0;
+
+        // ----------------------
+        // ZAKRES (rok / miesiąc / tydzień / dzień / przedział)
+        // ----------------------
+        const pad = (n) => String(n).padStart(2, "0");
+        const iso = (d) =>
+            d.getUTCFullYear() +
+            "-" +
+            pad(d.getUTCMonth() + 1) +
+            "-" +
+            pad(d.getUTCDate());
+
+        function scopeYear() {
+            return parseInt(document.getElementById("scopeYear").value, 10);
+        }
+
+        function scopeMonth() {
+            return parseInt(document.getElementById("scopeMonth").value, 10);
+        }
+
+        // Tygodnie (pon-niedz) nachodzące na wybrany miesiąc, przycięte do jego granic
+        function fillWeeks() {
+            const y = scopeYear(),
+                m = scopeMonth();
+            const select = document.getElementById("scopeWeek");
+            select.innerHTML = "";
+            if (!y) return;
+
+            const first = new Date(Date.UTC(y, m - 1, 1));
+            const last = new Date(Date.UTC(y, m, 0));
+            const start = new Date(first);
+            start.setUTCDate(start.getUTCDate() - ((start.getUTCDay() + 6) % 7));
+
+            for (let s = start; s <= last; s = new Date(s.getTime() + 7 * 86400000)) {
+                const e = new Date(s.getTime() + 6 * 86400000);
+                const from = s < first ? first : s;
+                const to = e > last ? last : e;
+                const opt = document.createElement("option");
+                opt.value = iso(from) + "|" + iso(to);
+                opt.textContent =
+                    periodKey(iso(s), "week") +
+                    " (" +
+                    iso(from) +
+                    " – " +
+                    iso(to) +
+                    ")";
+                select.appendChild(opt);
+            }
+        }
+
+        function toggleScopeFields() {
+            const scope = document.getElementById("scope").value;
+            document.querySelectorAll(".scope-field").forEach((el) => {
+                el.style.display = el.dataset.scopes.split(" ").includes(scope)
+                    ? ""
+                    : "none";
+            });
+        }
+
+        function scopeRange() {
+            const scope = document.getElementById("scope").value;
+            const y = scopeYear(),
+                m = scopeMonth();
+
+            switch (scope) {
+                case "year":
+                    return y ? [y + "-01-01", y + "-12-31"] : [null, null];
+                case "month":
+                    return y
+                        ? [
+                              iso(new Date(Date.UTC(y, m - 1, 1))),
+                              iso(new Date(Date.UTC(y, m, 0))),
+                          ]
+                        : [null, null];
+                case "week": {
+                    const v = document.getElementById("scopeWeek").value;
+                    return v ? v.split("|") : [null, null];
+                }
+                case "day": {
+                    const d = document.getElementById("scopeDay").value;
+                    return [d || null, d || null];
+                }
+                case "range":
+                    return [
+                        document.getElementById("dateFrom").value || null,
+                        document.getElementById("dateTo").value || null,
+                    ];
+                default:
+                    return [null, null];
+            }
+        }
+
+        // ----------------------
+        // POBIERANIE DANYCH
+        // ----------------------
+        const currentEnvironment = () => document.querySelector('input[name="environment"]:checked').value;
+
+        function updateEnvironmentBanner() {
+            const env = currentEnvironment();
+            const banner = document.getElementById("envBanner");
+            banner.classList.remove("bg-info", "bg-warning");
+            banner.classList.add(env === "staging" ? "bg-warning" : "bg-info");
+            document.getElementById("envName").textContent = env.toUpperCase();
+            document.title = env.toUpperCase() + " – Analiza wznowień";
+        }
+
+        async function fetchJson(path, extra = {}) {
+            const [from, to] = scopeRange();
+            const params = new URLSearchParams({
+                source: document.getElementById("source").value,
+                environment: currentEnvironment(),
+            });
+            if (from) params.set("from", from);
+            if (to) params.set("to", to);
+            const policy = document.getElementById("policy").value;
+            const version = document.getElementById("version").value;
+            if (policy) params.set("policy", policy);
+            if (version) params.set("version", version);
+            Object.entries(extra).forEach(([k, v]) => params.set(k, v));
+
+            const response = await fetch(path + "?" + params);
+            const body = await response.json();
+            if (!response.ok) {
+                throw new Error(body.error || "Błąd pobierania danych");
+            }
+
+            return body;
+        }
+
+        const loadData = () => fetchJson("/analise/data");
+
+        const escapeHtml = (s) =>
+            s.replace(
+                /[&<>"']/g,
+                (c) =>
+                    ({
+                        "&": "&amp;",
+                        "<": "&lt;",
+                        ">": "&gt;",
+                        '"': "&quot;",
+                        "'": "&#39;",
+                    })[c],
+            );
+
+        function renderCounts(elementId, rows) {
+            const el = document.getElementById(elementId);
+            if (rows.length === 0) {
+                el.textContent = "Brak danych.";
+                return;
+            }
+
+            const total = rows.reduce((a, r) => a + r.count, 0);
+            el.innerHTML =
+                '<ul class="list-group list-group-flush">' +
+                rows
+                    .map(
+                        (r) =>
+                            '<li class="list-group-item d-flex justify-content-between align-items-center px-0">' +
+                            escapeHtml(r.name) +
+                            '<span class="badge bg-primary rounded-pill">' +
+                            r.count +
+                            "</span></li>",
+                    )
+                    .join("") +
+                '<li class="list-group-item d-flex justify-content-between px-0 fw-bold">Razem<span>' +
+                total +
+                "</span></li></ul>";
+        }
+
+        const COUNT_GROUPS = {
+            state: "countsState",
+            policy: "countsPolicy",
+            version: "countsVersion",
+        };
+
+        async function loadCounts(token) {
+            await Promise.all(
+                Object.entries(COUNT_GROUPS).map(async ([dimension, elementId]) => {
+                    try {
+                        const rows = await fetchJson("/analise/counts/" + dimension);
+                        if (token === loadToken) renderCounts(elementId, rows);
+                    } catch (e) {
+                        if (token === loadToken)
+                            document.getElementById(elementId).textContent = e.message;
+                    }
+                }),
+            );
+        }
+
+        function fillSelect(id, values, placeholder) {
+            const select = document.getElementById(id);
+            const previous = select.value;
+            select.innerHTML = "";
+            select.add(new Option(placeholder, ""));
+            values.forEach((v) => select.add(new Option(v, v)));
+            select.value = values.includes(previous) ? previous : "";
+        }
+
+        // Lista polis i wersji (wersje zawężone do wybranej polisy)
+        async function loadOptions() {
+            try {
+                const options = await fetchJson("/analise/options", { version: "" });
+                fillSelect("policy", options.policies, "Wszystkie");
+                fillSelect("version", options.versions, "Wszystkie");
+            } catch (e) {
+                fillSelect("policy", [], "Wszystkie");
+                fillSelect("version", [], "Wszystkie");
+            }
+        }
+
+        // ----------------------
+        // STATYSTYKI
+        // ----------------------
+        function updateStats(data) {
+            if (data.length === 0) {
+                document.getElementById("stats").innerHTML = "Brak danych.";
+                return;
+            }
+
+            const durations = data.map((r) => r.duration);
+            const avg = mean(durations).toFixed(3);
+            const med = median(durations).toFixed(3);
+            const min = Math.min(...durations).toFixed(3);
+            const max = Math.max(...durations).toFixed(3);
+
+            const selected = document.getElementById("measure").value;
+            const tile = (label, value, unit) => `
+    <div class="col-6 col-md">
+      <div class="text-muted text-uppercase small">${label}</div>
+      <div class="fw-bold text-primary" style="font-size: 1.8rem; line-height: 1.2;">${value}${unit ? ' <small class="fs-6">' + unit + "</small>" : ""}</div>
+    </div>`;
+
+            document.getElementById("stats").innerHTML =
+                '<div class="row text-center g-3">' +
+                tile("Liczba zadań", data.length, "") +
+                tile(currentMeasure().label, measureValue(durations).toFixed(3), "s") +
+                (selected === "avg" ? "" : tile("Średnia", avg, "s")) +
+                (selected === "median" ? "" : tile("Mediana", med, "s")) +
+                tile("Min", min, "s") +
+                tile("Max", max, "s") +
+                "</div>";
+        }
+
+        // ----------------------
+        // GRUPOWANIE (dzień / tydzień / miesiąc / rok)
+        // ----------------------
+        function periodKey(dateStr, mode) {
+            const d = new Date(dateStr + "T00:00:00Z");
+            switch (mode) {
+                case "year":
+                    return String(d.getUTCFullYear());
+                case "month":
+                    return dateStr.slice(0, 7);
+                case "week": {
+                    // numer tygodnia ISO 8601
+                    const t = new Date(d);
+                    t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7));
+                    const yearStart = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+                    const week = Math.ceil(((t - yearStart) / 86400000 + 1) / 7);
+                    return t.getUTCFullYear() + "-W" + String(week).padStart(2, "0");
+                }
+                default:
+                    return dateStr;
+            }
+        }
+
+        function median(values) {
+            const s = [...values].sort((a, b) => a - b);
+            const mid = Math.floor(s.length / 2);
+            return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+        }
+
+        function mean(values) {
+            return values.reduce((a, b) => a + b, 0) / values.length;
+        }
+
+        // Średnie geometryczna i harmoniczna wymagają wartości > 0, więc pomijają zera.
+        const MEASURES = {
+            avg: { label: "Średnia arytmetyczna", fn: mean },
+            median: { label: "Mediana", fn: median },
+            weighted: {
+                label: "Średnia ważona (wagą jest czas trwania)",
+                fn: (v) => {
+                    const sum = v.reduce((a, b) => a + b, 0);
+                    return sum > 0 ? v.reduce((a, b) => a + b * b, 0) / sum : 0;
+                },
+            },
+            geometric: {
+                label: "Średnia geometryczna",
+                fn: (v) => {
+                    const p = v.filter((x) => x > 0);
+                    return p.length ? Math.exp(p.reduce((a, b) => a + Math.log(b), 0) / p.length) : 0;
+                },
+            },
+            harmonic: {
+                label: "Średnia harmoniczna",
+                fn: (v) => {
+                    const p = v.filter((x) => x > 0);
+                    return p.length ? p.length / p.reduce((a, b) => a + 1 / b, 0) : 0;
+                },
+            },
+            rms: {
+                label: "Średnia kwadratowa (RMS)",
+                fn: (v) => Math.sqrt(v.reduce((a, b) => a + b * b, 0) / v.length),
+            },
+        };
+
+        const currentMeasure = () => MEASURES[document.getElementById("measure").value] || MEASURES.avg;
+
+        function measureValue(values) {
+            return currentMeasure().fn(values);
+        }
+
+        function groupData(data, mode) {
+            const groups = {};
+            data.forEach((r) => {
+                const key = periodKey(r.date, mode);
+                (groups[key] = groups[key] || []).push(r.duration);
+            });
+
+            return Object.keys(groups)
+                .sort()
+                .map((key) => ({
+                    label: key,
+                    count: groups[key].length,
+                    value: measureValue(groups[key]),
+                }));
+        }
+
+        // ----------------------
+        // WYKRES
+        // ----------------------
+        let chart = null;
+
+        function updateChart(data) {
+            const ctx = document.getElementById("chart").getContext("2d");
+
+            const grouped = groupData(data, document.getElementById("viewMode").value);
+            const labels = grouped.map((g) => g.label + " (" + g.count + ")");
+            const values = grouped.map((g) => Math.round(g.value * 1000) / 1000);
+            const measureLabel = currentMeasure().label;
+
+            if (chart) chart.destroy();
+
+            const chartType = document.getElementById("chartType").value;
+            const isLine = chartType === "line";
+            const valueAxis = [{ ticks: { beginAtZero: true } }];
+
+            chart = new Chart(ctx, {
+                type: chartType,
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: measureLabel + " czas trwania (s)",
+                            data: values,
+                            borderColor: "#177dff",
+                            backgroundColor: isLine
+                                ? "rgba(23, 125, 255, 0.14)"
+                                : "rgba(23, 125, 255, 0.6)",
+                            borderWidth: 2,
+                        },
+                    ],
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales:
+                        chartType === "horizontalBar"
+                            ? { xAxes: valueAxis }
+                            : { yAxes: valueAxis },
+                },
+            });
+        }
+
+        // ----------------------
+        // OBSŁUGA FILTRA
+        // ----------------------
+        function updateChartTitle() {
+            const source = document.getElementById("source").value;
+            document.getElementById("chartTitle").textContent =
+                source === "ofertowanie"
+                    ? "Wykres czasu ofertowania"
+                    : "Wykres czasu polisowania";
+        }
+
+        function render() {
+            updateChartTitle();
+            updateStats(currentData);
+            updateChart(currentData);
+        }
+
+        async function refresh() {
+            const token = ++loadToken;
+            setLoading(true);
+            const counts = loadCounts(token);
+            try {
+                const data = await loadData();
+                if (token !== loadToken) return;
+                currentData = data;
+            } catch (e) {
+                if (token !== loadToken) return;
+                currentData = [];
+                document.getElementById("stats").textContent = e.message;
+                updateChart([]);
+                await counts;
+                if (token === loadToken) setLoading(false);
+                return;
+            }
+            render();
+            await counts;
+            if (token === loadToken) setLoading(false);
+        }
+
+        function exportCsv() {
+            const [from, to] = scopeRange();
+            const source = document.getElementById("source").value;
+            const policy = document.getElementById("policy").value;
+            const version = document.getElementById("version").value;
+            const quote = (v) => '"' + String(v).replace(/"/g, '""') + '"';
+
+            const lines = [
+                ["Środowisko", currentEnvironment()].map(quote).join(";"),
+                ["Źródło", source].map(quote).join(";"),
+                ["Zakres od", from || ""].map(quote).join(";"),
+                ["Zakres do", to || ""].map(quote).join(";"),
+                ["Taryfa", policy].map(quote).join(";"),
+                ["Wersja", version].map(quote).join(";"),
+                "",
+                ["Data", "Czas trwania [s]"].map(quote).join(";"),
+                ...currentData.map((r) => [r.date, r.duration].map(quote).join(";")),
+            ];
+
+            const name =
+                ["analiza", source, from || "all", to || "all", policy, version]
+                    .filter(Boolean)
+                    .join("_")
+                    .replace(/[^\w.-]+/g, "-") + ".csv";
+            const blob = new Blob(["\uFEFF" + lines.join("\r\n")], {
+                type: "text/csv;charset=utf-8",
+            });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = name;
+            link.click();
+            URL.revokeObjectURL(link.href);
+        }
+
+        document.getElementById("exportCsv").addEventListener("click", exportCsv);
+        document.querySelectorAll('input[name="environment"]').forEach((el) =>
+            el.addEventListener("change", async () => {
+                setLoading(true);
+                updateEnvironmentBanner();
+                document.getElementById("policy").value = "";
+                document.getElementById("version").value = "";
+                await loadOptions();
+                refresh();
+            })
+        );
+        updateEnvironmentBanner();
+        document.getElementById("applyFilter").addEventListener("click", refresh);
+        document.getElementById("source").addEventListener("change", async () => {
+            setLoading(true);
+            updateChartTitle();
+            document.getElementById("policy").value = "";
+            document.getElementById("version").value = "";
+            await loadOptions();
+            refresh();
+        });
+        document.getElementById("policy").addEventListener("change", async () => {
+            setLoading(true);
+            await loadOptions();
+            refresh();
+        });
+        document.getElementById("version").addEventListener("change", refresh);
+        document.getElementById("viewMode").addEventListener("change", render);
+        document.getElementById("measure").addEventListener("change", render);
+        document.getElementById("chartType").addEventListener("change", render);
+
+        ["scopeYear", "scopeMonth"].forEach((id) =>
+            document.getElementById(id).addEventListener("change", () => {
+                fillWeeks();
+                refresh();
+            }),
+        );
+        ["scope", "scopeWeek", "scopeDay", "dateFrom", "dateTo"].forEach((id) =>
+            document.getElementById(id).addEventListener("change", () => {
+                toggleScopeFields();
+                refresh();
+            }),
+        );
+
+        // Inicjalizacja
+        const now = new Date();
+        document.getElementById("scope").value = "month";
+        document.getElementById("scopeYear").value = now.getFullYear();
+        document.getElementById("scopeMonth").value = now.getMonth() + 1;
+        document.getElementById("scopeDay").value = iso(
+            new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())),
+        );
+        fillWeeks();
+        toggleScopeFields();
+        loadOptions();
+        refresh();
+    </script>
+{% endblock %}

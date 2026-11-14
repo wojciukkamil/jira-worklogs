@@ -7,6 +7,22 @@ RUN apk update && apk add --no-cache \
     libzip-dev \
     && docker-php-ext-install zip pdo_mysql
 
+# Sterownik MSSQL: Microsoft ODBC Driver 18 + rozszerzenie pdo_sqlsrv
+RUN set -eux; \
+    case "$(uname -m)" in \
+        x86_64) arch="amd64" ;; \
+        aarch64|arm64) arch="arm64" ;; \
+        *) echo "Nieobsługiwana architektura: $(uname -m)"; exit 1 ;; \
+    esac; \
+    apk add --no-cache --virtual .mssql-build-deps $PHPIZE_DEPS unixodbc-dev curl; \
+    apk add --no-cache unixodbc libstdc++; \
+    curl -fsSLO "https://download.microsoft.com/download/ade174b7-8cea-4543-91a6-c33ae320c2f0/msodbcsql18_18.7.1.1-1_${arch}.apk"; \
+    apk add --no-cache --allow-untrusted "msodbcsql18_18.7.1.1-1_${arch}.apk"; \
+    rm -f msodbcsql18_*.apk; \
+    pecl install pdo_sqlsrv; \
+    docker-php-ext-enable pdo_sqlsrv; \
+    apk del .mssql-build-deps
+
 # Instalacja Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 COPY ./app/composer.json ./app/composer.lock ./

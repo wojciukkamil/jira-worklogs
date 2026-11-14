@@ -512,7 +512,7 @@ document.addEventListener('DOMContentLoaded', function () {
         weekNumbers: true,
         dayMaxEvents: true,
         slotMinTime: "06:00:00",
-        slotMaxTime: "18:00:00",
+        slotMaxTime: "23:50:00",
         contentHeight: 'auto',
         // events: [                       // Przykładowe wydarzenia
         //     {
