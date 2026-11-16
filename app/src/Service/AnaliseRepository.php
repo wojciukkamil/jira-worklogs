@@ -27,6 +27,20 @@ class AnaliseRepository
 
     public const ENVIRONMENTS = ['testing', 'staging'];
 
+    /**
+     * Środowiska, dla których ustawiono DATABASE_URL_SZYNSZYL_*.
+     *
+     * @return list<string>
+     */
+    public function availableEnvironments(): array
+    {
+        return array_values(array_filter(
+            self::ENVIRONMENTS,
+            fn (string $env): bool => ($env === 'testing' ? $this->testingUrl : $this->stagingUrl) !== null
+                && ($env === 'testing' ? $this->testingUrl : $this->stagingUrl) !== ''
+        ));
+    }
+
     public const SOURCES = [
         'polisowanie' => 'cron.job_contract_renewals',
         'ofertowanie' => 'cron.job_calculation_renewals',
@@ -42,6 +56,11 @@ class AnaliseRepository
         INNER JOIN [contract_renewals].[calculation_auto_renewal_states] AS cars ON cars.car_state_id = car.car_state_id
         SQL;
 
+    /** Wspólny warunek dla wykresu, listy, kart zliczeń i opcji filtrów: tylko zakończone zadania. */
+    private const COMPLETE_JOB = 'jcr.cn_job_date_start IS NOT NULL
+        AND jcr.cn_job_date_stop IS NOT NULL
+        AND jcr.cn_job_date_stop >= jcr.cn_job_date_start';
+
     private const GROUPS = [
         'state' => 'cars.car_state_name',
         'policy' => 't.tariff_name',
@@ -51,18 +70,17 @@ class AnaliseRepository
     /**
      * Czas trwania (w sekundach) liczony z cn_job_date_start i cn_job_date_stop.
      *
-     * @param array{environment?: ?string, from?: ?string, to?: ?string, policy?: ?string, version?: ?string} $filters
+     * @param array{environment?: ?string, from?: ?string, to?: ?string, policy?: ?string, version?: ?string, state?: ?string, hour?: ?string} $filters
      *
-     * @return list<array{date: string, duration: float}>
+     * @return list<array{date: string, hour: int, duration: float}>
      */
     public function fetchJobs(string $source, array $filters = []): array
     {
         $sql = 'SELECT CONVERT(varchar(10), CAST(jcr.cn_job_date_start AS date), 23) AS date,
+                       DATEPART(HOUR, jcr.cn_job_date_start) AS hour,
                        DATEDIFF_BIG(MILLISECOND, jcr.cn_job_date_start, jcr.cn_job_date_stop) / 1000.0 AS duration '
             . $this->from($source)
-            . ' WHERE jcr.cn_job_date_start IS NOT NULL
-                  AND jcr.cn_job_date_stop IS NOT NULL
-                  AND jcr.cn_job_date_stop >= jcr.cn_job_date_start';
+            . ' WHERE ' . self::COMPLETE_JOB;
 
         [$filter, $params] = $this->filters($filters);
         $sql .= $filter . ' ORDER BY jcr.cn_job_date_start';
@@ -71,15 +89,128 @@ class AnaliseRepository
         $statement->execute($params);
 
         return array_map(
-            static fn (array $row): array => ['date' => (string) $row['date'], 'duration' => (float) $row['duration']],
+            static fn (array $row): array => ['date' => (string) $row['date'], 'hour' => (int) $row['hour'], 'duration' => (float) $row['duration']],
             $statement->fetchAll(PDO::FETCH_ASSOC)
         );
     }
 
     /**
+     * Wyrażenia SQL kolumn listingu (kolejność = kolejność kolumn w DataTables).
+     */
+    public const LIST_COLUMNS = [
+        'contract_id' => 'c.contract_id',
+        'car_id' => 'car.car_id',
+        'print_number' => 'p.print_number',
+        'policy' => 't.tariff_name',
+        'version' => 'tv.tariff_version_name',
+        'state' => 'cars.car_state_name',
+        'start' => 'jcr.cn_job_date_start',
+        'stop' => 'jcr.cn_job_date_stop',
+        'duration' => 'DATEDIFF_BIG(MILLISECOND, jcr.cn_job_date_start, jcr.cn_job_date_stop)',
+    ];
+
+    /**
+     * Listing rekordów (server-side dla DataTables): wyszukiwanie, sortowanie i paginacja w SQL.
+     *
+     * @param array{environment?: ?string, from?: ?string, to?: ?string, policy?: ?string, version?: ?string, state?: ?string, hour?: ?string} $filters
+     *
+     * @return array{total: int, filtered: int, rows: list<array<string, mixed>>, durationLow: ?float, durationHigh: ?float}
+     */
+    public function fetchList(
+        string $source,
+        array $filters,
+        int $start,
+        int $length,
+        string $search,
+        string $orderBy,
+        string $orderDir
+    ): array {
+        if (!isset(self::LIST_COLUMNS[$orderBy])) {
+            $orderBy = 'start';
+        }
+        $orderDir = strtolower($orderDir) === 'desc' ? 'DESC' : 'ASC';
+        $start = max(0, $start);
+        $length = min(max(1, $length), 500);
+
+        $from = $this->from($source);
+        $pdo = $this->connection($filters);
+        [$filter, $params] = $this->filters($filters);
+        $where = ' WHERE ' . self::COMPLETE_JOB . $filter;
+
+        $count = function (string $extraWhere, array $extraParams) use ($pdo, $from, $where, $params): int {
+            $statement = $pdo->prepare('SELECT COUNT(*) ' . $from . $where . $extraWhere);
+            $statement->execute($params + $extraParams);
+
+            return (int) $statement->fetchColumn();
+        };
+
+        $searchWhere = '';
+        $searchParams = [];
+        $search = trim($search);
+        if ($search !== '') {
+            $parts = [];
+            $i = 0;
+            foreach (self::LIST_COLUMNS as $key => $expression) {
+                $expression = match ($key) {
+                    'duration' => 'CAST(' . $expression . ' / 1000.0 AS varchar(40))',
+                    'start', 'stop' => 'CONVERT(varchar(19), ' . $expression . ', 120)',
+                    default => 'CAST(' . $expression . ' AS nvarchar(200))',
+                };
+                $parts[] = $expression . ' LIKE :s' . $i;
+                $searchParams['s' . $i++] = '%' . strtr($search, ['[' => '[[]', '%' => '[%]', '_' => '[_]']) . '%';
+            }
+            $searchWhere = ' AND (' . implode(' OR ', $parts) . ')';
+        }
+
+        // Progi kolorów: 1/3 i 2/3 rozkładu czasów (percentyle), odporne na pojedyncze skrajne wartości
+        $range = $pdo->prepare(
+            'SELECT TOP 1
+                PERCENTILE_CONT(1.0 / 3) WITHIN GROUP (ORDER BY d) OVER () AS p_low,
+                PERCENTILE_CONT(2.0 / 3) WITHIN GROUP (ORDER BY d) OVER () AS p_high
+             FROM (SELECT ' . self::LIST_COLUMNS['duration'] . ' / 1000.0 AS d '
+            . $from . $where . ') AS x'
+        );
+        $range->execute($params);
+        [$min, $max] = $range->fetch(PDO::FETCH_NUM) ?: [null, null];
+
+        $total = $count('', []);
+        $filtered = $searchWhere === '' ? $total : $count($searchWhere, $searchParams);
+
+        $select = [];
+        foreach (self::LIST_COLUMNS as $key => $expression) {
+            $select[] = match ($key) {
+                'start', 'stop' => "CONVERT(varchar(19), $expression, 120) AS [$key]",
+                'duration' => "$expression / 1000.0 AS [$key]",
+                default => "$expression AS [$key]",
+            };
+        }
+
+        $sql = 'SELECT ' . implode(', ', $select) . ' ' . $from . $where . $searchWhere
+            . ' ORDER BY ' . self::LIST_COLUMNS[$orderBy] . ' ' . $orderDir . ($orderBy === 'car_id' ? '' : ', car.car_id')
+            . sprintf(' OFFSET %d ROWS FETCH NEXT %d ROWS ONLY', $start, $length);
+
+        $statement = $pdo->prepare($sql);
+        $statement->execute($params + $searchParams);
+
+        $rows = array_map(static function (array $row): array {
+            $row['duration'] = $row['duration'] === null ? null : round((float) $row['duration'], 3);
+
+            return $row;
+        }, $statement->fetchAll(PDO::FETCH_ASSOC));
+
+        return [
+            'total' => $total,
+            'filtered' => $filtered,
+            'rows' => $rows,
+            'durationLow' => $min === null ? null : (float) $min,
+            'durationHigh' => $max === null ? null : (float) $max,
+        ];
+    }
+
+    /**
      * Liczba rekordów pogrupowana po statusie (cars.car_state_name), nazwie polisy lub jej wersji.
      *
-     * @param array{environment?: ?string, from?: ?string, to?: ?string, policy?: ?string, version?: ?string} $filters
+     * @param array{environment?: ?string, from?: ?string, to?: ?string, policy?: ?string, version?: ?string, state?: ?string, hour?: ?string} $filters
      *
      * @return list<array{name: string, count: int}>
      */
@@ -92,7 +223,7 @@ class AnaliseRepository
 
         $sql = "SELECT ISNULL($column, '(brak)') AS name, COUNT(*) AS cnt "
             . $this->from($source)
-            . ' WHERE jcr.cn_job_date_start IS NOT NULL';
+            . ' WHERE ' . self::COMPLETE_JOB;
 
         [$filter, $params] = $this->filters($filters);
         $sql .= $filter . " GROUP BY $column ORDER BY cnt DESC";
@@ -107,9 +238,32 @@ class AnaliseRepository
     }
 
     /**
+     * Liczba rekordów per taryfa i wersja (z pominięciem filtrów taryfy i wersji).
+     *
+     * @return list<array{policy: string, version: string, count: int}>
+     */
+    public function fetchTariffCounts(string $source, array $filters = []): array
+    {
+        $sql = "SELECT ISNULL(t.tariff_name, '(brak)') AS policy, ISNULL(tv.tariff_version_name, '(brak)') AS version, COUNT(*) AS cnt "
+            . $this->from($source)
+            . ' WHERE ' . self::COMPLETE_JOB;
+
+        [$filter, $params] = $this->filters($filters);
+        $sql .= $filter . ' GROUP BY t.tariff_name, tv.tariff_version_name ORDER BY policy, cnt DESC';
+
+        $statement = $this->connection($filters)->prepare($sql);
+        $statement->execute($params);
+
+        return array_map(
+            static fn (array $row): array => ['policy' => (string) $row['policy'], 'version' => (string) $row['version'], 'count' => (int) $row['cnt']],
+            $statement->fetchAll(PDO::FETCH_ASSOC)
+        );
+    }
+
+    /**
      * Wartości do filtrów: nazwy polis oraz wersje (zawężone do wybranej polisy).
      *
-     * @return array{policies: list<string>, versions: list<string>}
+     * @return array{states: list<string>, policies: list<string>, versions: list<string>}
      */
     public function fetchFilterOptions(string $source, array $filters = []): array
     {
@@ -118,10 +272,10 @@ class AnaliseRepository
         $pdo = $this->connection($filters);
 
         $policies = $pdo->query(
-            'SELECT DISTINCT t.tariff_name AS value ' . $from . ' WHERE t.tariff_name IS NOT NULL ORDER BY value'
+            'SELECT DISTINCT t.tariff_name AS value ' . $from . ' WHERE ' . self::COMPLETE_JOB . ' AND t.tariff_name IS NOT NULL ORDER BY value'
         )->fetchAll(PDO::FETCH_COLUMN);
 
-        $sql = 'SELECT DISTINCT tv.tariff_version_name AS value ' . $from . ' WHERE tv.tariff_version_name IS NOT NULL';
+        $sql = 'SELECT DISTINCT tv.tariff_version_name AS value ' . $from . ' WHERE ' . self::COMPLETE_JOB . ' AND tv.tariff_version_name IS NOT NULL';
         $params = [];
         if ($policy !== null) {
             $sql .= ' AND t.tariff_name = :policy';
@@ -130,7 +284,12 @@ class AnaliseRepository
         $statement = $pdo->prepare($sql . ' ORDER BY value');
         $statement->execute($params);
 
+        $states = $pdo->query(
+            'SELECT DISTINCT cars.car_state_name AS value ' . $from . ' WHERE ' . self::COMPLETE_JOB . ' AND cars.car_state_name IS NOT NULL ORDER BY value'
+        )->fetchAll(PDO::FETCH_COLUMN);
+
         return [
+            'states' => array_map('strval', $states),
             'policies' => array_map('strval', $policies),
             'versions' => array_map('strval', $statement->fetchAll(PDO::FETCH_COLUMN)),
         ];
@@ -146,7 +305,7 @@ class AnaliseRepository
     }
 
     /**
-     * @param array{environment?: ?string, from?: ?string, to?: ?string, policy?: ?string, version?: ?string} $filters
+     * @param array{environment?: ?string, from?: ?string, to?: ?string, policy?: ?string, version?: ?string, state?: ?string, hour?: ?string} $filters
      *
      * @return array{0: string, 1: array<string, string>}
      */
@@ -163,13 +322,22 @@ class AnaliseRepository
             $sql .= ' AND jcr.cn_job_date_start < DATEADD(DAY, 1, CAST(:dateTo AS date))';
             $params['dateTo'] = $filters['to'];
         }
-        if (!empty($filters['policy'])) {
-            $sql .= ' AND t.tariff_name = :policy';
-            $params['policy'] = $filters['policy'];
+        if (isset($filters['hour']) && $filters['hour'] !== '') {
+            $sql .= ' AND DATEPART(HOUR, jcr.cn_job_date_start) = :hour';
+            $params['hour'] = (int) $filters['hour'];
         }
-        if (!empty($filters['version'])) {
-            $sql .= ' AND tv.tariff_version_name = :version';
-            $params['version'] = $filters['version'];
+        // '(brak)' to etykieta pustych wartości w kartach zliczeń
+        foreach (['state' => 'state', 'policy' => 'policy', 'version' => 'version'] as $key => $group) {
+            if (empty($filters[$key])) {
+                continue;
+            }
+            $column = self::GROUPS[$group];
+            if ($filters[$key] === '(brak)') {
+                $sql .= " AND $column IS NULL";
+            } else {
+                $sql .= " AND $column = :$key";
+                $params[$key] = $filters[$key];
+            }
         }
 
         return [$sql, $params];

@@ -24,9 +24,11 @@
 				<li class="nav-item">
 					<a class="nav-link text-white{{ currentPath == '/' ? ' active fw-bold border-bottom border-2 border-white' : '' }}" href="/"{% if currentPath == '/' %} aria-current="page"{% endif %}><i class="far fa-calendar-alt"></i> Kalendarz</a>
 				</li>
+				{% if analise_enabled() %}
 				<li class="nav-item">
 					<a class="nav-link text-white{{ currentPath starts with '/analise' ? ' active fw-bold border-bottom border-2 border-white' : '' }}" href="/analise"{% if currentPath starts with '/analise' %} aria-current="page"{% endif %}><i class="fas fa-chart-line"></i> Analiza wznowień automatycznych</a>
 				</li>
+				{% endif %}
 				{% if jiraUser is not empty %}
 					<li class="nav-item topbar-user dropdown hidden-caret">
 						<a class="dropdown-toggle profile-pic" data-bs-toggle="dropdown" href="#" aria-expanded="false">
