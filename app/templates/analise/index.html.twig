@@ -751,10 +751,13 @@
             return currentMeasure().fn(values);
         }
 
+        const recordKey = (r, mode) =>
+            mode === "policy" ? r.number : mode === "hour" ? pad(r.hour) + ":00" : periodKey(r.date, mode);
+
         function groupData(data, mode) {
             const groups = {};
             data.forEach((r) => {
-                const key = mode === "hour" ? pad(r.hour) + ":00" : periodKey(r.date, mode);
+                const key = recordKey(r, mode);
                 (groups[key] = groups[key] || []).push(r.duration);
             });
 
@@ -778,7 +781,8 @@
 
             const grouped = groupData(data, effectiveView());
             chartGroups = grouped;
-            const labels = grouped.map((g) => g.label + " (" + g.count + ")");
+            const perPolicy = effectiveView() === "policy";
+            const labels = grouped.map((g) => (perPolicy ? g.label : g.label + " (" + g.count + ")"));
             const values = grouped.map((g) => Math.round(g.value * 1000) / 1000);
             const measureLabel = currentMeasure().label;
 
@@ -870,6 +874,12 @@
             const mode = effectiveView();
             const [scopeFrom, scopeTo] = scopeRange();
 
+            if (mode === "policy") {
+                if (listTable) listTable.search(group.label === "(brak)" ? "" : group.label);
+                openList("Numer: " + group.label, {});
+                return;
+            }
+
             if (mode === "hour") {
                 const params = { hour: parseInt(group.label, 10) };
                 if (scopeFrom) params.from = scopeFrom;
@@ -930,6 +940,7 @@
         // Lista jest zawsze widoczna: po zmianie filtrów pokazuje całość bieżącego zakresu
         function resetList() {
             listDrill = {};
+            if (listTable) listTable.search("");
             document.getElementById("listTitle").textContent =
                 "Lista rekordów (" + document.getElementById("source").value + ", " + currentEnvironment() + ")";
             if (listTable) {
@@ -1020,7 +1031,7 @@
 
         function updateChartTitle() {
             const source = document.getElementById("source").value;
-            const views = { hour: "godzinowy", day: "dzienny", week: "tygodniowy", month: "miesięczny", year: "roczny" };
+            const views = { hour: "godzinowy", day: "dzienny", week: "tygodniowy", month: "miesięczny", year: "roczny"};
             document.getElementById("chartTitle").textContent =
                 (source === "ofertowanie"
                     ? "Wykres czasu ofertowania"
@@ -1088,7 +1099,7 @@
             URL.revokeObjectURL(link.href);
         }
 
-        const VIEW_LABELS = { hour: "godzinowy", day: "dzienny", week: "tygodniowy", month: "miesięczny", year: "roczny" };
+        const VIEW_LABELS = { hour: "godzinowy", day: "dzienny", week: "tygodniowy", month: "miesięczny", year: "roczny"};
 
         // Eksport wykresu: wartości uśrednione dla bieżącego widoku (godzinowy/dzienny/tygodniowy/miesięczny/roczny)
         function exportChartCsv() {
@@ -1099,7 +1110,7 @@
 
             const groups = {};
             currentData.forEach((r) => {
-                const key = mode === "hour" ? pad(r.hour) + ":00" : periodKey(r.date, mode);
+                const key = recordKey(r, mode);
                 (groups[key] = groups[key] || []).push(r.duration);
             });
 
@@ -1108,7 +1119,7 @@
             const orderedKeys = [selected, ...measureKeys.filter((k) => k !== selected)];
 
             const lines = [
-                row(["Okres", countLabel(), ...orderedKeys.map((k) => MEASURES[k].label + " [s]"), "Min [s]", "Max [s]"]),
+                row([mode === "policy" ? "Numer" : "Okres", countLabel(), ...orderedKeys.map((k) => MEASURES[k].label + " [s]"), "Min [s]", "Max [s]"]),
                 ...Object.keys(groups)
                     .sort()
                     .map((key) => {

@@ -47,13 +47,10 @@ class AnaliseRepository
     ];
 
     private const FROM = <<<'SQL'
-        FROM contracts.contracts AS c
-        INNER JOIN dbo.prints AS p WITH (NOLOCK) ON c.print_id = p.print_id
-        INNER JOIN tariffs_tariffs.tariff_versions AS tv ON c.tariff_version_id = tv.tariff_version_id
-        INNER JOIN tariffs_tariffs.tariffs AS t ON tv.tariff_id = t.tariff_id
-        INNER JOIN [contract_renewals].[calculation_auto_renewals] AS car ON car.contract_id = c.contract_id
+        FROM [contract_renewals].[view_calculation_auto_renewals] AS car
+        LEFT JOIN tariffs_tariffs.tariff_versions AS tv ON car.tariff_version_id = tv.tariff_version_id
+        LEFT JOIN tariffs_tariffs.tariffs AS t ON tv.tariff_id = t.tariff_id
         INNER JOIN %s AS jcr ON jcr.cr_car_id = car.car_id
-        INNER JOIN [contract_renewals].[calculation_auto_renewal_states] AS cars ON cars.car_state_id = car.car_state_id
         SQL;
 
     /** Wspólny warunek dla wykresu, listy, kart zliczeń i opcji filtrów: tylko zakończone zadania. */
@@ -62,9 +59,9 @@ class AnaliseRepository
         AND jcr.cn_job_date_stop >= jcr.cn_job_date_start';
 
     private const GROUPS = [
-        'state' => 'cars.car_state_name',
+        'state' => 'car.car_state_name',
         'policy' => 't.tariff_name',
-        'version' => 'tv.tariff_version_name',
+        'version' => 'car.tariff_version_name',
     ];
 
     /**
@@ -72,12 +69,13 @@ class AnaliseRepository
      *
      * @param array{environment?: ?string, from?: ?string, to?: ?string, policy?: ?string, version?: ?string, state?: ?string, hour?: ?string} $filters
      *
-     * @return list<array{date: string, hour: int, duration: float}>
+     * @return list<array{date: string, hour: int, number: string, duration: float}>
      */
     public function fetchJobs(string $source, array $filters = []): array
     {
         $sql = 'SELECT CONVERT(varchar(10), CAST(jcr.cn_job_date_start AS date), 23) AS date,
                        DATEPART(HOUR, jcr.cn_job_date_start) AS hour,
+                       ISNULL(CAST(car.print_number AS varchar(100)), \'(brak)\') AS number,
                        DATEDIFF_BIG(MILLISECOND, jcr.cn_job_date_start, jcr.cn_job_date_stop) / 1000.0 AS duration '
             . $this->from($source)
             . ' WHERE ' . self::COMPLETE_JOB;
@@ -89,7 +87,7 @@ class AnaliseRepository
         $statement->execute($params);
 
         return array_map(
-            static fn (array $row): array => ['date' => (string) $row['date'], 'hour' => (int) $row['hour'], 'duration' => (float) $row['duration']],
+            static fn (array $row): array => ['date' => (string) $row['date'], 'hour' => (int) $row['hour'], 'number' => (string) $row['number'], 'duration' => (float) $row['duration']],
             $statement->fetchAll(PDO::FETCH_ASSOC)
         );
     }
@@ -98,12 +96,12 @@ class AnaliseRepository
      * Wyrażenia SQL kolumn listingu (kolejność = kolejność kolumn w DataTables).
      */
     public const LIST_COLUMNS = [
-        'contract_id' => 'c.contract_id',
+        'contract_id' => 'car.contract_id',
         'car_id' => 'car.car_id',
-        'print_number' => 'p.print_number',
+        'print_number' => 'car.print_number',
         'policy' => 't.tariff_name',
-        'version' => 'tv.tariff_version_name',
-        'state' => 'cars.car_state_name',
+        'version' => 'car.tariff_version_name',
+        'state' => 'car.car_state_name',
         'start' => 'jcr.cn_job_date_start',
         'stop' => 'jcr.cn_job_date_stop',
         'duration' => 'DATEDIFF_BIG(MILLISECOND, jcr.cn_job_date_start, jcr.cn_job_date_stop)',
@@ -208,7 +206,7 @@ class AnaliseRepository
     }
 
     /**
-     * Liczba rekordów pogrupowana po statusie (cars.car_state_name), nazwie polisy lub jej wersji.
+     * Liczba rekordów pogrupowana po statusie (car.car_state_name), nazwie polisy lub jej wersji.
      *
      * @param array{environment?: ?string, from?: ?string, to?: ?string, policy?: ?string, version?: ?string, state?: ?string, hour?: ?string} $filters
      *
@@ -244,12 +242,12 @@ class AnaliseRepository
      */
     public function fetchTariffCounts(string $source, array $filters = []): array
     {
-        $sql = "SELECT ISNULL(t.tariff_name, '(brak)') AS policy, ISNULL(tv.tariff_version_name, '(brak)') AS version, COUNT(*) AS cnt "
+        $sql = "SELECT ISNULL(t.tariff_name, '(brak)') AS policy, ISNULL(car.tariff_version_name, '(brak)') AS version, COUNT(*) AS cnt "
             . $this->from($source)
             . ' WHERE ' . self::COMPLETE_JOB;
 
         [$filter, $params] = $this->filters($filters);
-        $sql .= $filter . ' GROUP BY t.tariff_name, tv.tariff_version_name ORDER BY policy, cnt DESC';
+        $sql .= $filter . ' GROUP BY t.tariff_name, car.tariff_version_name ORDER BY policy, cnt DESC';
 
         $statement = $this->connection($filters)->prepare($sql);
         $statement->execute($params);
@@ -275,7 +273,7 @@ class AnaliseRepository
             'SELECT DISTINCT t.tariff_name AS value ' . $from . ' WHERE ' . self::COMPLETE_JOB . ' AND t.tariff_name IS NOT NULL ORDER BY value'
         )->fetchAll(PDO::FETCH_COLUMN);
 
-        $sql = 'SELECT DISTINCT tv.tariff_version_name AS value ' . $from . ' WHERE ' . self::COMPLETE_JOB . ' AND tv.tariff_version_name IS NOT NULL';
+        $sql = 'SELECT DISTINCT car.tariff_version_name AS value ' . $from . ' WHERE ' . self::COMPLETE_JOB . ' AND car.tariff_version_name IS NOT NULL';
         $params = [];
         if ($policy !== null) {
             $sql .= ' AND t.tariff_name = :policy';
@@ -285,7 +283,7 @@ class AnaliseRepository
         $statement->execute($params);
 
         $states = $pdo->query(
-            'SELECT DISTINCT cars.car_state_name AS value ' . $from . ' WHERE ' . self::COMPLETE_JOB . ' AND cars.car_state_name IS NOT NULL ORDER BY value'
+            'SELECT DISTINCT car.car_state_name AS value ' . $from . ' WHERE ' . self::COMPLETE_JOB . ' AND car.car_state_name IS NOT NULL ORDER BY value'
         )->fetchAll(PDO::FETCH_COLUMN);
 
         return [
