@@ -6,11 +6,12 @@ namespace App\Service;
 
 use InvalidArgumentException;
 use PDO;
+use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
  * Odczyt danych analitycznych z bazy MSSQL, osobnej dla każdego środowiska:
- * DATABASE_URL_SZYNSZYL_TESTING / DATABASE_URL_SZYNSZYL_STAGING (np. sqlsrv://user:pass@host:1433/database).
+ * DATABASE_URL_SZYNSZYL_TESTING / _STAGING / _PRODUCTION (np. sqlsrv://user:pass@host:1433/database).
  * Wymaga rozszerzenia pdo_sqlsrv.
  */
 class AnaliseRepository
@@ -22,10 +23,13 @@ class AnaliseRepository
         #[Autowire('%env(default::DATABASE_URL_SZYNSZYL_TESTING)%')]
         private readonly ?string $testingUrl,
         #[Autowire('%env(default::DATABASE_URL_SZYNSZYL_STAGING)%')]
-        private readonly ?string $stagingUrl
+        private readonly ?string $stagingUrl,
+        #[Autowire('%env(default::DATABASE_URL_SZYNSZYL_PRODUCTION)%')]
+        private readonly ?string $productionUrl,
+        private readonly LoggerInterface $logger
     ) {}
 
-    public const ENVIRONMENTS = ['testing', 'staging'];
+    public const ENVIRONMENTS = ['testing', 'staging', 'production'];
 
     /**
      * Środowiska, dla których ustawiono DATABASE_URL_SZYNSZYL_*.
@@ -36,8 +40,7 @@ class AnaliseRepository
     {
         return array_values(array_filter(
             self::ENVIRONMENTS,
-            fn (string $env): bool => ($env === 'testing' ? $this->testingUrl : $this->stagingUrl) !== null
-                && ($env === 'testing' ? $this->testingUrl : $this->stagingUrl) !== ''
+            fn (string $env): bool => $this->environmentUrl($env) !== null && $this->environmentUrl($env) !== ''
         ));
     }
 
@@ -47,8 +50,12 @@ class AnaliseRepository
     ];
 
     private const FROM = <<<'SQL'
-        FROM [contract_renewals].[view_calculation_auto_renewals] AS car
-        LEFT JOIN tariffs_tariffs.tariff_versions AS tv ON car.tariff_version_id = tv.tariff_version_id
+        FROM contracts.calculations AS c
+        INNER JOIN contract_renewals.calculation_auto_renewals AS car ON car.calculation_id = c.calculation_id AND car.car_state_id NOT IN (2)
+        LEFT JOIN contract_renewals.calculation_auto_renewal_states AS cars ON cars.car_state_id = car.car_state_id
+        LEFT JOIN contracts.contracts AS cc ON cc.contract_id = car.contract_id
+        LEFT JOIN dbo.prints AS p WITH (NOLOCK) ON cc.print_id = p.print_id
+        LEFT JOIN tariffs_tariffs.tariff_versions AS tv ON c.tariff_version_id = tv.tariff_version_id
         LEFT JOIN tariffs_tariffs.tariffs AS t ON tv.tariff_id = t.tariff_id
         INNER JOIN %s AS jcr ON jcr.cr_car_id = car.car_id
         SQL;
@@ -59,9 +66,9 @@ class AnaliseRepository
         AND jcr.cn_job_date_stop >= jcr.cn_job_date_start';
 
     private const GROUPS = [
-        'state' => 'car.car_state_name',
+        'state' => 'cars.car_state_name',
         'policy' => 't.tariff_name',
-        'version' => 'car.tariff_version_name',
+        'version' => 'tv.tariff_version_name',
     ];
 
     /**
@@ -75,7 +82,7 @@ class AnaliseRepository
     {
         $sql = 'SELECT CONVERT(varchar(10), CAST(jcr.cn_job_date_start AS date), 23) AS date,
                        DATEPART(HOUR, jcr.cn_job_date_start) AS hour,
-                       ISNULL(CAST(car.print_number AS varchar(100)), \'(brak)\') AS number,
+                       ISNULL(CAST(p.print_number AS varchar(100)), \'(brak)\') AS number,
                        DATEDIFF_BIG(MILLISECOND, jcr.cn_job_date_start, jcr.cn_job_date_stop) / 1000.0 AS duration '
             . $this->from($source)
             . ' WHERE ' . self::COMPLETE_JOB;
@@ -98,10 +105,10 @@ class AnaliseRepository
     public const LIST_COLUMNS = [
         'contract_id' => 'car.contract_id',
         'car_id' => 'car.car_id',
-        'print_number' => 'car.print_number',
+        'print_number' => 'p.print_number',
         'policy' => 't.tariff_name',
-        'version' => 'car.tariff_version_name',
-        'state' => 'car.car_state_name',
+        'version' => 'tv.tariff_version_name',
+        'state' => 'cars.car_state_name',
         'start' => 'jcr.cn_job_date_start',
         'stop' => 'jcr.cn_job_date_stop',
         'duration' => 'DATEDIFF_BIG(MILLISECOND, jcr.cn_job_date_start, jcr.cn_job_date_stop)',
@@ -186,7 +193,11 @@ class AnaliseRepository
         $sql = 'SELECT ' . implode(', ', $select) . ' ' . $from . $where . $searchWhere
             . ' ORDER BY ' . self::LIST_COLUMNS[$orderBy] . ' ' . $orderDir . ($orderBy === 'car_id' ? '' : ', car.car_id')
             . sprintf(' OFFSET %d ROWS FETCH NEXT %d ROWS ONLY', $start, $length);
-
+        $this->logger->info('Analise: zapytanie listy wznowień automatycznych z czasami wykonania', [
+            'source' => $source,
+            'sql' => $sql,
+            'params' => $params + $searchParams,
+        ]);
         $statement = $pdo->prepare($sql);
         $statement->execute($params + $searchParams);
 
@@ -206,7 +217,7 @@ class AnaliseRepository
     }
 
     /**
-     * Liczba rekordów pogrupowana po statusie (car.car_state_name), nazwie polisy lub jej wersji.
+     * Liczba rekordów pogrupowana po statusie (cars.car_state_name), nazwie polisy lub jej wersji.
      *
      * @param array{environment?: ?string, from?: ?string, to?: ?string, policy?: ?string, version?: ?string, state?: ?string, hour?: ?string} $filters
      *
@@ -242,12 +253,12 @@ class AnaliseRepository
      */
     public function fetchTariffCounts(string $source, array $filters = []): array
     {
-        $sql = "SELECT ISNULL(t.tariff_name, '(brak)') AS policy, ISNULL(car.tariff_version_name, '(brak)') AS version, COUNT(*) AS cnt "
+        $sql = "SELECT ISNULL(t.tariff_name, '(brak)') AS policy, ISNULL(tv.tariff_version_name, '(brak)') AS version, COUNT(*) AS cnt "
             . $this->from($source)
             . ' WHERE ' . self::COMPLETE_JOB;
 
         [$filter, $params] = $this->filters($filters);
-        $sql .= $filter . ' GROUP BY t.tariff_name, car.tariff_version_name ORDER BY policy, cnt DESC';
+        $sql .= $filter . ' GROUP BY t.tariff_name, tv.tariff_version_name ORDER BY policy, cnt DESC';
 
         $statement = $this->connection($filters)->prepare($sql);
         $statement->execute($params);
@@ -265,31 +276,24 @@ class AnaliseRepository
      */
     public function fetchFilterOptions(string $source, array $filters = []): array
     {
-        $policy = $filters['policy'] ?? null;
         $from = $this->from($source);
         $pdo = $this->connection($filters);
 
-        $policies = $pdo->query(
-            'SELECT DISTINCT t.tariff_name AS value ' . $from . ' WHERE ' . self::COMPLETE_JOB . ' AND t.tariff_name IS NOT NULL ORDER BY value'
-        )->fetchAll(PDO::FETCH_COLUMN);
+        // Każda lista jest zawężana filtrami (data, stan, godzina), z pominięciem własnego filtra
+        $options = function (string $column, array $ignore) use ($pdo, $from, $filters): array {
+            [$filter, $params] = $this->filters(array_diff_key($filters, array_flip($ignore)));
+            $statement = $pdo->prepare(
+                "SELECT DISTINCT $column AS value $from WHERE " . self::COMPLETE_JOB . " AND $column IS NOT NULL" . $filter . ' ORDER BY value'
+            );
+            $statement->execute($params);
 
-        $sql = 'SELECT DISTINCT car.tariff_version_name AS value ' . $from . ' WHERE ' . self::COMPLETE_JOB . ' AND car.tariff_version_name IS NOT NULL';
-        $params = [];
-        if ($policy !== null) {
-            $sql .= ' AND t.tariff_name = :policy';
-            $params['policy'] = $policy;
-        }
-        $statement = $pdo->prepare($sql . ' ORDER BY value');
-        $statement->execute($params);
-
-        $states = $pdo->query(
-            'SELECT DISTINCT car.car_state_name AS value ' . $from . ' WHERE ' . self::COMPLETE_JOB . ' AND car.car_state_name IS NOT NULL ORDER BY value'
-        )->fetchAll(PDO::FETCH_COLUMN);
+            return array_map('strval', $statement->fetchAll(PDO::FETCH_COLUMN));
+        };
 
         return [
-            'states' => array_map('strval', $states),
-            'policies' => array_map('strval', $policies),
-            'versions' => array_map('strval', $statement->fetchAll(PDO::FETCH_COLUMN)),
+            'states' => $options(self::GROUPS['state'], ['state']),
+            'policies' => $options(self::GROUPS['policy'], ['policy', 'version']),
+            'versions' => $options(self::GROUPS['version'], ['version']),
         ];
     }
 
@@ -341,6 +345,16 @@ class AnaliseRepository
         return [$sql, $params];
     }
 
+    private function environmentUrl(string $environment): ?string
+    {
+        return match ($environment) {
+            'testing' => $this->testingUrl,
+            'staging' => $this->stagingUrl,
+            'production' => $this->productionUrl,
+            default => null,
+        };
+    }
+
     private function connection(array $filters): PDO
     {
         $environment = (string) ($filters['environment'] ?? '');
@@ -351,7 +365,7 @@ class AnaliseRepository
             return $this->connections[$environment];
         }
 
-        $url = $environment === 'testing' ? $this->testingUrl : $this->stagingUrl;
+        $url = $this->environmentUrl($environment);
         $variable = 'DATABASE_URL_SZYNSZYL_' . strtoupper($environment);
         if ($url === null || $url === '') {
             throw new InvalidArgumentException("Brak konfiguracji $variable.");

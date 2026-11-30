@@ -736,8 +736,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 <ul class="dropdown-menu alert-success" role="menu" style="list-style: none; margin: 0; padding: 10px; display:block;">
                     <li>
                         <div class="dropdown-item" onClick="eventEdit();"><i class="fas fa-edit"></i> Edytuj czas pracy</div>
-                        <div class="dropdown-item" onClick="eventCopy(1);"><i class="fas fa-copy"></i> Powiel czas pracy (kilejny dzień [+1d])</div>
-                        <div class="dropdown-item" onClick="eventCopy(7);"><i class="fas fa-copy"></i> Powiel czas pracy (kilejny tydzień [+7d])</div>
+                        <div class="dropdown-item" onClick="eventCopy(1);"><i class="fas fa-copy"></i> Powiel czas pracy (kolejny dzień [+1d])</div>
+                        <div class="dropdown-item" onClick="eventCopy(7);"><i class="fas fa-copy"></i> Powiel czas pracy (kolejny tydzień [+7d])</div>
                         <div class="dropdown-item" onClick="eventDelete();"><i class="fas fa-trash-alt"></i> Usuń czas pracy</div>
                         <div class="dropdown-divider"></div>
                         <div class="dropdown-item" onClick="eventShow();"><i class="fas fa-search"></i> Wyświetl szczegóły czasu pracy</div>
