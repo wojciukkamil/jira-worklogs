@@ -667,10 +667,13 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         },
         eventContent: function (info) {
-            let title = info.event.title;
-            let icon = info.event.extendedProps.icon;
-            let desc = info.event.extendedProps.description;
-            let timeInterval = info.event.extendedProps.timeInterval;
+            const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[c]));
+            let title = esc(info.event.title);
+            let icon = esc(info.event.extendedProps.icon);
+            let desc = esc(info.event.extendedProps.description);
+            let timeInterval = esc(info.event.extendedProps.timeInterval);
             if (info.view.type != 'dayGridMonth') {
                 return {
                     html: `<div class="calendar-event" title="${title} - ${desc}"><img class="issue-item-avatar" src="${icon}"/><b>${title}</b> <span class="badge text-bg-secondary rounded-pill spent-time">${timeInterval}</span><br/><div class="event-desc">${desc}</div></div>`
