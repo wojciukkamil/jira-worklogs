@@ -7,67 +7,114 @@
 
 			<div class="container">
 				<div class="page-inner">
-					{% for type, messages in app.flashes %}
-						{% for message in messages %}
-							<div class="alert alert-{{ type == 'error' ? 'danger' : 'success' }}">{{ message }}</div>
-						{% endfor %}
-					{% endfor %}
-
 					<div class="card">
-						<div class="card-header"><h4 class="card-title">Szablony opisów pracy</h4></div>
-						<div class="card-body">
-							<table class="table table-striped align-middle">
-								<thead>
-									<tr>
-										<th style="width:120px">Klucz</th>
-										<th>Opis</th>
-										<th style="width:150px">Utworzono</th>
-										<th style="width:150px">Zmodyfikowano</th>
-										<th style="width:170px"></th>
-									</tr>
-								</thead>
-								<tbody>
-									{% for template in templates %}
-										<tr>
-											<td>
-												<form id="form-{{ template.id }}" action="{{ path('app_comment_templates_save') }}" method="post">
-													<input type="hidden" name="id" value="{{ template.id }}">
-													<input type="hidden" name="key" value="{{ template.key.value }}">
-												</form>
-													<b>{{ template.key.value }}</b>
-											</td>
-												<td><input type="text" form="form-{{ template.id }}" class="form-control" name="message" value="{{ template.message }}" required></td>
-												<td>{{ template.createdAt|date('Y-m-d H:i') }}</td>
-												<td>{{ template.updatedAt|date('Y-m-d H:i') }}</td>
-												<td class="text-end">
-													<button type="submit" form="form-{{ template.id }}" class="btn btn-primary btn-sm">Zapisz</button>
-													<button type="submit" form="form-{{ template.id }}" class="btn btn-danger btn-sm" formaction="{{ path('app_comment_templates_delete', {id: template.id}) }}" onclick="return confirm('Usunąć szablon?')">Usuń</button>
-												</td>
-										</tr>
-									{% else %}
-										<tr><td colspan="5" class="text-center text-muted">Brak szablonów</td></tr>
-									{% endfor %}
-								</tbody>
-							</table>
-
-							{% if freeKeys %}
-								<h5 class="mt-4">Dodaj szablon</h5>
-								<form action="{{ path('app_comment_templates_save') }}" method="post" class="row g-2">
-									<div class="col-md-2">
-										<select name="key" class="form-select" required>
-											{% for key in freeKeys %}
-												<option value="{{ key.value }}">{{ key.value }}</option>
-											{% endfor %}
-										</select>
-									</div>
-									<div class="col-md-8"><input type="text" class="form-control" name="message" placeholder="Opis pracy" required></div>
-									<div class="col-md-2"><button type="submit" class="btn btn-success w-100">Dodaj</button></div>
-								</form>
-							{% endif %}
+						{# <div class="card-header d-flex justify-content-between align-items-center">
+							<h4 class="card-title mb-0">Szablony opisów pracy</h4>
+							<button type="button" class="btn btn-success" id="commentTemplateAdd">Dodaj szablon</button>
+						</div> #}
+						<div class="card-body" id="commentTemplateTable">
+							{% include 'comment_template/table.html.twig' %}
 						</div>
 					</div>
 				</div>
 			</div>
 		</div>
 	</div>
+
+	<div class="modal fade" id="commentTemplateModal" tabindex="-1" aria-labelledby="commentTemplateModalLabel" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title" id="commentTemplateModalLabel">Szablon opisu pracy</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body"></div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Anuluj</button>
+					<button type="submit" class="btn btn-primary" id="commentTemplateSubmitButton">Zapisz</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<script>
+		function commentTemplateNotify(title, message, type, icon) {
+			$.notify({title: title, message: message, icon: icon}, {type: type, placement: {from: 'top', align: 'right'}, time: 300000});
+		}
+
+		function commentTemplateReload() {
+			$('#commentTemplateTable').load('/comment-templates/table');
+		}
+
+		function commentTemplateOpenForm(id) {
+			$.ajax({
+				url: '/comment-templates/form',
+				type: 'POST',
+				data: {id: id},
+				success: function (response) {
+					$('#commentTemplateModal .modal-body').html(response);
+					$('#commentTemplateModal').modal('show');
+				},
+				error: function (xhr) {
+					commentTemplateNotify('Wystąpił błąd!', (xhr.responseJSON && xhr.responseJSON.error) || 'Nie udało się otworzyć formularza.', 'danger', 'fa fa-bug');
+				}
+			});
+		}
+
+		$(function () {
+			$('#commentTemplateAdd').on('click', function () {
+				commentTemplateOpenForm('');
+			});
+
+			$('#commentTemplateTable').on('click', '.comment-template-edit', function () {
+				commentTemplateOpenForm($(this).data('id'));
+			});
+
+			$('#commentTemplateTable').on('click', '.comment-template-delete', function () {
+				const id = $(this).data('id');
+				swal({
+					title: 'Czy chcesz usunąć szablon?',
+					text: 'Operacja jest nieodwracalna!',
+					type: 'warning',
+					buttons: {
+						cancel: {visible: true, text: 'Anuluj', className: 'btn btn-danger'},
+						confirm: {text: 'Tak, usuwam', className: 'btn btn-success'}
+					}
+				}).then((willDelete) => {
+					if (!willDelete) {
+						commentTemplateNotify('Anulowano usunięcie szablonu!', 'Szablon nie został usunięty.', 'info', 'fa fa-bell');
+						return;
+					}
+					$.ajax({
+						url: '/comment-templates/delete',
+						type: 'POST',
+						data: {id: id},
+						success: function () {
+							commentTemplateNotify('Pomyślnie usunięto szablon!', 'Szablon został usunięty.', 'success', 'fa fa-bell');
+							commentTemplateReload();
+						},
+						error: function () {
+							commentTemplateNotify('Wystąpił błąd!', 'Nie udało się usunąć szablonu.', 'danger', 'fa fa-bug');
+						}
+					});
+				});
+			});
+
+			$('#commentTemplateSubmitButton').on('click', function () {
+				$.ajax({
+					url: '/comment-templates/save',
+					type: 'POST',
+					data: $('#commentTemplateForm').serialize(),
+					success: function () {
+						$('#commentTemplateModal').modal('hide');
+						commentTemplateNotify('Pomyślnie zapisano szablon!', 'Szablon został zapisany.', 'success', 'fa fa-bell');
+						commentTemplateReload();
+					},
+					error: function (xhr) {
+						commentTemplateNotify('Wystąpił błąd!', (xhr.responseJSON && xhr.responseJSON.error) || 'Nie udało się zapisać szablonu.', 'danger', 'fa fa-bug');
+					}
+				});
+			});
+		});
+	</script>
 {% endblock %}
