@@ -5,7 +5,8 @@ RUN apk update && apk add --no-cache \
     git \
     unzip \
     libzip-dev \
-    && docker-php-ext-install zip pdo_mysql
+    libpq-dev \
+    && docker-php-ext-install zip pdo_mysql pdo_pgsql
 
 # Sterownik MSSQL: Microsoft ODBC Driver 18 + rozszerzenie pdo_sqlsrv
 RUN set -eux; \
@@ -36,5 +37,9 @@ COPY . .
 # RUN composer install --no-scripts --optimize-autoloader
 COPY docker/php/php.ini /usr/local/etc/php/
 
+COPY docker/php/entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh
+
 EXPOSE 9000
+ENTRYPOINT ["entrypoint.sh"]
 CMD ["php-fpm"]

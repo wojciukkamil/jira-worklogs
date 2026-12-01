@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Helper\JiraDateTimeHelper;
+use App\Repository\JiraCommentsTemplateRepository;
 use App\Service\JiraApiClient;
 use DateTime;
 use DateTimeZone;
@@ -20,7 +21,8 @@ class WorklogsController extends AbstractController
 {
     private const STATUS_OK = 'OK';
     public function __construct(
-        private readonly JiraApiClient $apiClient
+        private readonly JiraApiClient $apiClient,
+        private readonly JiraCommentsTemplateRepository $commentsTemplateRepository
     ) {}
 
     #[Route('/update', name: 'update', methods: ['POST'])]
@@ -69,6 +71,7 @@ class WorklogsController extends AbstractController
             'start' => $startDate->format('Y-m-d H:i:s'),
             'end' => $endDate->format('Y-m-d H:i:s'),
             'message' => $requestData['worklog']['comment']['content'][0]['content'][0]['text'] ?? '',
+            'commentTemplates' => $this->commentsTemplateRepository->findForSelect(),
         ]);
     }
 
@@ -86,6 +89,7 @@ class WorklogsController extends AbstractController
             'start' => $startDate->format('Y-m-d\TH:i:s'),
             'end' => $endDate->format('Y-m-d\TH:i:s'),
             'message' => $requestData['worklog']['comment']['content'][0]['content'][0]['text'] ?? '',
+            'commentTemplates' => $this->commentsTemplateRepository->findForSelect(),
         ]);
     }
 

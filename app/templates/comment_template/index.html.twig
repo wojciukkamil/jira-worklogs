@@ -1,0 +1,73 @@
+{% extends 'layout/layout.html.twig' %}
+
+{% block content %}
+	<div class="wrapper">
+		<div class="main-panel">
+			{% include 'layout/header.html.twig' %}
+
+			<div class="container">
+				<div class="page-inner">
+					{% for type, messages in app.flashes %}
+						{% for message in messages %}
+							<div class="alert alert-{{ type == 'error' ? 'danger' : 'success' }}">{{ message }}</div>
+						{% endfor %}
+					{% endfor %}
+
+					<div class="card">
+						<div class="card-header"><h4 class="card-title">Szablony opisów pracy</h4></div>
+						<div class="card-body">
+							<table class="table table-striped align-middle">
+								<thead>
+									<tr>
+										<th style="width:120px">Klucz</th>
+										<th>Opis</th>
+										<th style="width:150px">Utworzono</th>
+										<th style="width:150px">Zmodyfikowano</th>
+										<th style="width:170px"></th>
+									</tr>
+								</thead>
+								<tbody>
+									{% for template in templates %}
+										<tr>
+											<td>
+												<form id="form-{{ template.id }}" action="{{ path('app_comment_templates_save') }}" method="post">
+													<input type="hidden" name="id" value="{{ template.id }}">
+													<input type="hidden" name="key" value="{{ template.key.value }}">
+												</form>
+													<b>{{ template.key.value }}</b>
+											</td>
+												<td><input type="text" form="form-{{ template.id }}" class="form-control" name="message" value="{{ template.message }}" required></td>
+												<td>{{ template.createdAt|date('Y-m-d H:i') }}</td>
+												<td>{{ template.updatedAt|date('Y-m-d H:i') }}</td>
+												<td class="text-end">
+													<button type="submit" form="form-{{ template.id }}" class="btn btn-primary btn-sm">Zapisz</button>
+													<button type="submit" form="form-{{ template.id }}" class="btn btn-danger btn-sm" formaction="{{ path('app_comment_templates_delete', {id: template.id}) }}" onclick="return confirm('Usunąć szablon?')">Usuń</button>
+												</td>
+										</tr>
+									{% else %}
+										<tr><td colspan="5" class="text-center text-muted">Brak szablonów</td></tr>
+									{% endfor %}
+								</tbody>
+							</table>
+
+							{% if freeKeys %}
+								<h5 class="mt-4">Dodaj szablon</h5>
+								<form action="{{ path('app_comment_templates_save') }}" method="post" class="row g-2">
+									<div class="col-md-2">
+										<select name="key" class="form-select" required>
+											{% for key in freeKeys %}
+												<option value="{{ key.value }}">{{ key.value }}</option>
+											{% endfor %}
+										</select>
+									</div>
+									<div class="col-md-8"><input type="text" class="form-control" name="message" placeholder="Opis pracy" required></div>
+									<div class="col-md-2"><button type="submit" class="btn btn-success w-100">Dodaj</button></div>
+								</form>
+							{% endif %}
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock %}

@@ -20,6 +20,15 @@
 		<input type="text" class="form-control" id="recipient-name" value="{{ timeSpent }}" name="worklog_form_time_spent" id="worklog_form_time_spent">
 	</div>
 	<div class="mb-3">
+		<label for="comment_template_select" class="col-form-label">Szablon opisu:</label>
+		<select class="form-select" id="comment_template_select">
+			<option value="">...</option>
+			{% for template in commentTemplates %}
+				<option value="{{ template.key }}" data-message="{{ template.message }}">{{ template.key }}</option>
+			{% endfor %}
+		</select>
+	</div>
+	<div class="mb-3">
 		<label for="message-text" class="col-form-label">Opis pracy:</label>
 		<textarea class="form-control" id="worklog_form_message" name="worklog_form_message">{{ message }}</textarea>
 	</div>
@@ -27,3 +36,22 @@
     <input type="hidden" name="issue_key" value="{{ issue.key }}"/>
     <input type="hidden" name="worklog_id" value="{{ worklog.id }}"/>
 </form>
+
+<script>
+	$(function () {
+		const $select = $('#comment_template_select');
+		const $message = $('#worklog_form_message');
+		$select.on('change', function () {
+			const text = $select.find('option:selected').data('message');
+			if (text !== undefined) {
+				$message.val(text);
+			}
+		});
+		$message.on('input', function () {
+			const text = $select.find('option:selected').data('message');
+			if (text !== undefined && $message.val() !== text) {
+				$select.val('');
+			}
+		});
+	});
+</script>

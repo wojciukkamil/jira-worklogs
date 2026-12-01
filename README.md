@@ -32,6 +32,8 @@ Nalezy zbudować kontener `docker`:
 docker compose up --build -d
 ```
 
+Baza `postgres` jest wymagana przez szablony opisów pracy. Kontener PHP przy starcie czeka na bazę i sam uruchamia migracje (`docker/php/entrypoint.sh`), które tworzą tabelę `jira_comments_template` wraz z domyślnymi danymi. Wymagane w `docker-compose.yml`: usługa `postgres` oraz zmienna `DATABASE_URL` w kontenerze `nginx_jira_php`, np. `postgresql://app:app@postgres:5432/app?serverVersion=16&charset=utf8`.
+
 ### 2.4 Istalacja zależności
 
 Aby zainstalować pakiety wymagane do działania aplikacji należy wewnątrz kontenera `nginx_jira_php` uruchomić:

@@ -24,6 +24,9 @@
 				<li class="nav-item">
 					<a class="nav-link text-white{{ currentPath == '/' ? ' active fw-bold border-bottom border-2 border-white' : '' }}" href="/"{% if currentPath == '/' %} aria-current="page"{% endif %}><i class="far fa-calendar-alt"></i> Kalendarz</a>
 				</li>
+				<li class="nav-item">
+					<a class="nav-link text-white{{ currentPath starts with '/comment-templates' ? ' active fw-bold border-bottom border-2 border-white' : '' }}" href="/comment-templates"{% if currentPath starts with '/comment-templates' %} aria-current="page"{% endif %}><i class="fas fa-comment-dots"></i> Szablony opisów</a>
+				</li>
 				{% if analise_enabled() %}
 				<li class="nav-item">
 					<a class="nav-link text-white{{ currentPath starts with '/analise' ? ' active fw-bold border-bottom border-2 border-white' : '' }}" href="/analise"{% if currentPath starts with '/analise' %} aria-current="page"{% endif %}><i class="fas fa-chart-line"></i> Analiza wznowień automatycznych</a>
