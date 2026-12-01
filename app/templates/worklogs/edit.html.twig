@@ -63,5 +63,13 @@
 				$button.text('...');
 			}
 		});
+
+		const current = $message.val();
+		$('#comment_template_menu .dropdown-item').filter(function () {
+			return $(this).data('key') && $(this).data('message') === current;
+		}).first().each(function () {
+			selectedMessage = current;
+			$button.text($(this).data('key'));
+		});
 	});
 </script>
