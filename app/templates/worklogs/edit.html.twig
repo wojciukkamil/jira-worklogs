@@ -20,37 +20,47 @@
 		<input type="text" class="form-control" id="recipient-name" value="{{ timeSpent }}" name="worklog_form_time_spent" id="worklog_form_time_spent">
 	</div>
 	<div class="mb-3">
-		<label for="comment_template_select" class="col-form-label">Szablon opisu:</label>
-		<select class="form-select" id="comment_template_select">
-			<option value="">...</option>
-			{% for template in commentTemplates %}
-				<option value="{{ template.key }}" data-message="{{ template.message }}">{{ template.key }}</option>
-			{% endfor %}
-		</select>
-	</div>
-	<div class="mb-3">
-		<label for="message-text" class="col-form-label">Opis pracy:</label>
-		<textarea class="form-control" id="worklog_form_message" name="worklog_form_message">{{ message }}</textarea>
+		<label for="worklog_form_message" class="form-label">Opis pracy:</label>
+		<div class="input-group">
+			<button class="btn btn-sm btn-outline-secondary dropdown-toggle rounded-bottom-0" type="button" id="comment_template_button" data-bs-toggle="dropdown" aria-expanded="false">...</button>
+			<ul class="dropdown-menu" id="comment_template_menu">
+				{% for template in commentTemplates %}
+					<li><a class="dropdown-item" href="#" data-key="{{ template.key }}" data-message="{{ template.message }}"><span class="template-key">{{ template.key }}</span><span class="template-message">{{ template.message }}</span></a></li>
+				{% endfor %}
+				<li><hr class="dropdown-divider"></li>
+				<li><a class="dropdown-item text-danger" href="#" data-key="" data-message=""><i class="fas fa-eraser"></i> Wyczyść pole</a></li>
+			</ul>
+		</div>
+		<textarea class="form-control rounded-top-0 border-top-0" id="worklog_form_message" name="worklog_form_message" rows="4">{{ message }}</textarea>
 	</div>
 
     <input type="hidden" name="issue_key" value="{{ issue.key }}"/>
     <input type="hidden" name="worklog_id" value="{{ worklog.id }}"/>
 </form>
 
+{% include 'worklogs/_comment_template_style.html.twig' %}
+
 <script>
 	$(function () {
-		const $select = $('#comment_template_select');
+		const $button = $('#comment_template_button');
 		const $message = $('#worklog_form_message');
-		$select.on('change', function () {
-			const text = $select.find('option:selected').data('message');
-			if (text !== undefined) {
-				$message.val(text);
-			}
+		let selectedMessage = null;
+
+		function selectTemplate(key, text) {
+			selectedMessage = key ? text : null;
+			$button.text(key || '...');
+			$message.val(text);
+		}
+
+		$('#comment_template_menu').on('click', '.dropdown-item', function (event) {
+			event.preventDefault();
+			selectTemplate($(this).data('key'), $(this).data('message'));
 		});
+
 		$message.on('input', function () {
-			const text = $select.find('option:selected').data('message');
-			if (text !== undefined && $message.val() !== text) {
-				$select.val('');
+			if (selectedMessage !== null && $message.val() !== selectedMessage) {
+				selectedMessage = null;
+				$button.text('...');
 			}
 		});
 	});
