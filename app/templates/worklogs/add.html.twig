@@ -38,7 +38,7 @@
 	<div class="mb-3">
 		<label for="worklog_form_message" class="form-label">Opis pracy:</label>
 		<div class="input-group">
-			<button class="btn btn-sm btn-outline-secondary dropdown-toggle rounded-bottom-0" type="button" id="comment_template_button" data-bs-toggle="dropdown" aria-expanded="false">...</button>
+			<button class="btn btn-sm btn-outline-secondary dropdown-toggle rounded-bottom-0" type="button" id="comment_template_button" data-bs-toggle="dropdown" aria-expanded="false">{{ defaultTemplate ? defaultTemplate.key : '...' }}</button>
 			<ul class="dropdown-menu" id="comment_template_menu">
 				{% for template in commentTemplates %}
 					<li><a class="dropdown-item" href="#" data-key="{{ template.key }}" data-message="{{ template.message }}"><span class="template-key">{{ template.key }}</span><span class="template-message">{{ template.message }}</span></a></li>
@@ -47,7 +47,7 @@
 				<li><a class="dropdown-item text-danger" href="#" data-key="" data-message=""><i class="fas fa-eraser"></i> Wyczyść pole</a></li>
 			</ul>
 		</div>
-		<textarea class="form-control rounded-top-0 border-top-0" id="worklog_form_message" name="worklog_add_form_message" rows="4">{{ message }}</textarea>
+		<textarea class="form-control rounded-top-0 border-top-0" id="worklog_form_message" name="worklog_add_form_message" rows="4">{{ defaultTemplate ? defaultTemplate.message : message }}</textarea>
 	</div>
 
 	{# <input type="hidden" name="issue_key" value="{{ issue.key }}"/> #}
@@ -105,9 +105,9 @@
 
 <script>
 	$(function () {
-		const $button = $('#comment_template_button');
-		const $message = $('#worklog_form_message');
-		let selectedMessage = null;
+		const $button = $('#worklogFormAdd #comment_template_button');
+		const $message = $('#worklogFormAdd #worklog_form_message');
+		let selectedMessage = {{ defaultTemplate ? defaultTemplate.message|json_encode|raw : 'null' }};
 
 		function selectTemplate(key, text) {
 			selectedMessage = key ? text : null;
@@ -115,7 +115,7 @@
 			$message.val(text);
 		}
 
-		$('#comment_template_menu').on('click', '.dropdown-item', function (event) {
+		$('#worklogFormAdd #comment_template_menu').on('click', '.dropdown-item', function (event) {
 			event.preventDefault();
 			selectTemplate($(this).data('key'), $(this).data('message'));
 		});
@@ -126,6 +126,5 @@
 				$button.text('...');
 			}
 		});
-		$('#comment_template_menu .dropdown-item[data-key="dev"]').trigger('click');
 	});
 </script>

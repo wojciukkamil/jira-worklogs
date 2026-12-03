@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Helper\JiraDateTimeHelper;
+use App\Enum\JiraCommentsTemplateKey;
 use App\Repository\JiraCommentsTemplateRepository;
 use App\Service\JiraApiClient;
 use DateTime;
@@ -66,12 +67,21 @@ class WorklogsController extends AbstractController
 
         $startDate = (new DateTime($requestData['worklog_started']));
         $endDate = (new DateTime($requestData['worklog_ended']));
+        $templates = $this->commentsTemplateRepository->findForSelect();
+        $defaultTemplate = null;
+        foreach ($templates as $template) {
+            if ($template['key'] === JiraCommentsTemplateKey::Dev->value) {
+                $defaultTemplate = $template;
+            }
+        }
+
         return $this->render('worklogs/add.html.twig', [
             'timeSpent' => JiraDateTimeHelper::intervalToString($startDate->diff($endDate)),
             'start' => $startDate->format('Y-m-d H:i:s'),
             'end' => $endDate->format('Y-m-d H:i:s'),
             'message' => $requestData['worklog']['comment']['content'][0]['content'][0]['text'] ?? '',
-            'commentTemplates' => $this->commentsTemplateRepository->findForSelect(),
+            'commentTemplates' => $templates,
+            'defaultTemplate' => $defaultTemplate,
         ]);
     }
 

@@ -42,8 +42,8 @@
 
 <script>
 	$(function () {
-		const $button = $('#comment_template_button');
-		const $message = $('#worklog_form_message');
+		const $button = $('#worklogForm #comment_template_button');
+		const $message = $('#worklogForm #worklog_form_message');
 		let selectedMessage = null;
 
 		function selectTemplate(key, text) {
@@ -52,7 +52,7 @@
 			$message.val(text);
 		}
 
-		$('#comment_template_menu').on('click', '.dropdown-item', function (event) {
+		$('#worklogForm #comment_template_menu').on('click', '.dropdown-item', function (event) {
 			event.preventDefault();
 			selectTemplate($(this).data('key'), $(this).data('message'));
 		});
@@ -65,7 +65,7 @@
 		});
 
 		const current = $message.val();
-		$('#comment_template_menu .dropdown-item').filter(function () {
+		$('#worklogForm #comment_template_menu .dropdown-item').filter(function () {
 			return $(this).data('key') && $(this).data('message') === current;
 		}).first().each(function () {
 			selectedMessage = current;
