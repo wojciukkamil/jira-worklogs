@@ -23,6 +23,7 @@ Do działania komunikacji z API JIRA wymagane są wartości:
 JIRA_URL=""
 JIRA_AUTH_EMAIL=""
 JIRA_AUTH_TOKEN=""
+DATABASE_URL=""
 ```
 
 ### 2.3 Uruchomienie kontenera
