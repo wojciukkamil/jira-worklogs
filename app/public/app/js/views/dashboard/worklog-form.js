@@ -41,6 +41,19 @@ $(function () {
             allowClear: true,
             theme: 'bootstrap-5',
             placeholder: 'Wpisz szukaną frazę',
+            templateSelection: function (item) {
+                const jiraUrl = $select.data('jira-url');
+                if (!item.id || !jiraUrl) {
+                    return item.text;
+                }
+                // mousedown nie może dotrzeć do select2, inaczej kliknięcie otworzy listę zamiast odnośnika
+                return $('<a target="_blank" rel="noopener"></a>')
+                    .attr('href', jiraUrl + '/browse/' + encodeURIComponent(item.id))
+                    .text(item.text)
+                    .on('mousedown', function (e) {
+                        e.stopPropagation();
+                    });
+            },
             minimumInputLength: 2,
             ajax: {
                 url: '/jira/issues',

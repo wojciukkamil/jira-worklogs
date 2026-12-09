@@ -1,9 +1,9 @@
 {{ form_start(form, {attr: form.vars.attr|merge({id: form.vars.id})}) }}
 	<div class="input-group input-group-lg">
 		<span class="input-group-text">Jira task:</span>
-		<input type="text" class="form-control" value="{{ form.issueKey.vars.value }}" disabled readonly>
+		<div class="form-control bg-light"><a href="{{ jira_url|trim('/', 'right') }}/browse/{{ form.issueKey.vars.value|url_encode }}" target="_blank" rel="noopener">{{ form.issueKey.vars.value }}</a></div>
 	</div>
-	<textarea class="form-control mt-3 mb-3" rows="2" disabled readonly>{{ summary }}</textarea>
+	<div class="form-control bg-light mt-3 mb-3"><a href="{{ jira_url|trim('/', 'right') }}/browse/{{ form.issueKey.vars.value|url_encode }}" target="_blank" rel="noopener">{{ summary }}</a></div>
 	{{ form_widget(form.issueKey) }}
 	{{ form_widget(form.worklogId) }}
 	{{ form_row(form.start) }}

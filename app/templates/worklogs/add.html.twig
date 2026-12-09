@@ -1,5 +1,5 @@
 {{ form_start(form, {attr: form.vars.attr|merge({id: form.vars.id})}) }}
-	{{ form_row(form.issueKey) }}
+	{{ form_row(form.issueKey, {attr: {'data-jira-url': jira_url|trim('/', 'right')}}) }}
 	{{ form_row(form.start) }}
 	{{ form_row(form.timeSpent) }}
 	{% include 'worklogs/_message_field.html.twig' with {form: form.message, commentTemplates: commentTemplates, selected: defaultTemplate} only %}
