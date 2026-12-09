@@ -3,6 +3,36 @@
 {% block settings_title %}Szablony opisów{% endblock %}
 
 {% block settings_content %}
+	<div class="mb-3">
+		<button class="btn btn-outline-primary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#commentTemplateFilters" aria-expanded="false" aria-controls="commentTemplateFilters">
+			<i class="fa fa-filter"></i> Filtry
+		</button>
+		<div class="collapse mt-3" id="commentTemplateFilters">
+			<div class="card card-body">
+				<div class="row g-3">
+					<div class="col-md-3">
+						<label class="form-label" for="filterKey">Klucz</label>
+						<input type="text" id="filterKey" class="form-control form-control-sm" data-filter-column="0">
+					</div>
+					<div class="col-md-3">
+						<label class="form-label" for="filterMessage">Opis</label>
+						<input type="text" id="filterMessage" class="form-control form-control-sm" data-filter-column="1">
+					</div>
+					<div class="col-md-3">
+						<label class="form-label" for="filterCreated">Utworzono</label>
+						<input type="text" id="filterCreated" class="form-control form-control-sm" placeholder="np. 2026-12" data-filter-column="2">
+					</div>
+					<div class="col-md-3">
+						<label class="form-label" for="filterUpdated">Zmodyfikowano</label>
+						<input type="text" id="filterUpdated" class="form-control form-control-sm" placeholder="np. 2026-12" data-filter-column="3">
+					</div>
+				</div>
+				<div class="mt-3">
+					<button type="button" class="btn btn-secondary btn-sm" id="commentTemplateFiltersClear">Wyczyść filtry</button>
+				</div>
+			</div>
+		</div>
+	</div>
 	<div id="commentTemplateTable" data-table-url="{{ path('app_settings_comment_templates_data') }}">
 		{% include 'settings/comment_template/table.html.twig' %}
 	</div>

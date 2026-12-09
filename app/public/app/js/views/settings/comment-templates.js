@@ -53,10 +53,19 @@ $(function () {
             },
         });
 
-        dt.columns().every(function (i) {
-            $('thead tr.filters th', dt.table().container()).eq(i).find('input').on('keyup change clear', (e) => {
-                if (this.search() !== e.target.value) this.search(e.target.value).draw();
-            });
+        let timer;
+        $('[data-filter-column]').on('input', function () {
+            const input = this;
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+                const column = dt.column($(input).data('filter-column'));
+                if (column.search() !== input.value) column.search(input.value).draw();
+            }, 400);
+        });
+
+        $('#commentTemplateFiltersClear').on('click', function () {
+            $('[data-filter-column]').val('');
+            dt.columns().search('').draw();
         });
     }
 
