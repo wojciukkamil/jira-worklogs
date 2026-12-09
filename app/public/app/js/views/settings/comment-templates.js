@@ -14,6 +14,20 @@ $(function () {
             lengthMenu: [10, 25, 50, 100],
             order: [[0, 'asc']],
             orderCellsTop: true,
+            dom: "<'row align-items-center mb-2'<'col-sm-6'l><'col-sm-6 d-flex justify-content-end'f>>" +
+                "<'row'<'col-12'tr>>" +
+                "<'row align-items-center'<'col-sm-5'i><'col-sm-7 d-flex justify-content-end'p>>",
+            initComplete: function () {
+                const $wrapper = $(this.api().table().container());
+                $wrapper.find('.dataTables_length select')
+                    .removeClass('custom-select custom-select-sm')
+                    .addClass('form-select form-select-sm d-inline-block mx-1')
+                    .css({ width: '90px', paddingRight: '2.25rem', backgroundPosition: 'right .75rem center' });
+                $wrapper.find('.dataTables_filter label').addClass('d-flex align-items-center mb-0');
+                $wrapper.find('.dataTables_filter input')
+                    .removeClass('form-control-sm')
+                    .addClass('form-control form-control-sm ms-2 w-auto');
+            },
             columns: [
                 { data: 'key', render: (v) => $('<b>').text(v).prop('outerHTML') },
                 { data: 'message', render: $.fn.dataTable.render.text() },
