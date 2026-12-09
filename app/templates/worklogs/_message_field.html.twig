@@ -1,0 +1,16 @@
+{# Pole opisu pracy z listą szablonów. Zmienne: form (pole message), commentTemplates, selected (opcjonalnie) #}
+<div class="mb-3 js-comment-picker" data-selected="{{ selected is defined and selected ? selected.message : '' }}">
+	{{ form_label(form) }}
+	<div class="input-group">
+		<button class="btn btn-sm btn-outline-secondary dropdown-toggle rounded-bottom-0 comment-template-button" type="button" data-bs-toggle="dropdown" aria-expanded="false">{{ selected is defined and selected ? selected.key : '...' }}</button>
+		<ul class="dropdown-menu comment-template-menu">
+			{% for template in commentTemplates %}
+				<li><a class="dropdown-item" href="#" data-key="{{ template.key }}" data-message="{{ template.message }}"><span class="template-key">{{ template.key }}</span><span class="template-message">{{ template.message }}</span></a></li>
+			{% endfor %}
+			<li><hr class="dropdown-divider"></li>
+			<li><a class="dropdown-item text-danger" href="#" data-key="" data-message=""><i class="fas fa-eraser"></i> Wyczyść pole</a></li>
+		</ul>
+	</div>
+	{{ form_widget(form, {attr: {class: 'rounded-top-0 border-top-0'}}) }}
+	{{ form_errors(form) }}
+</div>

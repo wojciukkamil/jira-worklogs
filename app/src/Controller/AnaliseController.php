@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
-use App\Service\JiraApiClient;
 use App\Service\AnaliseRepository;
 use InvalidArgumentException;
 use Symfony\Bridge\Twig\Attribute\Template;
@@ -23,7 +22,6 @@ class AnaliseController
     private const EXPORT_MAX = 200000;
 
     public function __construct(
-        private readonly JiraApiClient $jiraApiClient,
         private readonly AnaliseRepository $analiseRepository
     ) {}
 

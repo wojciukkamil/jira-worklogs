@@ -1,0 +1,22 @@
+{% extends 'settings/_layout.html.twig' %}
+
+{% block settings_title %}Szablony opisów{% endblock %}
+
+{% block settings_content %}
+	<div id="commentTemplateTable" data-table-url="{{ path('app_settings_comment_templates_data') }}">
+		{% include 'settings/comment_template/table.html.twig' %}
+	</div>
+{% endblock %}
+
+{% block page_footer %}
+	{% embed 'components/modal.html.twig' with {id: 'commentTemplateModal', title: 'Szablon opisu pracy'} %}
+		{% block footer %}
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Anuluj</button>
+			<button type="submit" class="btn btn-primary" form="comment_template">Zapisz</button>
+		{% endblock %}
+	{% endembed %}
+{% endblock %}
+
+{% block page_javascripts %}
+	<script src="/app/js/views/settings/comment-templates.js"></script>
+{% endblock %}

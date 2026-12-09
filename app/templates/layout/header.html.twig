@@ -1,9 +1,10 @@
 {% set jiraUser = app.session.get('jiraAuthUser') %}
+{% set currentPath = app.request.pathInfo %}
 <div class="main-header">
 	<div class="main-header-logo">
 		<div class="logo-header" data-background-color="dark">
 			<a href="/" class="logo">
-				<img src="app/images/jira-logo.png" alt="navbar brand" class="navbar-brand" height="20">
+				<img src="/app/images/jira-logo.png" alt="navbar brand" class="navbar-brand" height="20">
 			</a>
 			<button class="topbar-toggler more">
 				<i class="gg-more-vertical-alt"></i>
@@ -14,35 +15,35 @@
 		<div class="container-fluid">
 			<nav class="navbar navbar-header-left navbar-expand-lg navbar-form nav-search p-0 d-none d-lg-flex">
 				<a href="/" class="d-flex align-items-center text-decoration-none">
-					<img src="app/images/jira-logo.png" alt="navbar brand" class="navbar-brand" height="50"/>
+					<img src="/app/images/jira-logo.png" alt="navbar brand" class="navbar-brand" height="50"/>
 					<h3 style="color:white;" class="mb-0">Jira - Worklogs</h3>
 				</a>
 			</nav>
 
 			<ul class="navbar-nav topbar-nav ms-md-auto align-items-center">
-				{% set currentPath = app.request.pathInfo %}
 				<li class="nav-item">
 					<a class="nav-link text-white{{ currentPath == '/' ? ' active fw-bold border-bottom border-2 border-white' : '' }}" href="/"{% if currentPath == '/' %} aria-current="page"{% endif %}><i class="far fa-calendar-alt"></i> Kalendarz</a>
-				</li>
-				<li class="nav-item">
-					<a class="nav-link text-white{{ currentPath starts with '/comment-templates' ? ' active fw-bold border-bottom border-2 border-white' : '' }}" href="/comment-templates"{% if currentPath starts with '/comment-templates' %} aria-current="page"{% endif %}><i class="fas fa-comment-dots"></i> Szablony opisów</a>
 				</li>
 				{% if analise_enabled() %}
 				<li class="nav-item">
 					<a class="nav-link text-white{{ currentPath starts with '/analise' ? ' active fw-bold border-bottom border-2 border-white' : '' }}" href="/analise"{% if currentPath starts with '/analise' %} aria-current="page"{% endif %}><i class="fas fa-chart-line"></i> Analiza wznowień automatycznych</a>
 				</li>
 				{% endif %}
-				{% if jiraUser is not empty %}
-					<li class="nav-item topbar-user dropdown hidden-caret">
-						<a class="dropdown-toggle profile-pic" data-bs-toggle="dropdown" href="#" aria-expanded="false">
+				<li class="nav-item topbar-user dropdown hidden-caret">
+					<a class="dropdown-toggle profile-pic" data-bs-toggle="dropdown" href="#" aria-expanded="false">
+						{% if jiraUser is not empty %}
 							<div class="avatar-sm">
 								<img src="{{ jiraUser['avatarUrls']['48x48'] }}" alt="..." class="avatar-img rounded-circle">
 							</div>
 							<span class="profile-username">
 								<span class="fw-bold">{{ jiraUser['displayName'] }}</span>
 							</span>
-						</a>
-						<ul class="dropdown-menu dropdown-user animated fadeIn">
+						{% else %}
+							<i class="fas fa-user-circle fa-2x"></i>
+						{% endif %}
+					</a>
+					<ul class="dropdown-menu dropdown-user animated fadeIn">
+						{% if jiraUser is not empty %}
 							<li>
 								<div class="user-box">
 									<div class="avatar-lg"><img src="{{ jiraUser['avatarUrls']['48x48'] }}" alt="image profile" class="avatar-img rounded"></div>
@@ -52,9 +53,13 @@
 									</div>
 								</div>
 							</li>
-						</ul>
-					</li>
-				{% endif %}
+							<li><div class="dropdown-divider"></div></li>
+						{% endif %}
+						<li>
+							<a class="dropdown-item{{ currentPath starts with '/settings' ? ' active' : '' }}" href="{{ path('app_settings_index') }}"><i class="fas fa-cog"></i> Ustawienia</a>
+						</li>
+					</ul>
+				</li>
 			</ul>
 		</div>
 	</nav>

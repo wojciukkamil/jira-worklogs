@@ -1,0 +1,4 @@
+{{ form_start(form, {attr: form.vars.attr|merge({id: form.vars.id})}) }}
+	{{ form_row(form.key) }}
+	{{ form_row(form.message) }}
+{{ form_end(form) }}

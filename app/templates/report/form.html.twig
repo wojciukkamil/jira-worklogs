@@ -1,10 +1,4 @@
-<form action="#" method="get" id="reportGenerateForm">
-	<div class="mb-3">
-		<label for="recipient-name" class="col-form-label">Data od:</label>
-		<input type="datetime-local" class="form-control" id="recipient-name" value="{{ startDate }}" name="startDate" id="startDate">
-	</div>
-	<div class="mb-3">
-		<label for="recipient-name" class="col-form-label">Data do:</label>
-		<input type="datetime-local" class="form-control" id="recipient-name" value="{{ endDate }}" name="endDate" id="endDate">
-	</div>
-</form>
+{{ form_start(form, {attr: form.vars.attr|merge({id: form.vars.id})}) }}
+	{{ form_row(form.startDate) }}
+	{{ form_row(form.endDate) }}
+{{ form_end(form) }}

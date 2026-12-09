@@ -1,173 +1,63 @@
-{% extends 'layout/layout.html.twig' %}
+{% extends 'layout/page.html.twig' %}
 
-{% block content %}
-	<script src="app/js/fullcalendar.js"></script>
-	<script src="app/js/select2.js"></script>
+{% block page_stylesheets %}
+	<link rel="stylesheet" href="/app/css/select2.css">
+	<link rel="stylesheet" href="/app/css/select2_bootstrap5.css">
+	<link rel="stylesheet" href="/app/css/components/comment-template-picker.css">
+	<link rel="stylesheet" href="/app/css/views/dashboard.css">
+{% endblock %}
 
-    <script src="app/js/jiracalendar.js"></script>
-
-	<div class="wrapper">
-		<div class="main-panel">
-			{% include 'layout/header.html.twig' %}
-
-			<div class="container">
-				<div class="page-inner">
-					<div class="row">
-						<div class="col-md-12">
-
-							<div class="card">
-								<div class="card-body">
-								{# <ul class="nav nav-pills nav-secondary nav-pills-no-bd" id="pills-tab-without-border" role="tablist">
-										<li class="nav-item submenu" role="presentation">
-											<a class="nav-link" id="pills-home-tab-nobd" data-bs-toggle="pill" href="#pills-home-nobd" role="tab" aria-controls="pills-home-nobd" aria-selected="false" tabindex="-1">Home</a>
-										</li>
-										<li class="nav-item submenu" role="presentation">
-											<a class="nav-link active" id="pills-profile-tab-nobd" data-bs-toggle="pill" href="#pills-profile-nobd" role="tab" aria-controls="pills-profile-nobd" aria-selected="true">Profile</a>
-										</li>
-										<li class="nav-item submenu" role="presentation">
-											<a class="nav-link" id="pills-contact-tab-nobd" data-bs-toggle="pill" href="#pills-contact-nobd" role="tab" aria-controls="pills-contact-nobd" aria-selected="false" tabindex="-1">Contact</a>
-										</li>
-									</ul>
-									<div class="tab-content mt-2 mb-3" id="pills-without-border-tabContent">
-										<div class="tab-pane fade" id="pills-home-nobd" role="tabpanel" aria-labelledby="pills-home-tab-nobd">
-											<p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean.</p>
-
-											<p>A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradisematic country, in which roasted parts of sentences fly into your mouth.</p>
-										</div>
-										<div class="tab-pane fade active show" id="pills-profile-nobd" role="tabpanel" aria-labelledby="pills-profile-tab-nobd">
-											<p>Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic life One day however a small line of blind text by the name of Lorem Ipsum decided to leave for the far World of Grammar.</p>
-											<p>The Big Oxmox advised her not to do so, because there were thousands of bad Commas, wild Question Marks and devious Semikoli, but the Little Blind Text didn’t listen. She packed her seven versalia, put her initial into the belt and made herself on the way.
-											</p>
-										</div>
-										<div class="tab-pane fade" id="pills-contact-nobd" role="tabpanel" aria-labelledby="pills-contact-tab-nobd">
-											<p>Pityful a rethoric question ran over her cheek, then she continued her way. On her way she met a copy. The copy warned the Little Blind Text, that where it came from it would have been rewritten a thousand times and everything that was left from its origin would be the word "and" and the Little Blind Text should turn around and return to its own, safe country.</p>
-
-											<p> But nothing the copy said could convince her and so it didn’t take long until a few insidious Copy Writers ambushed her, made her drunk with Longe and Parole and dragged her into their agency, where they abused her for their</p>
-										</div>
-									</div> #}
-									<div class="tab-content mt-2 mb-3" id="pills-tabContent">
-										<div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">
-											<p>
-												<div id='calendar' style=''></div>
-												<div id="loading" id="loader" class="loader" style="display:none;"></div>
-											</p>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
+{% block page_content %}
+	{% if app.session.get('jiraAuthUser') is empty %}
+		<div class="alert alert-warning">Nie udało się pobrać użytkownika Jiry. Sprawdź konfigurację połączenia.</div>
+	{% endif %}
+	<div class="row">
+		<div class="col-md-12">
+			<div class="card">
+				<div class="card-body">
+					<div id="calendar" data-jira-url="{{ jira_url }}"></div>
+					<div id="loading" class="loader" style="display:none;"></div>
 				</div>
 			</div>
 		</div>
 	</div>
+{% endblock %}
 
-	<!-- Edycja -->
-	<div class="modal fade" id="editEventModal" tabindex="-1" aria-labelledby="editEventModalLabel" aria-hidden="true">
-		<div class="modal-dialog modal-dialog-centered modal-dialog-scrollabl">
-			<div
-				class="modal-content">
-
-				<!-- Nagłówek modala -->
-				<div class="modal-header">
-					<h5 class="modal-title" id="editEventModalLabel">Edycja czasu pracy</h5>
-					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-				</div>
-
-				<!-- Treść modala (Formularz) -->
-				<div class="modal-body"></div>
-
-				<!-- Stopka modala -->
-				<div class="modal-footer">
-					<div style="width:29%">
-						<button type="button" class="btn btn-danger  btn-left" data-bs-toggle="modal" id="confirmDelete">
-							Usuń
-						</button>
-					</div>
-					<button type="button" class="btn btn-info" data-bs-dismiss="modal" id="copyToNextDay">Kopiuj (na kolejny dzień)</button>
-					<button type="button" class="btn btn-success" data-bs-dismiss="modal" id="goToJiraIssue">Przejdź do JIRA</button>
-					<br/>
-					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Anuluj</button>
-					<button type="submit" class="btn btn-primary" id="worklogSubmitButton">Zapisz czas pracy</button>
-				</div>
-
+{% block page_footer %}
+	{% embed 'components/modal.html.twig' with {id: 'editEventModal', title: 'Edycja czasu pracy'} %}
+		{% block footer %}
+			<div style="width:29%">
+				<button type="button" class="btn btn-danger btn-left" id="confirmDelete">Usuń</button>
 			</div>
-		</div>
-	</div>
+			<button type="button" class="btn btn-info" data-bs-dismiss="modal" id="copyToNextDay">Kopiuj (na kolejny dzień)</button>
+			<button type="button" class="btn btn-success" data-bs-dismiss="modal" id="goToJiraIssue">Przejdź do JIRA</button>
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Anuluj</button>
+			<button type="submit" class="btn btn-primary" form="worklog_edit">Zapisz czas pracy</button>
+		{% endblock %}
+	{% endembed %}
 
-	<div class="modal fade" id="showEventModal" tabindex="-1" aria-labelledby="showEventModalLabel" aria-hidden="true">
-		<div class="modal-dialog modal-dialog-centered modal-dialog-scrollabl">
-			<div
-				class="modal-content">
+	{% include 'components/modal.html.twig' with {id: 'showEventModal', title: 'Podgląd czasu pracy'} only %}
 
-				<!-- Nagłówek modala -->
-				<div class="modal-header">
-					<h5 class="modal-title" id="showEventModalLabel">Podgląd czasu pracy</h5>
-					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-				</div>
+	{% embed 'components/modal.html.twig' with {id: 'addEventModal', title: 'Dodawanie czasu pracy'} %}
+		{% block footer %}
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Anuluj</button>
+			<button type="submit" class="btn btn-primary" form="worklog_add">Dodaj czas pracy</button>
+		{% endblock %}
+	{% endembed %}
 
-				<!-- Treść modala (Formularz) -->
-				<div class="modal-body"></div>
+	{% embed 'components/modal.html.twig' with {id: 'reportGenerateModal', title: 'Generowanie raportu czasu pracy'} %}
+		{% block footer %}
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Anuluj</button>
+			<button type="submit" class="btn btn-primary" form="report_range">Generuj raport</button>
+		{% endblock %}
+	{% endembed %}
+{% endblock %}
 
-				<!-- Stopka modala -->
-				<div class="modal-footer">
-					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Zamknij</button>
-				</div>
-
-			</div>
-		</div>
-	</div>
-
-	<!-- Dodawanie -->
-	<div class="modal fade" id="addEventModal" tabindex="-1" aria-labelledby="editEventModalLabel" aria-hidden="true">
-		<div class="modal-dialog  modal-dialog-centered modal-dialog-scrollabl">
-			<div
-				class="modal-content">
-
-				<!-- Nagłówek modala -->
-				<div class="modal-header">
-					<h5 class="modal-title" id="editEventModalLabel">Dodawanie czasu pracy</h5>
-					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-				</div>
-
-				<!-- Treść modala (Formularz) -->
-				<div class="modal-body"></div>
-
-				<!-- Stopka modala -->
-				<div class="modal-footer">
-					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Anuluj</button>
-					<button type="submit" class="btn btn-primary" id="worklogAddSubmitButton">Dodaj czas pracy</button>
-				</div>
-
-			</div>
-		</div>
-	</div>
-
-
-	<!-- Raport -->
-	<div class="modal fade" id="reportGenerateModal" tabindex="-1" aria-labelledby="editEventModalLabel" aria-hidden="true">
-		<div class="modal-dialog  modal-dialog-centered modal-dialog-scrollabl">
-			<div class="modal-content">
-
-				<!-- Nagłówek modala -->
-				<div class="modal-header">
-					<h5 class="modal-title" id="raportGenerateModalLabel">Generowanie raportu czasu pracy</h5>
-					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-				</div>
-
-				<!-- Treść modala (Formularz) -->
-				<div class="modal-body"></div>
-
-				<!-- Stopka modala -->
-				<div class="modal-footer">
-					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Anuluj</button>
-					<button type="submit" class="btn btn-primary" id="raportGenerateSubmitButton">Generuj raport</button>
-				</div>
-
-			</div>
-		</div>
-	</div>
-
-
-
+{% block page_javascripts %}
+	<script src="/app/js/fullcalendar.js"></script>
+	<script src="/app/js/select2.js"></script>
+	<script src="/app/js/views/dashboard/helpers.js"></script>
+	<script src="/app/js/views/dashboard/worklog-modals.js"></script>
+	<script src="/app/js/views/dashboard/worklog-form.js"></script>
+	<script src="/app/js/views/dashboard/calendar.js"></script>
 {% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'layout/page.html.twig' %}
+
+{% block page_stylesheets %}
+	<link rel="stylesheet" href="/app/css/views/settings.css">
+{% endblock %}
+
+{% block page_content %}
+	<div class="row">
+		<div class="col-md-3">
+			<div class="card">
+				<div class="card-body p-2">
+					<div class="settings-menu">
+						{% for section in settings_menu() %}
+							{% set sectionActive = false %}
+							{% for item in section.items %}
+								{% if app.request.attributes.get('_route') starts with item.route|replace({'_index': ''}) %}
+									{% set sectionActive = true %}
+								{% endif %}
+							{% endfor %}
+							<a class="settings-menu-section d-flex justify-content-between align-items-center{{ sectionActive ? '' : ' collapsed' }}" data-bs-toggle="collapse" href="#settings-{{ section.id }}" role="button" aria-expanded="{{ sectionActive ? 'true' : 'false' }}">
+								<span><i class="{{ section.icon }} me-2"></i>{{ section.label }}</span>
+								<i class="fas fa-chevron-down small"></i>
+							</a>
+							<div class="collapse{{ sectionActive ? ' show' : '' }}" id="settings-{{ section.id }}">
+								<ul class="list-unstyled mb-2 ms-4">
+									{% for item in section.items %}
+										<li><a class="settings-menu-item" href="{{ path(item.route) }}">{{ item.label }}</a></li>
+									{% endfor %}
+								</ul>
+							</div>
+						{% endfor %}
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-md-9">
+			<div class="card">
+				<div class="card-header">
+					<h4 class="card-title mb-0">{% block settings_title %}Ustawienia{% endblock %}</h4>
+				</div>
+				<div class="card-body">
+					{% block settings_content %}{% endblock %}
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock %}

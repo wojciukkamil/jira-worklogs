@@ -1,0 +1,37 @@
+#listTable thead th.sorting,
+#listTable thead th.sorting_asc,
+#listTable thead th.sorting_desc {
+    cursor: pointer;
+    position: relative;
+    padding-right: 28px;
+    white-space: nowrap;
+    background-image: none !important;
+}
+#listTable thead th.sorting::before,
+#listTable thead th.sorting_asc::before,
+#listTable thead th.sorting_desc::before { content: none !important; }
+#listTable thead th.sorting::after,
+#listTable thead th.sorting_asc::after,
+#listTable thead th.sorting_desc::after {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 1;
+}
+#listTable thead th.sorting::after { content: "\21C5"; opacity: .3; }
+#listTable thead th.sorting_asc::after { content: "\25B2"; color: #177dff; }
+#listTable thead th.sorting_desc::after { content: "\25BC"; color: #177dff; }
+#listTable thead th.sorting_asc,
+#listTable thead th.sorting_desc { color: #177dff; }
+/* Kolumna z czasem zawsze widoczna, nawet przy przewijaniu tabeli */
+#listTable th:last-child,
+#listTable td:last-child {
+    position: sticky;
+    right: 0;
+    z-index: 1;
+    background: #fff;
+    box-shadow: -4px 0 6px -4px rgba(0, 0, 0, .25);
+}
+#listTable tbody tr:nth-child(odd) td:last-child { background: #f7f7f7; }
+#listTable tbody tr:hover td:last-child { background: #ececec; }

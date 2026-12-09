@@ -1,0 +1,28 @@
+.settings-menu-section {
+	padding: 10px 12px;
+	font-weight: 600;
+	color: #2a2f5b;
+	border-radius: 6px;
+	text-decoration: none;
+}
+
+.settings-menu-section:hover {
+	background: #f1f5ff;
+}
+
+.settings-menu-section[aria-expanded="true"] .fa-chevron-down {
+	transform: rotate(180deg);
+}
+
+.settings-menu-item {
+	display: block;
+	padding: 6px 10px;
+	border-radius: 6px;
+	color: #444;
+	text-decoration: none;
+}
+
+.settings-menu-item:hover {
+	background: #eef4ff;
+	color: #177dff;
+}
