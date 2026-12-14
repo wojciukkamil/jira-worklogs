@@ -1,0 +1,37 @@
+{% extends 'settings/_layout.html.twig' %}
+
+{% block page_stylesheets %}
+	{{ parent() }}
+	<link rel="stylesheet" href="/app/css/views/dashboard.css">
+	<link rel="stylesheet" href="/app/css/views/vacations.css">
+{% endblock %}
+
+{% block settings_title %}Urlopy{% endblock %}
+
+{% block settings_content %}
+	<p class="text-muted">Kliknij dni, aby je zaznaczyć (wielokrotny wybór), a następnie użyj przycisków poniżej. Weekendów i świąt nie można wybrać jako urlop.</p>
+	<div class="mb-3 d-flex gap-2">
+		<button type="button" class="btn btn-primary btn-sm" id="vacationAdd" disabled>Dodaj urlop</button>
+		<button type="button" class="btn btn-outline-primary btn-sm" id="vacationEdit" disabled>Zmień datę</button>
+		<button type="button" class="btn btn-danger btn-sm" id="vacationDelete" disabled>Usuń urlop</button>
+		<button type="button" class="btn btn-secondary btn-sm" id="vacationClear" disabled>Wyczyść zaznaczenie</button>
+	</div>
+	<div id="vacationCalendar"
+		data-data-url="{{ path('app_settings_vacations_data') }}"
+		data-new-url="{{ path('app_settings_vacations_new') }}"
+		data-delete-url="{{ path('app_settings_vacations_delete') }}"></div>
+{% endblock %}
+
+{% block page_footer %}
+	{% embed 'components/modal.html.twig' with {id: 'vacationModal', title: 'Urlop'} %}
+		{% block footer %}
+			<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Anuluj</button>
+			<button type="submit" class="btn btn-primary" form="vacation_form">Zapisz</button>
+		{% endblock %}
+	{% endembed %}
+{% endblock %}
+
+{% block page_javascripts %}
+	<script src="/app/js/fullcalendar.js"></script>
+	<script src="/app/js/views/settings/vacations.js"></script>
+{% endblock %}

@@ -6,7 +6,8 @@
 	text-decoration: none;
 }
 
-.settings-menu-section:hover {
+.settings-menu-section:hover,
+.settings-menu-section.active {
 	background: #f1f5ff;
 }
 
@@ -22,7 +23,12 @@
 	text-decoration: none;
 }
 
-.settings-menu-item:hover {
+.settings-menu-item:hover,
+.settings-menu-item.active {
 	background: #eef4ff;
+	color: #177dff;
+}
+
+.settings-menu-section.active {
 	color: #177dff;
 }

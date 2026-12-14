@@ -23,6 +23,13 @@ final class SettingsMenu
                     ['label' => 'Szablony opisów', 'route' => 'app_settings_comment_templates_index'],
                 ],
             ],
+            [
+                'id' => 'vacations',
+                'label' => 'Urlopy',
+                'icon' => 'fas fa-umbrella-beach',
+                'route' => 'app_settings_vacations_index',
+                'items' => [],
+            ],
         ];
     }
 }

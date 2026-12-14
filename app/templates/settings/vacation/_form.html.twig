@@ -1,0 +1,6 @@
+{% if delete|default(false) %}
+	<p>Czy na pewno usunąć zaznaczone urlopy?</p>
+{% endif %}
+{{ form_start(form, {attr: form.vars.attr|merge({id: 'vacation_form'})}) }}
+	{{ form_widget(form) }}
+{{ form_end(form) }}

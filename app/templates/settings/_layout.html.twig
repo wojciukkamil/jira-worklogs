@@ -11,7 +11,12 @@
 				<div class="card-body p-2">
 					<div class="settings-menu">
 						{% for section in settings_menu() %}
-							{% set sectionActive = false %}
+							{% if section.route is defined %}
+							<a class="settings-menu-section d-flex align-items-center{{ app.request.attributes.get('_route') starts with section.route|replace({'_index': ''}) ? ' active' : '' }}" href="{{ path(section.route) }}">
+								<span><i class="{{ section.icon }} me-2"></i>{{ section.label }}</span>
+							</a>
+						{% else %}
+						{% set sectionActive = false %}
 							{% for item in section.items %}
 								{% if app.request.attributes.get('_route') starts with item.route|replace({'_index': ''}) %}
 									{% set sectionActive = true %}
@@ -24,10 +29,11 @@
 							<div class="collapse{{ sectionActive ? ' show' : '' }}" id="settings-{{ section.id }}">
 								<ul class="list-unstyled mb-2 ms-4">
 									{% for item in section.items %}
-										<li><a class="settings-menu-item" href="{{ path(item.route) }}">{{ item.label }}</a></li>
+										<li><a class="settings-menu-item{{ app.request.attributes.get('_route') starts with item.route|replace({'_index': ''}) ? ' active' : '' }}" href="{{ path(item.route) }}">{{ item.label }}</a></li>
 									{% endfor %}
 								</ul>
 							</div>
+						{% endif %}
 						{% endfor %}
 					</div>
 				</div>

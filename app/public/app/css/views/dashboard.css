@@ -9,7 +9,12 @@
   background-color: #f1aeb5 !important;
 }
 
-.holiday-name {
+.fc-vacation {
+  background-color: #d1e7dd !important;
+}
+
+.holiday-name,
+.header_summary_time.day-off-name {
   font-size: 10px;
   font-weight: 700;
   color: #842029;

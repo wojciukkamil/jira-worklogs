@@ -136,7 +136,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 + '<div class="header_summary_time header_summary_time_' + dateStr + '">---</div>';
         },
         eventsSet: function () {
-            $('.header_summary_time').html('---');
+            $('.header_summary_time').removeClass('day-off-name').html('---');
             let times = {};
             $.each(calendar.getEvents(), function (key, event) {
                 if (event.start && event.end) {
@@ -151,10 +151,12 @@ document.addEventListener('DOMContentLoaded', function () {
                 $('.header_summary_time_' + day).html(hours + 'h ' + (mins > 0 ? mins + 'm' : ''));
             });
 
+            markPublicHolidays();
             updateWorklogSummary(calendar);
         },
         datesSet: function () {
             loadPublicHolidaysForRange(calendar);
+            loadVacationsForRange(calendar);
             markPublicHolidays();
             updateWorklogSummary(calendar);
         },

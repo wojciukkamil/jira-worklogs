@@ -3,6 +3,7 @@
  */
 var polishHolidays = {};
 var holidaysRequestedYears = {};
+var vacationDays = {};
 
 /**
  * Konwertuje datę na format YYYY-MM-DDTHH:mm w strefie Europe/Warsaw.
@@ -71,14 +72,44 @@ function loadPublicHolidaysForRange(calendar) {
     }
 }
 
+/**
+ * Pobiera urlopy (dni wolne) dla widocznego zakresu kalendarza.
+ */
+function loadVacationsForRange(calendar) {
+    var url = $('#calendar').data('vacations-url');
+    if (!url) {
+        return;
+    }
+    var pad = function (n) { return ('0' + n).slice(-2); };
+    var fmt = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+
+    $.getJSON(url, {start: fmt(calendar.view.activeStart), end: fmt(calendar.view.activeEnd)})
+        .done(function (data) {
+            $.each(data.vacations, function (i, v) {
+                vacationDays[v.date] = true;
+            });
+            markPublicHolidays();
+            updateWorklogSummary(calendar);
+        });
+}
+
 function markPublicHolidays() {
-    $('#calendar .fc-holiday').removeClass('fc-holiday').removeAttr('title');
+    $('#calendar .fc-holiday, #calendar .fc-vacation').removeClass('fc-holiday fc-vacation').removeAttr('title');
     $('#calendar .holiday-name').remove();
 
+    var days = {};
+    $.each(vacationDays, function (date) {
+        days[date] = {name: 'Urlop', cssClass: 'fc-vacation'};
+    });
     $.each(polishHolidays, function (date, name) {
+        days[date] = {name: name, cssClass: 'fc-holiday'};
+    });
+
+    $.each(days, function (date, day) {
+        var name = day.name;
         var escapedName = $('<div/>').text(name).html();
         var cells = $('#calendar [data-date="' + date + '"]');
-        cells.addClass('fc-holiday').attr('title', name);
+        cells.addClass(day.cssClass).attr('title', name);
 
         cells.filter('.fc-day').each(function () {
             var frame = $(this).find('.fc-daygrid-day-frame');
@@ -88,8 +119,9 @@ function markPublicHolidays() {
         });
 
         cells.filter('.fc-col-header-cell').each(function () {
-            if ($(this).find('.holiday-name').length === 0) {
-                $(this).append('<div class="holiday-name">' + escapedName + '</div>');
+            var summary = $(this).find('.header_summary_time');
+            if (summary.text().trim() === '---') {
+                summary.text(name).addClass('day-off-name');
             }
         });
 
@@ -123,7 +155,7 @@ function updateWorklogSummary(calendar) {
         var dateStr = d.getFullYear() + '-'
             + ('0' + (d.getMonth() + 1)).slice(-2) + '-'
             + ('0' + d.getDate()).slice(-2);
-        if (day !== 0 && day !== 6 && !polishHolidays[dateStr]) {
+        if (day !== 0 && day !== 6 && !polishHolidays[dateStr] && !vacationDays[dateStr]) {
             workingDays++;
         }
     }
