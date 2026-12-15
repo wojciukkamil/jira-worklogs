@@ -1,3 +1,17 @@
+/* Przyklejone menu ustawień (nie przewija się ze stroną na desktopie) */
+.main-panel > .container {
+	overflow: visible;
+}
+
+@media (min-width: 768px) {
+	.settings-menu-card {
+		position: sticky;
+		top: 93px;
+		max-height: calc(100vh - 110px);
+		overflow-y: auto;
+	}
+}
+
 .settings-menu-section {
 	padding: 10px 12px;
 	font-weight: 600;

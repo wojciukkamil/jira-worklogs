@@ -1,13 +1,13 @@
 {% extends 'layout/page.html.twig' %}
 
 {% block page_stylesheets %}
-	<link rel="stylesheet" href="/app/css/views/settings.css?v=20261215c">
+	<link rel="stylesheet" href="/app/css/views/settings.css?v=20261215f">
 {% endblock %}
 
 {% block page_content %}
 	<div class="row">
 		<div class="col-md-3">
-			<div class="card">
+			<div class="card settings-menu-card">
 				<div class="card-body p-2">
 					<div class="settings-menu">
 						{% for section in settings_menu() %}

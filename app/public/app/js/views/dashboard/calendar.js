@@ -99,7 +99,7 @@ document.addEventListener('DOMContentLoaded', function () {
         weekNumbers: true,
         dayMaxEvents: true,
         slotMinTime: '06:00:00',
-        slotMaxTime: '23:50:00',
+        slotMaxTime: '17:30:00',
         contentHeight: 'auto',
         buttonText: {
             today: 'Dzisiaj',
