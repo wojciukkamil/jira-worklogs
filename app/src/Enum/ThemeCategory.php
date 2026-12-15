@@ -24,7 +24,7 @@ enum ThemeCategory: string
         return match ($this) {
             self::Color => 'fas fa-palette',
             self::Season => 'fas fa-leaf',
-            self::Holiday => 'fas fa-gifts',
+            self::Holiday => 'fas fa-gift',
         };
     }
 
