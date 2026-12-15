@@ -125,9 +125,12 @@ function markPublicHolidays() {
     $.each(days, function (date, day) {
         var name = day.name;
         var escapedName = $('<div/>').text(name).html();
-        var iconUrl = day.isHoliday && typeof window.getHolidayGraphic === 'function'
-            ? window.getHolidayGraphic(date, name)
-            : null;
+        var iconUrl = null;
+        if (day.isHoliday && typeof window.getHolidayGraphic === 'function') {
+            iconUrl = window.getHolidayGraphic(date, name);
+        } else if (!day.isHoliday && typeof window.getVacationGraphic === 'function') {
+            iconUrl = window.getVacationGraphic(date);
+        }
         var inlineIconHtml = iconUrl
             ? '<img class="holiday-inline-icon" src="' + iconUrl + '" alt="" aria-hidden="true">'
             : '';

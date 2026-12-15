@@ -11,7 +11,12 @@ enum Theme: string
     case Green = 'green';
     case Purple = 'purple';
     case Red = 'red';
+    case Spring = 'spring';
+    case Summer = 'summer';
+    case Autumn = 'autumn';
+    case Winter = 'winter';
     case Christmas = 'christmas';
+    case Easter = 'easter';
 
     public function label(): string
     {
@@ -21,7 +26,12 @@ enum Theme: string
             self::Green => 'Zielony (Szmaragdowy)',
             self::Purple => 'Fioletowy (Ametyst)',
             self::Red => 'Czerwony (Karmazyn)',
-            self::Christmas => 'Bożonarodzeniowy (Świąteczny)',
+            self::Spring => 'Wiosenny',
+            self::Summer => 'Letni',
+            self::Autumn => 'Jesienny',
+            self::Winter => 'Zimowy',
+            self::Christmas => 'Bożonarodzeniowy',
+            self::Easter => 'Wielkanocny',
         };
     }
 
@@ -33,7 +43,21 @@ enum Theme: string
             self::Green => 'Świeża paleta szmaragdowo-miętowa z wyrazistymi akcentami w kalendarzu.',
             self::Purple => 'Nowoczesny fioletowo-indygo motyw z eleganckim nagłówkiem i wydarzeniami.',
             self::Red => 'Wyrazisty motyw karmazynowy z dopasowanymi kolorami dni wolnych i wpisów.',
-            self::Christmas => 'Świąteczny klimat z choinkową zielenią, czerwienią, złotymi akcentami i płatkami śniegu.',
+            self::Spring => 'Lekka wiosenna zieleń łąki połączona z kwiatem wiśni i świeżymi akcentami.',
+            self::Summer => 'Słoneczna paleta błękitu nieba, turkusu i ciepłego letniego złota.',
+            self::Autumn => 'Ciepłe barwy złotej jesieni — klonowy pomarańcz, cynamon i bursztyn.',
+            self::Winter => 'Mroźny błękit lodowca, chłodne odcienie szronu i delikatne płatki śniegu.',
+            self::Christmas => 'Świąteczny klimat z choinkową zielenią, czerwienią, złotymi akcentami i śniegiem.',
+            self::Easter => 'Radosne pastelowe barwy pisanki — liliowy fiolet, żonkilowa żółć i wiosenna zieleń.',
+        };
+    }
+
+    public function category(): ThemeCategory
+    {
+        return match ($this) {
+            self::Default, self::Dark, self::Green, self::Purple, self::Red => ThemeCategory::Color,
+            self::Spring, self::Summer, self::Autumn, self::Winter => ThemeCategory::Season,
+            self::Christmas, self::Easter => ThemeCategory::Holiday,
         };
     }
 
@@ -54,5 +78,27 @@ enum Theme: string
         }
 
         return self::tryFrom($value) ?? self::Default;
+    }
+
+    /**
+     * @return list<array{category: ThemeCategory, themes: list<self>}>
+     */
+    public static function groupedByCategory(): array
+    {
+        $groups = [];
+        foreach (ThemeCategory::cases() as $category) {
+            $themes = array_values(array_filter(
+                self::cases(),
+                static fn (self $theme): bool => $theme->category() === $category
+            ));
+            if ([] !== $themes) {
+                $groups[] = [
+                    'category' => $category,
+                    'themes' => $themes,
+                ];
+            }
+        }
+
+        return $groups;
     }
 }

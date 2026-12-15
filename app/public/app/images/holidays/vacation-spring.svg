@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="spSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bae6fd"/>
+      <stop offset="100%" stop-color="#ecfdf5"/>
+    </linearGradient>
+  </defs>
+  <!-- Spring sky circle -->
+  <circle cx="60" cy="60" r="48" fill="url(#spSky)" stroke="#2e9e5b" stroke-width="2.2"/>
+  <!-- Soft sun & clouds -->
+  <circle cx="86" cy="34" r="10" fill="#fde047" stroke="#f59e0b" stroke-width="1.8"/>
+  <path d="M26 40 Q28 32 36 33 Q41 26 50 31 Q57 31 58 39 Z" fill="#ffffff" opacity="0.92"/>
+  <!-- Rolling spring green hills -->
+  <path d="M14 78 Q42 54 74 72 Q92 64 106 76 C98 96 81 108 60 108 C38 108 21 96 14 78 Z" fill="#4ade80" stroke="#16a34a" stroke-width="1.6"/>
+  <path d="M22 92 Q60 72 100 90 C90 102 76 108 60 108 C44 108 31 102 22 92 Z" fill="#22c55e"/>
+  <!-- Spring hiking tent -->
+  <polygon points="62,48 36,84 88,84" fill="#ec4899" stroke="#9d174d" stroke-width="2.2" stroke-linejoin="round"/>
+  <polygon points="62,48 50,84 74,84" fill="#f9a8d4"/>
+  <polygon points="62,64 54,84 70,84" fill="#581c87"/>
+  <!-- Blooming cherry blossom branch / meadow flowers -->
+  <circle cx="28" cy="84" r="4.5" fill="#f472b6"/>
+  <circle cx="28" cy="84" r="2" fill="#fef08a"/>
+  <circle cx="92" cy="82" r="4.5" fill="#ffffff"/>
+  <circle cx="92" cy="82" r="2" fill="#facc15"/>
+  <circle cx="44" cy="95" r="4" fill="#fde047"/>
+  <circle cx="44" cy="95" r="1.8" fill="#f97316"/>
+  <circle cx="78" cy="96" r="4" fill="#f472b6"/>
+  <circle cx="78" cy="96" r="1.8" fill="#ffffff"/>
+</svg>

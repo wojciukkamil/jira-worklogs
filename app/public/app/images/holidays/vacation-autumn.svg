@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="auSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fed7aa"/>
+      <stop offset="100%" stop-color="#fef3c7"/>
+    </linearGradient>
+  </defs>
+  <!-- Warm autumn sky circle -->
+  <circle cx="60" cy="60" r="48" fill="url(#auSky)" stroke="#c2410c" stroke-width="2.2"/>
+  <!-- Gentle mountain ridge -->
+  <polygon points="16,80 48,40 80,80" fill="#b45309" opacity="0.35"/>
+  <polygon points="52,80 82,46 106,80" fill="#9a3412" opacity="0.3"/>
+  <!-- Golden autumn ground -->
+  <path d="M15 80 Q60 68 105 80 C97 97 80 108 60 108 C40 108 23 97 15 80 Z" fill="#d97706" stroke="#92400e" stroke-width="1.6"/>
+  <!-- Cozy wooden cabin -->
+  <rect x="44" y="64" width="34" height="24" rx="2" fill="#92400e" stroke="#451a03" stroke-width="2"/>
+  <polygon points="38,66 61,46 84,66" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Chimney & cozy smoke -->
+  <rect x="70" y="47" width="6" height="12" fill="#7c2d12"/>
+  <path d="M73 44 Q78 38 74 32 Q70 27 76 22" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.85"/>
+  <!-- Warm glowing window & door -->
+  <rect x="57" y="73" width="8" height="15" rx="1" fill="#451a03"/>
+  <rect x="48" y="70" width="6" height="6" rx="1" fill="#fef08a"/>
+  <rect x="68" y="70" width="6" height="6" rx="1" fill="#fef08a"/>
+  <!-- Autumn trees -->
+  <line x1="29" y1="74" x2="29" y2="88" stroke="#78350f" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="29" cy="67" r="11" fill="#ea580c" stroke="#9a3412" stroke-width="1.8"/>
+  <line x1="92" y1="75" x2="92" y2="88" stroke="#78350f" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="92" cy="68" r="10" fill="#eab308" stroke="#a16207" stroke-width="1.8"/>
+  <!-- Falling maple leaves -->
+  <ellipse cx="34" cy="34" rx="4.5" ry="2.5" transform="rotate(-30 34 34)" fill="#dc2626"/>
+  <ellipse cx="52" cy="28" rx="4" ry="2.2" transform="rotate(25 52 28)" fill="#f59e0b"/>
+  <ellipse cx="90" cy="40" rx="4.5" ry="2.5" transform="rotate(-20 90 40)" fill="#ea580c"/>
+</svg>

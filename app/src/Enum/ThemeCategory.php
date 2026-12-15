@@ -1,0 +1,39 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Enum;
+
+enum ThemeCategory: string
+{
+    case Color = 'color';
+    case Season = 'season';
+    case Holiday = 'holiday';
+
+    public function label(): string
+    {
+        return match ($this) {
+            self::Color => 'Kolory',
+            self::Season => 'Pory roku',
+            self::Holiday => 'Święta',
+        };
+    }
+
+    public function icon(): string
+    {
+        return match ($this) {
+            self::Color => 'fas fa-palette',
+            self::Season => 'fas fa-leaf',
+            self::Holiday => 'fas fa-gifts',
+        };
+    }
+
+    public function description(): string
+    {
+        return match ($this) {
+            self::Color => 'Klasyczne motywy oparte na wiodącym kolorze oraz tryb ciemny.',
+            self::Season => 'Kompozycje dopasowane do klimatu poszczególnych pór roku.',
+            self::Holiday => 'Okolicznościowe szablony ze świątecznymi detalami i akcentami.',
+        };
+    }
+}

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="suSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bae6fd"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <linearGradient id="suSea" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+  </defs>
+  <!-- Sunny sky circle -->
+  <circle cx="60" cy="60" r="48" fill="url(#suSky)" stroke="#0284c7" stroke-width="2.2"/>
+  <!-- Warm sun -->
+  <circle cx="86" cy="34" r="12" fill="#facc15" stroke="#eab308" stroke-width="2"/>
+  <g stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round">
+    <line x1="86" y1="16" x2="86" y2="19"/>
+    <line x1="86" y1="49" x2="86" y2="52"/>
+    <line x1="68" y1="34" x2="71" y2="34"/>
+    <line x1="101" y1="34" x2="104" y2="34"/>
+    <line x1="74" y1="22" x2="76" y2="24"/>
+    <line x1="96" y1="44" x2="98" y2="46"/>
+    <line x1="98" y1="22" x2="96" y2="24"/>
+    <line x1="76" y1="44" x2="74" y2="46"/>
+  </g>
+  <!-- Ocean wave -->
+  <path d="M14 74 Q36 66 60 74 T106 74 L103 86 Q60 96 17 86 Z" fill="url(#suSea)"/>
+  <!-- Sandy beach -->
+  <path d="M18 84 Q56 72 102 86 C92 100 76 108 60 108 C42 108 27 99 18 84 Z" fill="#fde68a" stroke="#d97706" stroke-width="1.6"/>
+  <!-- Beach umbrella pole -->
+  <line x1="48" y1="46" x2="56" y2="90" stroke="#92400e" stroke-width="3.6" stroke-linecap="round"/>
+  <!-- Beach umbrella canopy -->
+  <path d="M18 56 C22 34 46 28 66 36 C74 39 79 44 82 50 Z" fill="#ef4444" stroke="#991b1b" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M35 54 C37 37 49 32 61 35 C58 43 56 49 55 52 Z" fill="#ffffff"/>
+  <path d="M55 52 C57 42 60 37 64 36 C72 39 77 44 80 50 Z" fill="#f97316"/>
+  <circle cx="48" cy="34" r="3" fill="#facc15" stroke="#92400e" stroke-width="1.4"/>
+  <!-- Beach towel -->
+  <path d="M62 86 L84 82 L90 91 L66 95 Z" fill="#10b981" stroke="#047857" stroke-width="1.6"/>
+  <line x1="68" y1="88" x2="84" y2="85" stroke="#fef08a" stroke-width="2"/>
+</svg>

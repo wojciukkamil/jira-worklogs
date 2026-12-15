@@ -28,6 +28,13 @@ $(function () {
                 frame.append($('<div class="holiday-name">').text(holidays[date]));
             } else if (vacations[date]) {
                 $cell.addClass('fc-vacation');
+                if (typeof window.getVacationGraphic === 'function') {
+                    frame.append(
+                        $('<div class="holiday-daygrid-graphic" aria-hidden="true">').append(
+                            $('<img class="holiday-daygrid-img" alt="">').attr('src', window.getVacationGraphic(date))
+                        )
+                    );
+                }
                 frame.append($('<div class="holiday-name">').text('Urlop'));
             }
             if (selected.has(date)) {

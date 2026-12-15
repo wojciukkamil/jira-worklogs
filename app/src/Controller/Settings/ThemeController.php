@@ -44,7 +44,7 @@ class ThemeController extends AbstractController
         }
 
         return [
-            'themes' => Theme::cases(),
+            'themeGroups' => Theme::groupedByCategory(),
             'currentTheme' => $this->settings->getTheme(),
         ];
     }

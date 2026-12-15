@@ -54,3 +54,26 @@ window.getHolidayGraphic = function (dateStr, name) {
 
     return basePath + 'default-holiday.svg';
 };
+
+window.getVacationGraphic = function (dateStr) {
+    const basePath = '/app/images/holidays/';
+    let monthDay = typeof dateStr === 'string' && dateStr.length >= 10 ? dateStr.substring(5, 10) : '';
+
+    if (!/^\d{2}-\d{2}$/.test(monthDay)) {
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        monthDay = pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+    }
+
+    if (monthDay >= '03-21' && monthDay <= '06-20') {
+        return basePath + 'vacation-spring.svg';
+    }
+    if (monthDay >= '06-21' && monthDay <= '09-22') {
+        return basePath + 'vacation-summer.svg';
+    }
+    if (monthDay >= '09-23' && monthDay <= '12-20') {
+        return basePath + 'vacation-autumn.svg';
+    }
+
+    return basePath + 'vacation-winter.svg';
+};

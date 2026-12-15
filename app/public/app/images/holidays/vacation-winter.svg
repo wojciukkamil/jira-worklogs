@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="wiSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="65%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+  </defs>
+  <!-- Crisp winter sky circle -->
+  <circle cx="60" cy="60" r="48" fill="url(#wiSky)" stroke="#0369a1" stroke-width="2.2"/>
+  <!-- Snow-capped alpine peaks -->
+  <polygon points="16,84 48,34 80,84" fill="#475569" stroke="#1e293b" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="48,34 37,51 44,48 48,54 53,48 59,51" fill="#ffffff"/>
+  <polygon points="48,84 78,42 106,84" fill="#334155" stroke="#1e293b" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="78,42 69,55 75,53 78,58 83,53 88,55" fill="#f8fafc"/>
+  <!-- Snowy slope -->
+  <path d="M16 82 Q60 72 104 82 C96 98 79 108 60 108 C41 108 24 98 16 82 Z" fill="#f8fafc" stroke="#bae6fd" stroke-width="1.6"/>
+  <!-- Crossed skis -->
+  <g stroke-linecap="round">
+    <line x1="42" y1="54" x2="74" y2="96" stroke="#dc2626" stroke-width="5.5"/>
+    <line x1="78" y1="54" x2="46" y2="96" stroke="#0284c7" stroke-width="5.5"/>
+    <line x1="42" y1="54" x2="74" y2="96" stroke="#fecaca" stroke-width="1.4"/>
+    <line x1="78" y1="54" x2="46" y2="96" stroke="#bae6fd" stroke-width="1.4"/>
+  </g>
+  <!-- Ski bindings -->
+  <rect x="54" y="70" width="12" height="6" rx="2" fill="#1e293b"/>
+  <!-- Winter snowflakes -->
+  <g stroke="#ffffff" stroke-width="1.8" stroke-linecap="round">
+    <line x1="30" y1="28" x2="30" y2="38"/>
+    <line x1="25" y1="33" x2="35" y2="33"/>
+    <line x1="90" y1="26" x2="90" y2="36"/>
+    <line x1="85" y1="31" x2="95" y2="31"/>
+  </g>
+  <circle cx="62" cy="24" r="2.2" fill="#ffffff"/>
+  <circle cx="24" cy="52" r="1.8" fill="#ffffff"/>
+  <circle cx="96" cy="52" r="1.8" fill="#ffffff"/>
+</svg>
