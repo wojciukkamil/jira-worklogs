@@ -30,6 +30,14 @@ final class SettingsMenu
                 'route' => 'app_settings_vacations_index',
                 'items' => [],
             ],
+            [
+                'id' => 'appearance',
+                'label' => 'Wygląd',
+                'icon' => 'fas fa-paint-brush',
+                'items' => [
+                    ['label' => 'Motywy', 'route' => 'app_settings_theme_index'],
+                ],
+            ],
         ];
     }
 }

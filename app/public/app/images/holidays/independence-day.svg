@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Patriotic ribbons (Kotylion - 11 Listopada) -->
+  <path d="M46 66 L30 110 L44 102 L54 112 L58 70 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M74 66 L90 110 L76 102 L66 112 L62 70 Z" fill="#dc2626" stroke="#991b1b" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Outer pleated red rosette -->
+  <circle cx="60" cy="48" r="34" fill="#dc2626" stroke="#991b1b" stroke-width="2.5"/>
+  <circle cx="60" cy="48" r="30" fill="none" stroke="#f87171" stroke-width="3" stroke-dasharray="5 5"/>
+  <!-- Inner white ring -->
+  <circle cx="60" cy="48" r="22" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <circle cx="60" cy="48" r="18" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 4"/>
+  <!-- Center red medallion with golden star/crown -->
+  <circle cx="60" cy="48" r="11" fill="#dc2626" stroke="#991b1b" stroke-width="1.8"/>
+  <path d="M60 39 L62.5 45 L69 45.5 L64 49.5 L65.5 56 L60 52.5 L54.5 56 L56 49.5 L51 45.5 L57.5 45 Z" fill="#fde047"/>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Golden gear behind -->
+  <g transform="translate(64 56)">
+    <circle r="34" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+    <g fill="#f59e0b" stroke="#b45309" stroke-width="1.5">
+      <rect x="-6" y="-44" width="12" height="12" rx="2"/>
+      <rect x="-6" y="32" width="12" height="12" rx="2"/>
+      <rect x="-44" y="-6" width="12" height="12" rx="2"/>
+      <rect x="32" y="-6" width="12" height="12" rx="2"/>
+      <rect x="-6" y="-44" width="12" height="12" rx="2" transform="rotate(45)"/>
+      <rect x="-6" y="32" width="12" height="12" rx="2" transform="rotate(45)"/>
+      <rect x="-44" y="-6" width="12" height="12" rx="2" transform="rotate(45)"/>
+      <rect x="32" y="-6" width="12" height="12" rx="2" transform="rotate(45)"/>
+    </g>
+    <circle r="15" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+  </g>
+  <!-- Red carnation flower (goździk) -->
+  <path d="M54 66 Q48 86 42 108" fill="none" stroke="#15803d" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M48 86 Q32 82 28 70 Q42 74 49 82 Z" fill="#22c55e" stroke="#15803d" stroke-width="1.6"/>
+  <path d="M46 94 Q62 88 68 78 Q56 80 47 88 Z" fill="#16a34a" stroke="#15803d" stroke-width="1.6"/>
+  <!-- Calyx -->
+  <path d="M46 66 L54 56 L62 66 Z" fill="#15803d"/>
+  <!-- Carnation petals -->
+  <path d="M36 52 Q34 34 46 38 Q50 24 60 34 Q70 24 72 40 Q84 36 80 54 Q72 64 54 62 Q40 62 36 52 Z" fill="#dc2626" stroke="#991b1b" stroke-width="2"/>
+  <path d="M44 50 Q48 38 56 44 Q62 36 68 48 Q64 56 54 56 Q46 56 44 50 Z" fill="#f87171"/>
+</svg>

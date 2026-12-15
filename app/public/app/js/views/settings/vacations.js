@@ -14,10 +14,17 @@ $(function () {
             const frame = $cell.find('.fc-daygrid-day-frame');
 
             $cell.removeClass('fc-vacation fc-holiday fc-selected-day');
-            frame.find('.holiday-name').remove();
+            frame.find('.holiday-name, .holiday-daygrid-graphic').remove();
 
             if (holidays[date]) {
                 $cell.addClass('fc-holiday');
+                if (typeof window.getHolidayGraphic === 'function') {
+                    frame.append(
+                        $('<div class="holiday-daygrid-graphic" aria-hidden="true">').append(
+                            $('<img class="holiday-daygrid-img" alt="">').attr('src', window.getHolidayGraphic(date, holidays[date]))
+                        )
+                    );
+                }
                 frame.append($('<div class="holiday-name">').text(holidays[date]));
             } else if (vacations[date]) {
                 $cell.addClass('fc-vacation');

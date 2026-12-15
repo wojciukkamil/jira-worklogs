@@ -1,23 +1,23 @@
-/* Weekendy - delikatny czerwony */
+/* Weekendy */
 .fc-day-sat,
 .fc-day-sun {
-  background-color: #fdeceb;
+  background-color: var(--app-cal-weekend-bg, #fdeceb);
 }
 
-/* Dni wolne od pracy (święta) - mocniejszy czerwony */
+/* Dni wolne od pracy (święta) */
 .fc-holiday {
-  background-color: #f1aeb5 !important;
+  background-color: var(--app-cal-holiday-bg, #f1aeb5) !important;
 }
 
 .fc-vacation {
-  background-color: #d1e7dd !important;
+  background-color: var(--app-cal-vacation-bg, #d1e7dd) !important;
 }
 
 .holiday-name,
 .header_summary_time.day-off-name {
   font-size: 10px;
   font-weight: 700;
-  color: #842029;
+  color: var(--app-cal-holiday-text, #842029);
   text-align: center;
   padding: 0 2px;
   overflow: hidden;
@@ -25,8 +25,115 @@
   white-space: nowrap;
 }
 
+.fc-vacation .holiday-name,
+.fc-vacation .header_summary_time.day-off-name {
+  color: var(--app-cal-vacation-text, #0f5132);
+}
+
+/* Grafiki tematyczne dla dni świątecznych w kalendarzu */
+.holiday-inline-icon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  vertical-align: -3px;
+  margin-right: 4px;
+  object-fit: contain;
+}
+
+.header_summary_time.day-off-name {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  max-width: 100%;
+  line-height: 1.3;
+}
+
+.fc .fc-timegrid-col.fc-holiday {
+  position: relative;
+}
+
+.fc .fc-timegrid-col.fc-holiday .fc-timegrid-col-frame {
+  height: 100%;
+  min-height: 100%;
+}
+
+.holiday-art-overlay {
+  position: absolute;
+  top: 32px;
+  left: 4px;
+  right: 4px;
+  z-index: 2;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+}
+
+.holiday-art-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 8px;
+  width: 100%;
+  max-width: 136px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(132, 32, 41, 0.18);
+  backdrop-filter: blur(2px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.10);
+  text-align: center;
+}
+
+.holiday-art-img {
+  display: block;
+  width: 72px;
+  height: 72px;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.15));
+}
+
+.holiday-art-label {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--app-cal-holiday-text, #842029);
+  word-break: break-word;
+}
+
+.holiday-daygrid-graphic {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4px 0 2px;
+  pointer-events: none;
+}
+
+.holiday-daygrid-img {
+  display: block;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.14));
+}
+
+.fc-list-day .holiday-list-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--app-cal-holiday-text, #842029);
+}
+
 .issue-item-avatar {
   width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  margin-right: 4px;
+  vertical-align: text-top;
 }
 
 .fc-event-main {
@@ -37,24 +144,28 @@
 }
 
 .fc-timegrid-event .fc-event-main {
-  padding: 0;
+  padding: 3px 5px;
 }
 
 .event-desc {
-  padding: 2px;
+  padding: 2px 0 0;
+  font-size: 11px;
+  opacity: 0.92;
+  line-height: 1.25;
 }
 
 span.spent-time {
   font-size: 10px;
+  font-weight: 700;
   border: none;
   margin: 1px;
-  padding: 3px;
-  color: var(--fc-button-bg-color) !important;
-  background-color: #f0f8ff !important;
+  padding: 2px 6px;
+  color: var(--app-cal-pill-text, #1572e8) !important;
+  background-color: var(--app-cal-pill-bg, #f0f8ff) !important;
 }
 
 .fc-event {
-  background: var(--fc-event-bg-color);
+  background: var(--app-cal-event-bg, var(--fc-event-bg-color));
 }
 
 .dropdown-item {
@@ -65,36 +176,38 @@ span.spent-time {
   width: fit-content;
   margin-left: auto;
   margin-top: 6px;
-  margin-bottom: 4px;
-  padding: 6px 14px;
+  margin-bottom: 10px;
+  padding: 7px 16px;
   font-size: 14px;
   font-weight: 600;
-  border: 1px solid #dee2e6;
-  border-radius: 6px;
-  background-color: #fff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--app-border-color, #dee2e6);
+  border-radius: 8px;
+  background-color: var(--app-surface, #fff);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
 #worklog-summary.worklog-summary-ok {
-  color: #1e7e34;
-  border-color: #28a745;
-  background-color: #eafaf1;
+  color: var(--app-summary-ok-text, #1e7e34);
+  border-color: var(--app-summary-ok-border, #28a745);
+  background-color: var(--app-summary-ok-bg, #eafaf1);
 }
 
 #worklog-summary.worklog-summary-bad {
-  color: #bd2130;
-  border-color: #dc3545;
-  background-color: #fdf0f0;
+  color: var(--app-summary-bad-text, #bd2130);
+  border-color: var(--app-summary-bad-border, #dc3545);
+  background-color: var(--app-summary-bad-bg, #fdf0f0);
 }
 
-.fc-list-event-title, .fc-list-event-graphic, .fc-list-event-time {
-  color: white;
+.fc-list-event-title,
+.fc-list-event-graphic,
+.fc-list-event-time {
+  color: var(--app-cal-list-event-text, #fff);
   cursor: pointer;
 }
 
 .fc .fc-list-event-dot {
-  border: calc(var(--fc-list-event-dot-width)/2) solid #fff;
-  border-radius: calc(var(--fc-list-event-dot-width)/2);
+  border: calc(var(--fc-list-event-dot-width) / 2) solid var(--app-cal-list-dot, #fff);
+  border-radius: calc(var(--fc-list-event-dot-width) / 2);
   box-sizing: content-box;
   display: inline-block;
   height: 0;
@@ -103,33 +216,41 @@ span.spent-time {
 
 .fc .fc-list-event:hover td {
   background-color: var(--fc-list-event-hover-bg-color);
-  color: black;
+  color: var(--app-cal-list-hover-text, #1e293b);
 }
 
 .fc .fc-list-event:hover .fc-list-event-dot {
-  border: calc(var(--fc-list-event-dot-width)/2) solid var(--fc-event-bg-color);
+  border: calc(var(--fc-list-event-dot-width) / 2) solid var(--app-accent, var(--fc-event-bg-color));
 }
 
 /* Podsumowanie czasu pracy w nagłówku dnia */
 .header_summary_time {
-  font-weight: normal;
-  font-size: 10px;
-  color: green;
+  font-weight: 600;
+  font-size: 11px;
+  color: var(--app-cal-summary-time, #15803d);
+  margin-top: 2px;
 }
 
 /* Menu kontekstowe wydarzenia */
 #event-context-menu {
   position: absolute;
-  background: #fff;
-  border: 1px solid #ccc;
-  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+  z-index: 1080;
+  background: var(--app-elevated-bg, #fff);
+  border: 1px solid var(--app-border-color, #d0d7de);
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
 }
 
 #event-context-menu .dropdown-menu {
+  position: static;
   list-style: none;
   margin: 0;
-  padding: 10px;
+  padding: 6px;
   display: block;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
 }
 
 /* select2 w modalach formularzy czasu pracy */

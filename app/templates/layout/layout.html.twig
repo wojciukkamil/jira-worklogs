@@ -1,5 +1,6 @@
+{% set activeTheme = app_theme() %}
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="pl" data-theme="{{ activeTheme.value }}" data-bs-theme="{{ activeTheme.isDark() ? 'dark' : 'light' }}">
     <head>
         <meta charset="UTF-8">
         <title>{% block title %}Jira Worklogs{% endblock %}</title>
@@ -32,6 +33,7 @@
             <link rel="stylesheet" href="/app/css/loader.css">
         {% endblock %}
         {% block page_stylesheets %}{% endblock %}
+        <link rel="stylesheet" href="/app/css/themes.css?v=20261215b">
 
         {% block javascripts %}
             <script src="/assets/js/core/jquery-3.7.1.min.js"></script>
@@ -47,7 +49,7 @@
             <script src="/app/js/common/modal-form.js"></script>
         {% endblock %}
     </head>
-    <body>
+    <body data-theme="{{ activeTheme.value }}">
         <div class="loader-overlay" style="display: none;"></div>
         {% block content %}{% endblock %}
         {% block page_javascripts %}{% endblock %}

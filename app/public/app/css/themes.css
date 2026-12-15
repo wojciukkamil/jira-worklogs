@@ -1,0 +1,1299 @@
+/* ==========================================================================
+   System motywów aplikacji Jira Worklogs
+   Każdy motyw definiuje spójny zestaw zmiennych CSS (--app-* oraz --fc-*),
+   które sterują całą aplikacją, ze szczególnym uwzględnieniem kalendarza
+   czasu pracy (FullCalendar).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Definicje palet dla poszczególnych szablonów (Enum App\Enum\Theme)
+   -------------------------------------------------------------------------- */
+
+:root,
+[data-theme="default"] {
+    --app-canvas-bg: #eef3fa;
+    --app-surface: #ffffff;
+    --app-surface-subtle: #f6f9fe;
+    --app-elevated-bg: #ffffff;
+    --app-border-color: #d6e2f2;
+    --app-border-subtle: #e7eef8;
+
+    --app-text-primary: #1e293b;
+    --app-text-heading: #162447;
+    --app-text-secondary: #475569;
+    --app-text-muted: #64748b;
+
+    --app-accent: #1572e8;
+    --app-accent-hover: #105bc0;
+    --app-accent-active: #0c4799;
+    --app-accent-soft: #e7f1fd;
+    --app-accent-soft-hover: #d5e6fb;
+    --app-accent-ring: rgba(21, 114, 232, 0.25);
+
+    --app-nav-bg: linear-gradient(135deg, #1572e8 0%, #1d8cf8 55%, #0d47a1 100%);
+    --app-nav-border: rgba(255, 255, 255, 0.18);
+    --app-nav-shadow: 0 4px 16px rgba(21, 114, 232, 0.28);
+
+    --app-card-accent: #1572e8;
+    --app-card-shadow: 0 4px 18px rgba(15, 35, 66, 0.07);
+
+    /* Kalendarz czasu pracy */
+    --app-cal-grid-bg: #ffffff;
+    --app-cal-axis-bg: #f6f9fe;
+    --app-cal-header-bg: #ebf2fc;
+    --app-cal-header-text: #16325c;
+    --app-cal-today-header-bg: #d9e8fc;
+    --app-cal-today-bg: rgba(21, 114, 232, 0.08);
+    --app-cal-slot-border: #dce6f4;
+    --app-cal-slot-minor-border: #edf2f9;
+    --app-cal-summary-time: #15803d;
+
+    --app-cal-event-bg: linear-gradient(135deg, #1d7af3 0%, #125bc4 100%);
+    --app-cal-event-hover-bg: linear-gradient(135deg, #2785ff 0%, #1565d8 100%);
+    --app-cal-event-border: #0e4da8;
+    --app-cal-event-accent: #93c5fd;
+    --app-cal-event-selected-bg: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+    --app-cal-event-shadow: 0 2px 6px rgba(21, 114, 232, 0.25);
+    --app-cal-pill-bg: #eff6ff;
+    --app-cal-pill-text: #125bc4;
+
+    --app-cal-weekend-bg: #fdf0ef;
+    --app-cal-holiday-bg: #f4b6bc;
+    --app-cal-holiday-text: #842029;
+    --app-cal-vacation-bg: #d1e7dd;
+    --app-cal-vacation-text: #0f5132;
+
+    --app-cal-list-header-bg: #ebf2fc;
+    --app-cal-list-event-text: #ffffff;
+    --app-cal-list-dot: #ffffff;
+    --app-cal-list-hover-bg: #dceafb;
+    --app-cal-list-hover-text: #0f2544;
+
+    --app-summary-ok-bg: #eafaf1;
+    --app-summary-ok-border: #22c55e;
+    --app-summary-ok-text: #166534;
+    --app-summary-bad-bg: #fef2f2;
+    --app-summary-bad-border: #ef4444;
+    --app-summary-bad-text: #b91c1c;
+
+    --app-report-btn-bg: #0f4c9a;
+    --app-report-btn-hover: #0a3670;
+
+    --app-input-bg: #ffffff;
+    --app-input-readonly-bg: #f1f5f9;
+    --app-table-stripe-bg: #f8fafd;
+    --app-table-hover-bg: #edf4fc;
+
+    /* Zmienne natywne FullCalendar */
+    --fc-page-bg-color: var(--app-cal-grid-bg);
+    --fc-neutral-bg-color: var(--app-cal-header-bg);
+    --fc-neutral-text-color: var(--app-text-secondary);
+    --fc-border-color: var(--app-cal-slot-border);
+    --fc-button-text-color: #ffffff;
+    --fc-button-bg-color: var(--app-accent);
+    --fc-button-border-color: var(--app-accent);
+    --fc-button-hover-bg-color: var(--app-accent-hover);
+    --fc-button-hover-border-color: var(--app-accent-hover);
+    --fc-button-active-bg-color: var(--app-accent-active);
+    --fc-button-active-border-color: var(--app-accent-active);
+    --fc-event-bg-color: #1572e8;
+    --fc-event-border-color: var(--app-cal-event-border);
+    --fc-event-text-color: #ffffff;
+    --fc-today-bg-color: var(--app-cal-today-bg);
+    --fc-highlight-color: rgba(21, 114, 232, 0.18);
+    --fc-now-indicator-color: #ef4444;
+    --fc-list-event-hover-bg-color: var(--app-cal-list-hover-bg);
+}
+
+/* --- MOTYW CIEMNY (Midnight Slate) --- */
+[data-theme="dark"] {
+    --app-canvas-bg: #0c1220;
+    --app-surface: #141d2f;
+    --app-surface-subtle: #1a253b;
+    --app-elevated-bg: #1c2841;
+    --app-border-color: #273652;
+    --app-border-subtle: #1e2b44;
+
+    --app-text-primary: #e5edf8;
+    --app-text-heading: #f8fafc;
+    --app-text-secondary: #b7c6dc;
+    --app-text-muted: #8ea1bd;
+
+    --app-accent: #3b82f6;
+    --app-accent-hover: #60a5fa;
+    --app-accent-active: #2563eb;
+    --app-accent-soft: rgba(59, 130, 246, 0.16);
+    --app-accent-soft-hover: rgba(59, 130, 246, 0.26);
+    --app-accent-ring: rgba(96, 165, 250, 0.35);
+
+    --app-nav-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #172554 100%);
+    --app-nav-border: rgba(96, 165, 250, 0.32);
+    --app-nav-shadow: 0 6px 24px rgba(0, 0, 0, 0.48);
+
+    --app-card-accent: #3b82f6;
+    --app-card-shadow: 0 8px 26px rgba(0, 0, 0, 0.38);
+
+    /* Kalendarz czasu pracy (Dark) */
+    --app-cal-grid-bg: #11192a;
+    --app-cal-axis-bg: #151f33;
+    --app-cal-header-bg: #19243a;
+    --app-cal-header-text: #e2e8f0;
+    --app-cal-today-header-bg: #1f3354;
+    --app-cal-today-bg: rgba(59, 130, 246, 0.14);
+    --app-cal-slot-border: #25334d;
+    --app-cal-slot-minor-border: #1b263c;
+    --app-cal-summary-time: #4ade80;
+
+    --app-cal-event-bg: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    --app-cal-event-hover-bg: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    --app-cal-event-border: #1e40af;
+    --app-cal-event-accent: #93c5fd;
+    --app-cal-event-selected-bg: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    --app-cal-event-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+    --app-cal-pill-bg: #0f172a;
+    --app-cal-pill-text: #93c5fd;
+
+    --app-cal-weekend-bg: rgba(244, 63, 94, 0.09);
+    --app-cal-holiday-bg: rgba(239, 68, 68, 0.24);
+    --app-cal-holiday-text: #fca5a5;
+    --app-cal-vacation-bg: rgba(34, 197, 94, 0.20);
+    --app-cal-vacation-text: #86efac;
+
+    --app-cal-list-header-bg: #19243a;
+    --app-cal-list-event-text: #f8fafc;
+    --app-cal-list-dot: #93c5fd;
+    --app-cal-list-hover-bg: #223250;
+    --app-cal-list-hover-text: #ffffff;
+
+    --app-summary-ok-bg: rgba(22, 163, 74, 0.18);
+    --app-summary-ok-border: #22c55e;
+    --app-summary-ok-text: #86efac;
+    --app-summary-bad-bg: rgba(239, 68, 68, 0.18);
+    --app-summary-bad-border: #ef4444;
+    --app-summary-bad-text: #fca5a5;
+
+    --app-report-btn-bg: #0284c7;
+    --app-report-btn-hover: #0369a1;
+
+    --app-input-bg: #0f172a;
+    --app-input-readonly-bg: #19243a;
+    --app-table-stripe-bg: #172236;
+    --app-table-hover-bg: #1f2d47;
+
+    --fc-page-bg-color: var(--app-cal-grid-bg);
+    --fc-neutral-bg-color: var(--app-cal-header-bg);
+    --fc-neutral-text-color: var(--app-text-secondary);
+    --fc-border-color: var(--app-cal-slot-border);
+    --fc-button-text-color: #f8fafc;
+    --fc-button-bg-color: #2563eb;
+    --fc-button-border-color: #2563eb;
+    --fc-button-hover-bg-color: #3b82f6;
+    --fc-button-hover-border-color: #3b82f6;
+    --fc-button-active-bg-color: #1d4ed8;
+    --fc-button-active-border-color: #60a5fa;
+    --fc-event-bg-color: #2563eb;
+    --fc-event-border-color: var(--app-cal-event-border);
+    --fc-event-text-color: #f8fafc;
+    --fc-today-bg-color: var(--app-cal-today-bg);
+    --fc-highlight-color: rgba(59, 130, 246, 0.25);
+    --fc-now-indicator-color: #f87171;
+    --fc-list-event-hover-bg-color: var(--app-cal-list-hover-bg);
+}
+
+/* --- MOTYW ZIELONY (Szmaragdowy) --- */
+[data-theme="green"] {
+    --app-canvas-bg: #eaf5ef;
+    --app-surface: #ffffff;
+    --app-surface-subtle: #f3fbf7;
+    --app-elevated-bg: #ffffff;
+    --app-border-color: #c5e2d3;
+    --app-border-subtle: #e0f1e8;
+
+    --app-text-primary: #143326;
+    --app-text-heading: #0c3d2a;
+    --app-text-secondary: #355e4c;
+    --app-text-muted: #587c6c;
+
+    --app-accent: #159947;
+    --app-accent-hover: #107a38;
+    --app-accent-active: #0b5d2b;
+    --app-accent-soft: #e0f5ea;
+    --app-accent-soft-hover: #c9ebd9;
+    --app-accent-ring: rgba(21, 153, 71, 0.26);
+
+    --app-nav-bg: linear-gradient(135deg, #0b6b50 0%, #159947 58%, #10b981 100%);
+    --app-nav-border: rgba(255, 255, 255, 0.2);
+    --app-nav-shadow: 0 4px 18px rgba(16, 122, 56, 0.28);
+
+    --app-card-accent: #159947;
+    --app-card-shadow: 0 5px 18px rgba(12, 61, 42, 0.08);
+
+    /* Kalendarz czasu pracy (Zielony) */
+    --app-cal-grid-bg: #ffffff;
+    --app-cal-axis-bg: #f3fbf7;
+    --app-cal-header-bg: #e3f4ec;
+    --app-cal-header-text: #0f4c3a;
+    --app-cal-today-header-bg: #c9ebd9;
+    --app-cal-today-bg: rgba(21, 153, 71, 0.10);
+    --app-cal-slot-border: #cde5d8;
+    --app-cal-slot-minor-border: #e6f3ec;
+    --app-cal-summary-time: #0d7a5f;
+
+    --app-cal-event-bg: linear-gradient(135deg, #16a34a 0%, #0d9488 100%);
+    --app-cal-event-hover-bg: linear-gradient(135deg, #1db954 0%, #0f9f92 100%);
+    --app-cal-event-border: #0b6b50;
+    --app-cal-event-accent: #a7f3d0;
+    --app-cal-event-selected-bg: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+    --app-cal-event-shadow: 0 2px 7px rgba(13, 148, 136, 0.26);
+    --app-cal-pill-bg: #ecfdf5;
+    --app-cal-pill-text: #065f46;
+
+    --app-cal-weekend-bg: #fcf0ee;
+    --app-cal-holiday-bg: #f5b9c0;
+    --app-cal-holiday-text: #842029;
+    /* Urlop w odcieniu błękitno-turkusowym, by wyraźnie odróżniał się od zielonych wydarzeń */
+    --app-cal-vacation-bg: #d0ecf7;
+    --app-cal-vacation-text: #0c5460;
+
+    --app-cal-list-header-bg: #e3f4ec;
+    --app-cal-list-event-text: #ffffff;
+    --app-cal-list-dot: #ffffff;
+    --app-cal-list-hover-bg: #d3f1e2;
+    --app-cal-list-hover-text: #0c3d2a;
+
+    --app-summary-ok-bg: #dcfce7;
+    --app-summary-ok-border: #15803d;
+    --app-summary-ok-text: #14532d;
+    --app-summary-bad-bg: #fef2f2;
+    --app-summary-bad-border: #dc2626;
+    --app-summary-bad-text: #991b1b;
+
+    --app-report-btn-bg: #0f766e;
+    --app-report-btn-hover: #115e59;
+
+    --app-input-bg: #ffffff;
+    --app-input-readonly-bg: #eef8f3;
+    --app-table-stripe-bg: #f4fbf7;
+    --app-table-hover-bg: #e4f5ec;
+
+    --fc-page-bg-color: var(--app-cal-grid-bg);
+    --fc-neutral-bg-color: var(--app-cal-header-bg);
+    --fc-neutral-text-color: var(--app-text-secondary);
+    --fc-border-color: var(--app-cal-slot-border);
+    --fc-button-text-color: #ffffff;
+    --fc-button-bg-color: var(--app-accent);
+    --fc-button-border-color: var(--app-accent);
+    --fc-button-hover-bg-color: var(--app-accent-hover);
+    --fc-button-hover-border-color: var(--app-accent-hover);
+    --fc-button-active-bg-color: var(--app-accent-active);
+    --fc-button-active-border-color: var(--app-accent-active);
+    --fc-event-bg-color: #16a34a;
+    --fc-event-border-color: var(--app-cal-event-border);
+    --fc-event-text-color: #ffffff;
+    --fc-today-bg-color: var(--app-cal-today-bg);
+    --fc-highlight-color: rgba(21, 153, 71, 0.2);
+    --fc-now-indicator-color: #e11d48;
+    --fc-list-event-hover-bg-color: var(--app-cal-list-hover-bg);
+}
+
+/* --- MOTYW FIOLETOWY (Ametyst) --- */
+[data-theme="purple"] {
+    --app-canvas-bg: #f2effc;
+    --app-surface: #ffffff;
+    --app-surface-subtle: #f8f6ff;
+    --app-elevated-bg: #ffffff;
+    --app-border-color: #dad1f5;
+    --app-border-subtle: #ebe6fa;
+
+    --app-text-primary: #251b4a;
+    --app-text-heading: #2d1b69;
+    --app-text-secondary: #53467a;
+    --app-text-muted: #726596;
+
+    --app-accent: #6d4aff;
+    --app-accent-hover: #5835e5;
+    --app-accent-active: #4524c2;
+    --app-accent-soft: #efeaff;
+    --app-accent-soft-hover: #e1d6ff;
+    --app-accent-ring: rgba(109, 74, 255, 0.28);
+
+    --app-nav-bg: linear-gradient(135deg, #3b2d96 0%, #6d4aff 55%, #8b5cf6 100%);
+    --app-nav-border: rgba(255, 255, 255, 0.2);
+    --app-nav-shadow: 0 4px 18px rgba(109, 74, 255, 0.30);
+
+    --app-card-accent: #6d4aff;
+    --app-card-shadow: 0 5px 18px rgba(45, 27, 105, 0.08);
+
+    /* Kalendarz czasu pracy (Fioletowy) */
+    --app-cal-grid-bg: #ffffff;
+    --app-cal-axis-bg: #f8f6ff;
+    --app-cal-header-bg: #eee8ff;
+    --app-cal-header-text: #342178;
+    --app-cal-today-header-bg: #dfd4ff;
+    --app-cal-today-bg: rgba(109, 74, 255, 0.09);
+    --app-cal-slot-border: #dcd3f6;
+    --app-cal-slot-minor-border: #efeafc;
+    --app-cal-summary-time: #5b3ce6;
+
+    --app-cal-event-bg: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+    --app-cal-event-hover-bg: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+    --app-cal-event-border: #4338ca;
+    --app-cal-event-accent: #ddd6fe;
+    --app-cal-event-selected-bg: linear-gradient(135deg, #a855f7 0%, #7e22ce 100%);
+    --app-cal-event-shadow: 0 2px 7px rgba(109, 74, 255, 0.28);
+    --app-cal-pill-bg: #f5f3ff;
+    --app-cal-pill-text: #5b21b6;
+
+    --app-cal-weekend-bg: #fceef2;
+    --app-cal-holiday-bg: #f3b5c0;
+    --app-cal-holiday-text: #881337;
+    --app-cal-vacation-bg: #d1efe2;
+    --app-cal-vacation-text: #0f5132;
+
+    --app-cal-list-header-bg: #eee8ff;
+    --app-cal-list-event-text: #ffffff;
+    --app-cal-list-dot: #ffffff;
+    --app-cal-list-hover-bg: #e5dcff;
+    --app-cal-list-hover-text: #2d1b69;
+
+    --app-summary-ok-bg: #eafaf1;
+    --app-summary-ok-border: #22c55e;
+    --app-summary-ok-text: #166534;
+    --app-summary-bad-bg: #fef2f2;
+    --app-summary-bad-border: #ef4444;
+    --app-summary-bad-text: #b91c1c;
+
+    --app-report-btn-bg: #4338ca;
+    --app-report-btn-hover: #312e81;
+
+    --app-input-bg: #ffffff;
+    --app-input-readonly-bg: #f4f1fe;
+    --app-table-stripe-bg: #f8f6ff;
+    --app-table-hover-bg: #eee8ff;
+
+    --fc-page-bg-color: var(--app-cal-grid-bg);
+    --fc-neutral-bg-color: var(--app-cal-header-bg);
+    --fc-neutral-text-color: var(--app-text-secondary);
+    --fc-border-color: var(--app-cal-slot-border);
+    --fc-button-text-color: #ffffff;
+    --fc-button-bg-color: var(--app-accent);
+    --fc-button-border-color: var(--app-accent);
+    --fc-button-hover-bg-color: var(--app-accent-hover);
+    --fc-button-hover-border-color: var(--app-accent-hover);
+    --fc-button-active-bg-color: var(--app-accent-active);
+    --fc-button-active-border-color: var(--app-accent-active);
+    --fc-event-bg-color: #6d4aff;
+    --fc-event-border-color: var(--app-cal-event-border);
+    --fc-event-text-color: #ffffff;
+    --fc-today-bg-color: var(--app-cal-today-bg);
+    --fc-highlight-color: rgba(109, 74, 255, 0.2);
+    --fc-now-indicator-color: #ec4899;
+    --fc-list-event-hover-bg-color: var(--app-cal-list-hover-bg);
+}
+
+/* --- MOTYW CZERWONY (Karmazyn) --- */
+[data-theme="red"] {
+    --app-canvas-bg: #faf1f2;
+    --app-surface: #ffffff;
+    --app-surface-subtle: #fff7f8;
+    --app-elevated-bg: #ffffff;
+    --app-border-color: #efd2d6;
+    --app-border-subtle: #f7e4e7;
+
+    --app-text-primary: #33181e;
+    --app-text-heading: #6e1423;
+    --app-text-secondary: #694149;
+    --app-text-muted: #8a636b;
+
+    --app-accent: #d62839;
+    --app-accent-hover: #b51d2c;
+    --app-accent-active: #8f1421;
+    --app-accent-soft: #fdebed;
+    --app-accent-soft-hover: #fad5da;
+    --app-accent-ring: rgba(214, 40, 57, 0.26);
+
+    --app-nav-bg: linear-gradient(135deg, #881337 0%, #c81e32 55%, #e11d48 100%);
+    --app-nav-border: rgba(255, 255, 255, 0.2);
+    --app-nav-shadow: 0 4px 18px rgba(200, 30, 50, 0.28);
+
+    --app-card-accent: #d62839;
+    --app-card-shadow: 0 5px 18px rgba(110, 20, 35, 0.08);
+
+    /* Kalendarz czasu pracy (Czerwony) */
+    --app-cal-grid-bg: #ffffff;
+    --app-cal-axis-bg: #fff7f8;
+    --app-cal-header-bg: #fcecef;
+    --app-cal-header-text: #7f1d1d;
+    --app-cal-today-header-bg: #f8d4da;
+    --app-cal-today-bg: rgba(214, 40, 57, 0.09);
+    --app-cal-slot-border: #edd3d7;
+    --app-cal-slot-minor-border: #f8eaec;
+    --app-cal-summary-time: #b91c1c;
+
+    --app-cal-event-bg: linear-gradient(135deg, #e11d48 0%, #b91c1c 100%);
+    --app-cal-event-hover-bg: linear-gradient(135deg, #f43f5e 0%, #dc2626 100%);
+    --app-cal-event-border: #991b1b;
+    --app-cal-event-accent: #fecdd3;
+    --app-cal-event-selected-bg: linear-gradient(135deg, #f97316 0%, #dc2626 100%);
+    --app-cal-event-shadow: 0 2px 7px rgba(200, 30, 50, 0.26);
+    --app-cal-pill-bg: #fff1f2;
+    --app-cal-pill-text: #9f1239;
+
+    /* Weekendy w chłodnym odcieniu i święta w ciepłym bursztynie, by nie zlewały się z czerwonymi wpisami */
+    --app-cal-weekend-bg: #f1edf2;
+    --app-cal-holiday-bg: #fde3b4;
+    --app-cal-holiday-text: #92400e;
+    --app-cal-vacation-bg: #d1e7dd;
+    --app-cal-vacation-text: #0f5132;
+
+    --app-cal-list-header-bg: #fcecef;
+    --app-cal-list-event-text: #ffffff;
+    --app-cal-list-dot: #ffffff;
+    --app-cal-list-hover-bg: #fadadd;
+    --app-cal-list-hover-text: #6e1423;
+
+    --app-summary-ok-bg: #eafaf1;
+    --app-summary-ok-border: #16a34a;
+    --app-summary-ok-text: #166534;
+    --app-summary-bad-bg: #fff1f2;
+    --app-summary-bad-border: #be123c;
+    --app-summary-bad-text: #9f1239;
+
+    --app-report-btn-bg: #881337;
+    --app-report-btn-hover: #640d28;
+
+    --app-input-bg: #ffffff;
+    --app-input-readonly-bg: #fdf2f3;
+    --app-table-stripe-bg: #fff7f8;
+    --app-table-hover-bg: #fcecef;
+
+    --fc-page-bg-color: var(--app-cal-grid-bg);
+    --fc-neutral-bg-color: var(--app-cal-header-bg);
+    --fc-neutral-text-color: var(--app-text-secondary);
+    --fc-border-color: var(--app-cal-slot-border);
+    --fc-button-text-color: #ffffff;
+    --fc-button-bg-color: var(--app-accent);
+    --fc-button-border-color: var(--app-accent);
+    --fc-button-hover-bg-color: var(--app-accent-hover);
+    --fc-button-hover-border-color: var(--app-accent-hover);
+    --fc-button-active-bg-color: var(--app-accent-active);
+    --fc-button-active-border-color: var(--app-accent-active);
+    --fc-event-bg-color: #d62839;
+    --fc-event-border-color: var(--app-cal-event-border);
+    --fc-event-text-color: #ffffff;
+    --fc-today-bg-color: var(--app-cal-today-bg);
+    --fc-highlight-color: rgba(214, 40, 57, 0.18);
+    --fc-now-indicator-color: #f59e0b;
+    --fc-list-event-hover-bg-color: var(--app-cal-list-hover-bg);
+}
+
+/* --- MOTYW BOŻONARODZENIOWY (Świąteczny) --- */
+[data-theme="christmas"] {
+    --app-canvas-bg: #f6f1e6;
+    --app-surface: #fffdf8;
+    --app-surface-subtle: #f4f7f1;
+    --app-elevated-bg: #fffdf8;
+    --app-border-color: #d9cfb8;
+    --app-border-subtle: #ece5d5;
+
+    --app-text-primary: #1f2d24;
+    --app-text-heading: #14532d;
+    --app-text-secondary: #3f5547;
+    --app-text-muted: #66776c;
+
+    --app-accent: #b91c1c;
+    --app-accent-hover: #991b1b;
+    --app-accent-active: #7f1d1d;
+    --app-accent-soft: #fef2f2;
+    --app-accent-soft-hover: #fee2e2;
+    --app-accent-ring: rgba(185, 28, 28, 0.25);
+
+    --app-nav-bg: linear-gradient(135deg, #0b462b 0%, #166534 52%, #991b1b 100%);
+    --app-nav-border: #eab308;
+    --app-nav-shadow: 0 6px 22px rgba(20, 83, 45, 0.30);
+
+    --app-card-accent: #b91c1c;
+    --app-card-shadow: 0 6px 20px rgba(20, 83, 45, 0.09);
+
+    /* Kalendarz czasu pracy (Bożonarodzeniowy) */
+    --app-cal-grid-bg: #fffefb;
+    --app-cal-axis-bg: #f4f8f3;
+    --app-cal-header-bg: #e7f2ea;
+    --app-cal-header-text: #14532d;
+    --app-cal-today-header-bg: #fef3c7;
+    --app-cal-today-bg: rgba(234, 179, 8, 0.13);
+    --app-cal-slot-border: #d7e2d5;
+    --app-cal-slot-minor-border: #ebf1e8;
+    --app-cal-summary-time: #15803d;
+
+    --app-cal-event-bg: linear-gradient(135deg, #166534 0%, #0f4c28 100%);
+    --app-cal-event-hover-bg: linear-gradient(135deg, #15803d 0%, #166534 100%);
+    --app-cal-event-border: #0c3b20;
+    --app-cal-event-accent: #f59e0b;
+    --app-cal-event-selected-bg: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+    --app-cal-event-shadow: 0 3px 8px rgba(15, 76, 40, 0.26);
+    --app-cal-pill-bg: #fef3c7;
+    --app-cal-pill-text: #92400e;
+
+    --app-cal-weekend-bg: #edf4fa;
+    --app-cal-holiday-bg: #fde8e8;
+    --app-cal-holiday-text: #991b1b;
+    --app-cal-vacation-bg: #d8f0f5;
+    --app-cal-vacation-text: #0c5460;
+
+    --app-cal-list-header-bg: #e7f2ea;
+    --app-cal-list-event-text: #ffffff;
+    --app-cal-list-dot: #fbbf24;
+    --app-cal-list-hover-bg: #fef3c7;
+    --app-cal-list-hover-text: #14532d;
+
+    --app-summary-ok-bg: #e8f8ee;
+    --app-summary-ok-border: #15803d;
+    --app-summary-ok-text: #14532d;
+    --app-summary-bad-bg: #fef2f2;
+    --app-summary-bad-border: #b91c1c;
+    --app-summary-bad-text: #991b1b;
+
+    --app-report-btn-bg: #b45309;
+    --app-report-btn-hover: #92400e;
+
+    --app-input-bg: #ffffff;
+    --app-input-readonly-bg: #f6f2e8;
+    --app-table-stripe-bg: #f7f9f5;
+    --app-table-hover-bg: #fef7e6;
+
+    --fc-page-bg-color: var(--app-cal-grid-bg);
+    --fc-neutral-bg-color: var(--app-cal-header-bg);
+    --fc-neutral-text-color: var(--app-text-secondary);
+    --fc-border-color: var(--app-cal-slot-border);
+    --fc-button-text-color: #ffffff;
+    --fc-button-bg-color: #166534;
+    --fc-button-border-color: #166534;
+    --fc-button-hover-bg-color: #15803d;
+    --fc-button-hover-border-color: #15803d;
+    --fc-button-active-bg-color: #b91c1c;
+    --fc-button-active-border-color: #991b1b;
+    --fc-event-bg-color: #166534;
+    --fc-event-border-color: var(--app-cal-event-border);
+    --fc-event-text-color: #ffffff;
+    --fc-today-bg-color: var(--app-cal-today-bg);
+    --fc-highlight-color: rgba(234, 179, 8, 0.22);
+    --fc-now-indicator-color: #b91c1c;
+    --fc-list-event-hover-bg-color: var(--app-cal-list-hover-bg);
+}
+
+/* --------------------------------------------------------------------------
+   2. Układ strony, tło i pasek nawigacji
+   -------------------------------------------------------------------------- */
+
+html[data-theme],
+body[data-theme],
+body[data-theme] .wrapper,
+body[data-theme] .main-panel {
+    background-color: var(--app-canvas-bg) !important;
+    color: var(--app-text-primary);
+}
+
+body[data-theme] .main-header {
+    background: transparent !important;
+    box-shadow: var(--app-nav-shadow);
+    border-radius: 0 0 12px 12px;
+    overflow: visible;
+}
+
+body[data-theme] .main-header .navbar.app-main-navbar {
+    background: var(--app-nav-bg) !important;
+    border-bottom: 1px solid var(--app-nav-border) !important;
+    border-radius: 0 0 12px 12px;
+}
+
+body[data-theme] .main-header .navbar.app-main-navbar .nav-link {
+    border-radius: 6px;
+    padding: 8px 12px;
+    transition: background-color .15s ease;
+}
+
+body[data-theme] .main-header .navbar.app-main-navbar .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+/* --------------------------------------------------------------------------
+   3. Karty, nagłówki, linki i teksty
+   -------------------------------------------------------------------------- */
+
+body[data-theme] .card {
+    background-color: var(--app-surface);
+    color: var(--app-text-primary);
+    border: 1px solid var(--app-border-color);
+    border-top: 3px solid var(--app-card-accent);
+    border-radius: 12px;
+    box-shadow: var(--app-card-shadow);
+}
+
+body[data-theme] .card .card-header {
+    background-color: var(--app-surface-subtle);
+    border-bottom: 1px solid var(--app-border-color);
+    border-radius: 9px 9px 0 0;
+}
+
+body[data-theme] .card .card-title,
+body[data-theme] h1,
+body[data-theme] h2,
+body[data-theme] h3,
+body[data-theme] h4,
+body[data-theme] h5,
+body[data-theme] h6 {
+    color: var(--app-text-heading);
+}
+
+body[data-theme] .main-header h3 {
+    color: #ffffff !important;
+}
+
+body[data-theme] .text-muted {
+    color: var(--app-text-muted) !important;
+}
+
+body[data-theme] .text-primary {
+    color: var(--app-accent) !important;
+}
+
+body[data-theme] .bg-primary {
+    background-color: var(--app-accent) !important;
+}
+
+body[data-theme] .border-primary {
+    border-color: var(--app-accent) !important;
+}
+
+body[data-theme] a:not(.btn):not(.nav-link):not(.dropdown-item):not(.fc-event):not(.settings-menu-section):not(.settings-menu-item):not(.logo):not(.profile-pic) {
+    color: var(--app-accent);
+}
+
+body[data-theme] a:not(.btn):not(.nav-link):not(.dropdown-item):not(.fc-event):not(.settings-menu-section):not(.settings-menu-item):not(.logo):not(.profile-pic):hover {
+    color: var(--app-accent-hover);
+}
+
+/* --------------------------------------------------------------------------
+   4. Przyciski, formularze, modale, dropdowny, Select2 i SweetAlert
+   -------------------------------------------------------------------------- */
+
+body[data-theme] .btn-primary {
+    background: var(--app-accent) !important;
+    background-color: var(--app-accent) !important;
+    border-color: var(--app-accent) !important;
+    color: #ffffff !important;
+}
+
+body[data-theme] .btn-primary:hover,
+body[data-theme] .btn-primary:focus {
+    background: var(--app-accent-hover) !important;
+    background-color: var(--app-accent-hover) !important;
+    border-color: var(--app-accent-hover) !important;
+    color: #ffffff !important;
+}
+
+body[data-theme] .btn-primary:active,
+body[data-theme] .btn-primary.active {
+    background: var(--app-accent-active) !important;
+    background-color: var(--app-accent-active) !important;
+    border-color: var(--app-accent-active) !important;
+    color: #ffffff !important;
+}
+
+body[data-theme] .btn-primary:focus-visible {
+    box-shadow: 0 0 0 0.25rem var(--app-accent-ring) !important;
+}
+
+body[data-theme] .btn-outline-primary {
+    color: var(--app-accent) !important;
+    border-color: var(--app-accent) !important;
+    background-color: transparent !important;
+}
+
+body[data-theme] .btn-outline-primary:hover,
+body[data-theme] .btn-outline-primary:focus,
+body[data-theme] .btn-outline-primary.active {
+    background-color: var(--app-accent) !important;
+    border-color: var(--app-accent) !important;
+    color: #ffffff !important;
+}
+
+body[data-theme] .form-control,
+body[data-theme] .form-select {
+    background-color: var(--app-input-bg);
+    border-color: var(--app-border-color);
+    color: var(--app-text-primary);
+}
+
+body[data-theme] .form-control:focus,
+body[data-theme] .form-select:focus {
+    border-color: var(--app-accent);
+    box-shadow: 0 0 0 0.22rem var(--app-accent-ring);
+}
+
+body[data-theme] .form-control.bg-light {
+    background-color: var(--app-input-readonly-bg) !important;
+    color: var(--app-text-primary);
+    border-color: var(--app-border-color);
+}
+
+body[data-theme] .input-group-text {
+    background-color: var(--app-surface-subtle);
+    border-color: var(--app-border-color);
+    color: var(--app-text-secondary);
+}
+
+body[data-theme] .form-check-input:checked {
+    background-color: var(--app-accent);
+    border-color: var(--app-accent);
+}
+
+body[data-theme] .form-check-input:focus {
+    border-color: var(--app-accent);
+    box-shadow: 0 0 0 0.22rem var(--app-accent-ring);
+}
+
+/* Modale */
+body[data-theme] .modal-content {
+    background-color: var(--app-elevated-bg);
+    color: var(--app-text-primary);
+    border: 1px solid var(--app-border-color);
+    border-top: 4px solid var(--app-accent);
+    border-radius: 12px;
+}
+
+body[data-theme] .modal-header {
+    background-color: var(--app-surface-subtle);
+    border-bottom: 1px solid var(--app-border-color);
+    border-radius: 8px 8px 0 0;
+}
+
+body[data-theme] .modal-title {
+    color: var(--app-text-heading);
+    font-weight: 700;
+}
+
+body[data-theme] .modal-footer {
+    border-top: 1px solid var(--app-border-color);
+}
+
+/* Dropdowny */
+body[data-theme] .dropdown-menu {
+    background-color: var(--app-elevated-bg);
+    border: 1px solid var(--app-border-color);
+    color: var(--app-text-primary);
+    border-radius: 10px;
+}
+
+body[data-theme] .dropdown-item {
+    color: var(--app-text-primary);
+    border-radius: 6px;
+}
+
+body[data-theme] .dropdown-item:hover,
+body[data-theme] .dropdown-item:focus {
+    background-color: var(--app-accent-soft);
+    color: var(--app-accent);
+}
+
+body[data-theme] .dropdown-item.active,
+body[data-theme] .dropdown-item:active {
+    background-color: var(--app-accent);
+    color: #ffffff;
+}
+
+body[data-theme] .dropdown-divider {
+    border-top-color: var(--app-border-color);
+}
+
+/* Picker szablonów opisów w modalach */
+body[data-theme] .comment-template-button {
+    background: var(--app-accent-soft);
+    border-color: var(--app-border-color);
+    color: var(--app-accent);
+}
+
+body[data-theme] .comment-template-button:hover,
+body[data-theme] .comment-template-button.show {
+    background: var(--app-accent);
+    border-color: var(--app-accent);
+    color: #ffffff;
+}
+
+body[data-theme] .comment-template-menu .dropdown-item:hover,
+body[data-theme] .comment-template-menu .dropdown-item:focus {
+    background: var(--app-accent-soft);
+}
+
+body[data-theme] .comment-template-menu .template-key {
+    background: var(--app-accent);
+}
+
+body[data-theme] .comment-template-menu .template-message {
+    color: var(--app-text-primary);
+}
+
+body[data-theme] .js-comment-picker textarea {
+    border-color: var(--app-border-color);
+}
+
+/* Select2 */
+body[data-theme] .select2-container--bootstrap-5 .select2-selection {
+    background-color: var(--app-input-bg);
+    border-color: var(--app-border-color);
+    color: var(--app-text-primary);
+}
+
+body[data-theme] .select2-container--bootstrap-5 .select2-selection--single .select2-selection__rendered {
+    color: var(--app-text-primary);
+}
+
+body[data-theme] .select2-container--bootstrap-5.select2-container--focus .select2-selection,
+body[data-theme] .select2-container--bootstrap-5.select2-container--open .select2-selection {
+    border-color: var(--app-accent);
+    box-shadow: 0 0 0 0.22rem var(--app-accent-ring);
+}
+
+body[data-theme] .select2-container--bootstrap-5 .select2-dropdown {
+    background-color: var(--app-elevated-bg);
+    border-color: var(--app-border-color);
+    color: var(--app-text-primary);
+}
+
+body[data-theme] .select2-container--bootstrap-5 .select2-dropdown .select2-search .select2-search__field {
+    background-color: var(--app-input-bg);
+    border-color: var(--app-border-color);
+    color: var(--app-text-primary);
+}
+
+body[data-theme] .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option.select2-results__option--highlighted {
+    background-color: var(--app-accent);
+    color: #ffffff;
+}
+
+/* Loader */
+body[data-theme] .loader {
+    border-top-color: var(--app-accent);
+}
+
+/* --------------------------------------------------------------------------
+   5. KALENDARZ CZASU PRACY (FullCalendar — maksymalny wpływ motywu)
+   -------------------------------------------------------------------------- */
+
+body[data-theme] .fc {
+    color: var(--app-text-primary);
+}
+
+/* Pasek narzędzi kalendarza */
+body[data-theme] .fc .fc-toolbar.fc-header-toolbar {
+    margin-bottom: 1rem;
+    padding: 10px 14px;
+    background: var(--app-surface-subtle);
+    border: 1px solid var(--app-border-color);
+    border-radius: 10px;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+body[data-theme] .fc .fc-toolbar-title {
+    color: var(--app-text-heading);
+    font-weight: 700;
+    font-size: 1.35rem;
+    letter-spacing: -0.01em;
+}
+
+body[data-theme] .fc .fc-button-primary,
+body[data-theme] .fc .btn-primary {
+    background: var(--fc-button-bg-color) !important;
+    background-color: var(--fc-button-bg-color) !important;
+    border-color: var(--fc-button-border-color) !important;
+    color: var(--fc-button-text-color) !important;
+    font-weight: 600;
+    transition: background-color .15s ease, transform .1s ease, box-shadow .15s ease;
+}
+
+body[data-theme] .fc .fc-button-primary:hover,
+body[data-theme] .fc .btn-primary:hover {
+    background: var(--fc-button-hover-bg-color) !important;
+    background-color: var(--fc-button-hover-bg-color) !important;
+    border-color: var(--fc-button-hover-border-color) !important;
+}
+
+body[data-theme] .fc .fc-button-primary:not(:disabled).fc-button-active,
+body[data-theme] .fc .fc-button-primary:not(:disabled):active,
+body[data-theme] .fc .btn-primary.active,
+body[data-theme] .fc .btn-primary:active {
+    background: var(--fc-button-active-bg-color) !important;
+    background-color: var(--fc-button-active-bg-color) !important;
+    border-color: var(--fc-button-active-border-color) !important;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.25) !important;
+}
+
+body[data-theme] .fc .fc-exportCsvBtn-button {
+    background: var(--app-report-btn-bg) !important;
+    border-color: var(--app-report-btn-bg) !important;
+    margin-left: 0.65rem;
+}
+
+body[data-theme] .fc .fc-exportCsvBtn-button:hover {
+    background: var(--app-report-btn-hover) !important;
+    border-color: var(--app-report-btn-hover) !important;
+}
+
+/* Siatka kalendarza */
+body[data-theme] .fc .fc-scrollgrid,
+body[data-theme] .fc-theme-bootstrap5 .fc-scrollgrid,
+body[data-theme] .fc-theme-standard .fc-scrollgrid {
+    background-color: var(--app-cal-grid-bg);
+    border: 1px solid var(--app-cal-slot-border) !important;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+body[data-theme] .fc td,
+body[data-theme] .fc th,
+body[data-theme] .fc-theme-bootstrap5 td,
+body[data-theme] .fc-theme-bootstrap5 th,
+body[data-theme] .fc .table-bordered > :not(caption) > * > * {
+    border-color: var(--app-cal-slot-border) !important;
+}
+
+body[data-theme] .fc .fc-timegrid-slot-minor {
+    border-top-color: var(--app-cal-slot-minor-border) !important;
+    border-top-style: dotted;
+}
+
+/* Nagłówki dni */
+body[data-theme] .fc .fc-col-header-cell {
+    background-color: var(--app-cal-header-bg);
+    padding: 8px 4px;
+    vertical-align: middle;
+}
+
+body[data-theme] .fc .fc-col-header-cell-cushion,
+body[data-theme] .fc .fc-col-header-cell a {
+    color: var(--app-cal-header-text) !important;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+body[data-theme] .fc .fc-col-header-cell.fc-day-today {
+    background-color: var(--app-cal-today-header-bg);
+    box-shadow: inset 0 -3px 0 var(--app-accent);
+}
+
+body[data-theme] .fc .fc-col-header-cell.fc-day-today .fc-col-header-cell-cushion,
+body[data-theme] .fc .fc-col-header-cell.fc-day-today a {
+    color: var(--app-accent) !important;
+}
+
+/* Kolumna godzin (oś Y) */
+body[data-theme] .fc .fc-timegrid-axis,
+body[data-theme] .fc .fc-timegrid-slot-label {
+    background-color: var(--app-cal-axis-bg);
+    color: var(--app-text-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+body[data-theme] .fc .fc-timegrid-axis-cushion,
+body[data-theme] .fc .fc-timegrid-slot-label-cushion {
+    color: var(--app-text-muted);
+}
+
+/* Bieżący dzień */
+body[data-theme] .fc .fc-day-today {
+    background-color: var(--app-cal-today-bg) !important;
+}
+
+/* Wydarzenia (wpisy czasu pracy) */
+body[data-theme] .fc .fc-timegrid-event,
+body[data-theme] .fc .fc-daygrid-event {
+    background: var(--app-cal-event-bg) !important;
+    border: 1px solid var(--app-cal-event-border) !important;
+    border-left: 4px solid var(--app-cal-event-accent) !important;
+    border-radius: 7px !important;
+    box-shadow: var(--app-cal-event-shadow);
+    color: var(--fc-event-text-color) !important;
+    transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+}
+
+body[data-theme] .fc .fc-timegrid-event:hover,
+body[data-theme] .fc .fc-daygrid-event:hover {
+    background: var(--app-cal-event-hover-bg) !important;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.22);
+    z-index: 5;
+}
+
+body[data-theme] .fc .fc-event.fc-event-context-active {
+    background: var(--app-cal-event-selected-bg) !important;
+    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--app-accent) !important;
+}
+
+body[data-theme] .fc .fc-event .fc-event-main {
+    color: #ffffff;
+}
+
+/* Widok listy (listMonth) */
+body[data-theme] .fc .fc-list {
+    border-color: var(--app-cal-slot-border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+body[data-theme] .fc .fc-list-day-cushion {
+    background-color: var(--app-cal-list-header-bg) !important;
+}
+
+body[data-theme] .fc .fc-list-day-text,
+body[data-theme] .fc .fc-list-day-side-text {
+    color: var(--app-cal-header-text) !important;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+body[data-theme] .fc .fc-list-event td {
+    border-color: var(--app-cal-slot-border) !important;
+}
+
+body[data-theme] .fc .fc-list-event:hover .fc-list-event-title,
+body[data-theme] .fc .fc-list-event:hover .fc-list-event-time,
+body[data-theme] .fc .fc-list-event:hover .fc-list-event-graphic {
+    color: var(--app-cal-list-hover-text) !important;
+}
+
+body[data-theme] .fc .fc-list-empty {
+    background-color: var(--app-cal-grid-bg);
+    color: var(--app-text-muted);
+}
+
+/* Kalendarz urlopów (ustawienia) */
+body[data-theme] .fc-selected-day {
+    box-shadow: inset 0 0 0 3px var(--app-accent) !important;
+}
+
+body[data-theme] #vacationCalendar .fc-daygrid-day-number {
+    color: var(--app-text-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Menu kontekstowe wydarzenia */
+body[data-theme] #event-context-menu .dropdown-item {
+    padding: 8px 12px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+body[data-theme] #event-context-menu .dropdown-item i {
+    color: var(--app-accent);
+    width: 16px;
+    text-align: center;
+}
+
+body[data-theme] #event-context-menu .dropdown-item[data-action="delete"] i {
+    color: #ef4444;
+}
+
+/* --------------------------------------------------------------------------
+   6. Menu ustawień, tabele, DataTables i widok Analizy
+   -------------------------------------------------------------------------- */
+
+body[data-theme] .settings-menu-section.active,
+body[data-theme] .settings-menu-item.active {
+    background-color: var(--app-accent) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+body[data-theme] .settings-menu-section:hover:not(.active),
+body[data-theme] .settings-menu-item:hover:not(.active) {
+    background-color: var(--app-accent-soft);
+    color: var(--app-accent);
+}
+
+/* Tabele i DataTables */
+body[data-theme] .table {
+    --bs-table-bg: var(--app-surface);
+    --bs-table-color: var(--app-text-primary);
+    --bs-table-border-color: var(--app-border-color);
+    --bs-table-striped-bg: var(--app-table-stripe-bg);
+    --bs-table-striped-color: var(--app-text-primary);
+    --bs-table-hover-bg: var(--app-table-hover-bg);
+    --bs-table-hover-color: var(--app-text-primary);
+    color: var(--app-text-primary);
+}
+
+body[data-theme] .table thead th {
+    background-color: var(--app-surface-subtle);
+    color: var(--app-text-heading);
+    border-bottom-color: var(--app-border-color);
+}
+
+body[data-theme] .page-link {
+    background-color: var(--app-surface);
+    border-color: var(--app-border-color);
+    color: var(--app-text-primary);
+}
+
+body[data-theme] .page-link:hover {
+    background-color: var(--app-accent-soft);
+    border-color: var(--app-accent);
+    color: var(--app-accent);
+}
+
+body[data-theme] .page-item.active .page-link {
+    background-color: var(--app-accent) !important;
+    border-color: var(--app-accent) !important;
+    color: #ffffff !important;
+}
+
+body[data-theme] .page-item.disabled .page-link {
+    background-color: var(--app-surface-subtle);
+    border-color: var(--app-border-color);
+    color: var(--app-text-muted);
+}
+
+/* Widok Analizy */
+body[data-theme] #listTable thead th.sorting_asc::after,
+body[data-theme] #listTable thead th.sorting_desc::after,
+body[data-theme] #listTable thead th.sorting_asc,
+body[data-theme] #listTable thead th.sorting_desc {
+    color: var(--app-accent);
+}
+
+body[data-theme] #listTable th:last-child,
+body[data-theme] #listTable td:last-child {
+    background: var(--app-surface);
+}
+
+body[data-theme] #listTable tbody tr:nth-child(odd) td:last-child {
+    background: var(--app-table-stripe-bg);
+}
+
+body[data-theme] #listTable tbody tr:hover td:last-child {
+    background: var(--app-table-hover-bg);
+}
+
+body[data-theme] #statsHeader {
+    background: var(--app-nav-bg) !important;
+    border-bottom: 0;
+}
+
+body[data-theme] #statsHeader .card-title {
+    color: #ffffff !important;
+}
+
+body[data-theme] fieldset.border {
+    border-color: var(--app-border-color) !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. Dopracowanie specyficznych detali dla motywu ciemnego
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+[data-theme="dark"] .swal-modal {
+    background-color: var(--app-elevated-bg);
+    border: 1px solid var(--app-border-color);
+}
+
+[data-theme="dark"] .swal-title {
+    color: var(--app-text-heading);
+}
+
+[data-theme="dark"] .swal-text {
+    color: var(--app-text-secondary);
+}
+
+[data-theme="dark"] .swal-footer {
+    background-color: var(--app-surface-subtle);
+    border-top: 1px solid var(--app-border-color);
+}
+
+[data-theme="dark"] .dropdown-user .user-box .u-text h4,
+[data-theme="dark"] .dropdown-user .user-box .u-text b {
+    color: var(--app-text-heading);
+}
+
+[data-theme="dark"] .select2-container--bootstrap-5 .select2-selection--single .select2-selection__placeholder {
+    color: var(--app-text-muted);
+}
+
+[data-theme="dark"] .comment-template-menu .dropdown-item.text-danger:hover {
+    background: rgba(239, 68, 68, 0.18);
+}
+
+[data-theme="dark"] .fc .fc-popover {
+    background-color: var(--app-elevated-bg);
+    border-color: var(--app-border-color);
+    color: var(--app-text-primary);
+}
+
+[data-theme="dark"] .fc .fc-popover-header {
+    background-color: var(--app-cal-header-bg);
+    color: var(--app-cal-header-text);
+}
+
+[data-theme="dark"] .holiday-art-card {
+    background: rgba(15, 23, 42, 0.62);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   8. Świąteczne detale dla motywu bożonarodzeniowego
+   -------------------------------------------------------------------------- */
+
+body[data-theme="christmas"],
+body[data-theme="christmas"] .wrapper,
+body[data-theme="christmas"] .main-panel {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23166534' stroke-opacity='0.075' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M24 12v16M16 20h16M18.3 14.3l11.4 11.4M29.7 14.3L18.3 25.7'/%3E%3Cpath d='M74 58v12M68 64h12M69.8 59.8l8.4 8.4M78.2 59.8l-8.4 8.4'/%3E%3C/g%3E%3Cg fill='%23b91c1c' fill-opacity='0.06'%3E%3Ccircle cx='72' cy='22' r='2'/%3E%3Ccircle cx='22' cy='72' r='1.8'/%3E%3Ccircle cx='50' cy='46' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+body[data-theme="christmas"] .main-header .navbar.app-main-navbar {
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.14' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M20 12v14M13 19h14M15 14l10 10M25 14L15 24'/%3E%3Cpath d='M86 28v12M80 34h12M81.8 29.8l8.4 8.4M90.2 29.8l-8.4 8.4'/%3E%3C/g%3E%3Cg fill='%23fde68a' fill-opacity='0.35'%3E%3Ccircle cx='56' cy='16' r='1.8'/%3E%3Ccircle cx='106' cy='14' r='1.5'/%3E%3Ccircle cx='42' cy='46' r='1.4'/%3E%3C/g%3E%3C/svg%3E"),
+        var(--app-nav-bg) !important;
+    border-bottom: 2px solid #eab308 !important;
+}
+
+body[data-theme="christmas"] .card {
+    border-top: 4px solid transparent;
+    background-image:
+        linear-gradient(var(--app-surface), var(--app-surface)),
+        repeating-linear-gradient(135deg, #b91c1c 0 12px, #fef3c7 12px 18px, #166534 18px 30px, #fef3c7 30px 36px);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+}
+
+body[data-theme="christmas"] .fc .fc-toolbar.fc-header-toolbar {
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='48' viewBox='0 0 80 48'%3E%3Cg fill='none' stroke='%23166534' stroke-opacity='0.08' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M18 14v12M12 20h12M13.8 15.8l8.4 8.4M22.2 15.8l-8.4 8.4'/%3E%3C/g%3E%3Ccircle cx='60' cy='32' r='1.6' fill='%23d97706' fill-opacity='0.22'/%3E%3C/svg%3E"),
+        linear-gradient(90deg, #eef6ef 0%, #fffbf0 50%, #fdf0f0 100%);
+    border-color: #d7cfb9;
+}
+
+body[data-theme="christmas"] .fc .fc-col-header-cell.fc-day-today {
+    box-shadow: inset 0 -3px 0 #d97706;
+}
+
+body[data-theme="christmas"] .fc .fc-col-header-cell.fc-day-today .fc-col-header-cell-cushion,
+body[data-theme="christmas"] .fc .fc-col-header-cell.fc-day-today a {
+    color: #92400e !important;
+}
+
+body[data-theme="christmas"] #worklog-summary {
+    border-width: 2px;
+    box-shadow: 0 3px 10px rgba(180, 83, 9, 0.14);
+}
+
+body[data-theme="christmas"] .modal-content {
+    border-top: 4px solid #b91c1c;
+    box-shadow: 0 12px 32px rgba(20, 83, 45, 0.25);
+}

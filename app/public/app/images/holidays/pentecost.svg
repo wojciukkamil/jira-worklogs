@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Sunburst glow -->
+  <g stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round" opacity="0.85">
+    <line x1="60" y1="10" x2="60" y2="24"/>
+    <line x1="34" y1="18" x2="42" y2="30"/>
+    <line x1="86" y1="18" x2="78" y2="30"/>
+    <line x1="18" y1="40" x2="30" y2="46"/>
+    <line x1="102" y1="40" x2="90" y2="46"/>
+  </g>
+  <!-- Fresh green birch leaves (Zielone Świątki) -->
+  <path d="M22 96 Q44 80 60 88 Q76 80 98 96" fill="none" stroke="#15803d" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M22 96 Q16 74 34 74 Q36 90 22 96 Z" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+  <path d="M40 88 Q36 68 54 72 Q52 86 40 88 Z" fill="#4ade80" stroke="#15803d" stroke-width="2"/>
+  <path d="M98 96 Q104 74 86 74 Q84 90 98 96 Z" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+  <path d="M80 88 Q84 68 66 72 Q68 86 80 88 Z" fill="#4ade80" stroke="#15803d" stroke-width="2"/>
+  <!-- White Pentecost dove -->
+  <path d="M28 54 C38 36 58 34 74 44 C82 34 94 34 98 42 C90 48 86 58 78 66 C66 78 44 78 30 68 C40 64 42 58 28 54 Z" fill="#ffffff" stroke="#475569" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M44 46 C46 28 64 24 72 38" fill="#f8fafc" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="84" cy="44" r="2.2" fill="#1e293b"/>
+  <path d="M96 42 L106 45 L95 48 Z" fill="#f59e0b"/>
+</svg>

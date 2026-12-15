@@ -4,6 +4,17 @@
 var polishHolidays = {};
 var holidaysRequestedYears = {};
 var vacationDays = {};
+var markHolidaysFrame = null;
+
+function scheduleMarkPublicHolidays() {
+    if (markHolidaysFrame !== null) {
+        return;
+    }
+    markHolidaysFrame = window.requestAnimationFrame(function () {
+        markHolidaysFrame = null;
+        markPublicHolidays();
+    });
+}
 
 /**
  * Konwertuje datę na format YYYY-MM-DDTHH:mm w strefie Europe/Warsaw.
@@ -85,8 +96,13 @@ function loadVacationsForRange(calendar) {
 
     $.getJSON(url, {start: fmt(calendar.view.activeStart), end: fmt(calendar.view.activeEnd)})
         .done(function (data) {
-            $.each(data.vacations, function (i, v) {
+            $.each(data.vacations || [], function (i, v) {
                 vacationDays[v.date] = true;
+            });
+            $.each(data.holidays || {}, function (date, name) {
+                if (!polishHolidays[date]) {
+                    polishHolidays[date] = name;
+                }
             });
             markPublicHolidays();
             updateWorklogSummary(calendar);
@@ -95,40 +111,71 @@ function loadVacationsForRange(calendar) {
 
 function markPublicHolidays() {
     $('#calendar .fc-holiday, #calendar .fc-vacation').removeClass('fc-holiday fc-vacation').removeAttr('title');
-    $('#calendar .holiday-name').remove();
+    $('#calendar .holiday-name, #calendar .holiday-art-overlay, #calendar .holiday-daygrid-graphic, #calendar .holiday-inline-icon, #calendar .holiday-list-badge').remove();
+    $('#calendar .header_summary_time.day-off-name').removeClass('day-off-name').text('---');
 
     var days = {};
     $.each(vacationDays, function (date) {
-        days[date] = {name: 'Urlop', cssClass: 'fc-vacation'};
+        days[date] = {name: 'Urlop', cssClass: 'fc-vacation', isHoliday: false};
     });
     $.each(polishHolidays, function (date, name) {
-        days[date] = {name: name, cssClass: 'fc-holiday'};
+        days[date] = {name: name, cssClass: 'fc-holiday', isHoliday: true};
     });
 
     $.each(days, function (date, day) {
         var name = day.name;
         var escapedName = $('<div/>').text(name).html();
+        var iconUrl = day.isHoliday && typeof window.getHolidayGraphic === 'function'
+            ? window.getHolidayGraphic(date, name)
+            : null;
+        var inlineIconHtml = iconUrl
+            ? '<img class="holiday-inline-icon" src="' + iconUrl + '" alt="" aria-hidden="true">'
+            : '';
+
         var cells = $('#calendar [data-date="' + date + '"]');
         cells.addClass(day.cssClass).attr('title', name);
 
         cells.filter('.fc-day').each(function () {
             var frame = $(this).find('.fc-daygrid-day-frame');
             if (frame.length && frame.find('.holiday-name').length === 0) {
+                if (iconUrl) {
+                    frame.append(
+                        '<div class="holiday-daygrid-graphic" aria-hidden="true">'
+                        + '<img class="holiday-daygrid-img" src="' + iconUrl + '" alt="">'
+                        + '</div>'
+                    );
+                }
                 frame.append('<div class="holiday-name">' + escapedName + '</div>');
             }
         });
 
+        if (iconUrl) {
+            cells.filter('.fc-timegrid-col').each(function () {
+                var frame = $(this).find('.fc-timegrid-col-frame');
+                if (frame.length && frame.find('.holiday-art-overlay').length === 0) {
+                    frame.append(
+                        '<div class="holiday-art-overlay" aria-hidden="true">'
+                        + '<div class="holiday-art-card">'
+                        + '<img class="holiday-art-img" src="' + iconUrl + '" alt="">'
+                        + '<span class="holiday-art-label">' + escapedName + '</span>'
+                        + '</div>'
+                        + '</div>'
+                    );
+                }
+            });
+        }
+
         cells.filter('.fc-col-header-cell').each(function () {
             var summary = $(this).find('.header_summary_time');
             if (summary.text().trim() === '---') {
-                summary.text(name).addClass('day-off-name');
+                summary.html(inlineIconHtml + escapedName).addClass('day-off-name');
             }
         });
 
         cells.filter('.fc-list-day').each(function () {
-            var side = $(this).find('.fc-list-day-side');
-            if (side.length && side.find('.holiday-name').length === 0) {
-                side.append('<span class="holiday-name">' + escapedName + '</span>');
+            var cushion = $(this).find('.fc-list-day-cushion');
+            if (cushion.length && cushion.find('.holiday-list-badge').length === 0) {
+                cushion.append('<span class="holiday-list-badge">' + inlineIconHtml + escapedName + '</span>');
             }
         });
     });

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Trunk -->
+  <rect x="52" y="92" width="16" height="16" rx="3" fill="#78350f" stroke="#451a03" stroke-width="2"/>
+  <!-- Evergreen tree tiers -->
+  <polygon points="60,46 18,94 102,94" fill="#15803d" stroke="#14532d" stroke-width="2.2" stroke-linejoin="round"/>
+  <polygon points="60,30 26,72 94,72" fill="#16a34a" stroke="#14532d" stroke-width="2.2" stroke-linejoin="round"/>
+  <polygon points="60,18 36,50 84,50" fill="#22c55e" stroke="#14532d" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Golden garland -->
+  <path d="M40 48 Q60 56 80 48" fill="none" stroke="#fde047" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M30 70 Q60 80 90 70" fill="none" stroke="#fde047" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Tree topper star -->
+  <path d="M60 6 L63.5 14 L72 15 L65.5 20.5 L67.5 29 L60 24.5 L52.5 29 L54.5 20.5 L48 15 L56.5 14 Z" fill="#facc15" stroke="#b45309" stroke-width="1.6"/>
+  <!-- Colorful ornaments -->
+  <circle cx="52" cy="40" r="4.5" fill="#dc2626" stroke="#fef08a" stroke-width="1.4"/>
+  <circle cx="69" cy="42" r="4" fill="#38bdf8" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="44" cy="62" r="4.8" fill="#facc15" stroke="#b45309" stroke-width="1.4"/>
+  <circle cx="62" cy="60" r="5" fill="#ef4444" stroke="#fef08a" stroke-width="1.4"/>
+  <circle cx="78" cy="64" r="4.5" fill="#a855f7" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="38" cy="84" r="5" fill="#ef4444" stroke="#fef08a" stroke-width="1.4"/>
+  <circle cx="58" cy="85" r="5" fill="#38bdf8" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="80" cy="84" r="5" fill="#facc15" stroke="#b45309" stroke-width="1.4"/>
+</svg>

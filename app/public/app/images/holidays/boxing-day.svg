@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Decorative snowflakes -->
+  <g stroke="#38bdf8" stroke-width="2" stroke-linecap="round">
+    <line x1="22" y1="22" x2="22" y2="34"/>
+    <line x1="16" y1="28" x2="28" y2="28"/>
+    <line x1="98" y1="20" x2="98" y2="32"/>
+    <line x1="92" y1="26" x2="104" y2="26"/>
+  </g>
+  <!-- Festive red gift box (Drugi dzień Bożego Narodzenia) -->
+  <rect x="24" y="54" width="72" height="52" rx="6" fill="#dc2626" stroke="#991b1b" stroke-width="2.5"/>
+  <!-- Lid -->
+  <rect x="18" y="42" width="84" height="16" rx="5" fill="#ef4444" stroke="#991b1b" stroke-width="2.5"/>
+  <!-- Golden vertical & horizontal ribbon -->
+  <rect x="52" y="42" width="16" height="64" fill="#facc15" stroke="#b45309" stroke-width="2"/>
+  <rect x="24" y="72" width="72" height="12" fill="#facc15" stroke="#b45309" stroke-width="2"/>
+  <!-- Bow loops -->
+  <path d="M60 42 C46 22 28 24 34 38 C38 44 50 44 60 42 Z" fill="#fde047" stroke="#b45309" stroke-width="2.2"/>
+  <path d="M60 42 C74 22 92 24 86 38 C82 44 70 44 60 42 Z" fill="#fde047" stroke="#b45309" stroke-width="2.2"/>
+  <circle cx="60" cy="42" r="6" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+  <!-- Holly accent -->
+  <path d="M84 96 Q98 92 104 102 Q92 108 82 102 Z" fill="#16a34a" stroke="#14532d" stroke-width="1.6"/>
+  <circle cx="82" cy="98" r="3.5" fill="#b91c1c"/>
+</svg>

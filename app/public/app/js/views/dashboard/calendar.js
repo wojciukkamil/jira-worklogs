@@ -5,18 +5,18 @@ var selectedEvent = null;
 
 function showCustomMenu(x, y, info) {
     if (selectedEvent) {
-        selectedEvent.el.style.backgroundColor = '';
+        selectedEvent.el.classList.remove('fc-event-context-active');
     }
 
     selectedEvent = info;
-    selectedEvent.el.style.backgroundColor = '#48abf7';
+    selectedEvent.el.classList.add('fc-event-context-active');
 
     let menu = document.getElementById('event-context-menu');
     if (!menu) {
         menu = document.createElement('div');
         menu.id = 'event-context-menu';
         menu.innerHTML = `
-            <ul class="dropdown-menu alert-success" role="menu">
+            <ul class="dropdown-menu" role="menu">
                 <li>
                     <div class="dropdown-item" data-action="edit"><i class="fas fa-edit"></i> Edytuj czas pracy</div>
                     <div class="dropdown-item" data-action="copy" data-days="1"><i class="fas fa-copy"></i> Powiel czas pracy (kolejny dzień [+1d])</div>
@@ -72,7 +72,7 @@ function showCustomMenu(x, y, info) {
     document.addEventListener('click', function hideMenu() {
         menu.style.display = 'none';
         if (selectedEvent) {
-            selectedEvent.el.style.backgroundColor = '';
+            selectedEvent.el.classList.remove('fc-event-context-active');
         }
     }, {once: true});
 }
@@ -134,6 +134,10 @@ document.addEventListener('DOMContentLoaded', function () {
             const dateStr = formatToWarsawTime(info.date).substring(0, 10);
             info.el.innerHTML = '<div>' + info.text + '</div>'
                 + '<div class="header_summary_time header_summary_time_' + dateStr + '">---</div>';
+            scheduleMarkPublicHolidays();
+        },
+        dayCellDidMount: function () {
+            scheduleMarkPublicHolidays();
         },
         eventsSet: function () {
             $('.header_summary_time').removeClass('day-off-name').html('---');
@@ -152,12 +156,14 @@ document.addEventListener('DOMContentLoaded', function () {
             });
 
             markPublicHolidays();
+            scheduleMarkPublicHolidays();
             updateWorklogSummary(calendar);
         },
         datesSet: function () {
             loadPublicHolidaysForRange(calendar);
             loadVacationsForRange(calendar);
             markPublicHolidays();
+            scheduleMarkPublicHolidays();
             updateWorklogSummary(calendar);
         },
         select: function (info) {

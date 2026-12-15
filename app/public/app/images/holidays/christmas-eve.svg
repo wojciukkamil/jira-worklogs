@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <radialGradient id="starGlow" cx="50%" cy="36%" r="44%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#fde047" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Night winter sky circle -->
+  <circle cx="60" cy="56" r="46" fill="#1e3a5f" stroke="#1e293b" stroke-width="2.2"/>
+  <circle cx="60" cy="42" r="34" fill="url(#starGlow)"/>
+  <!-- First Star (Pierwsza Gwiazdka - Wigilia) -->
+  <path d="M60 14 L65 36 L86 41 L65 46 L60 68 L55 46 L34 41 L55 36 Z" fill="#fde047" stroke="#f59e0b" stroke-width="1.8"/>
+  <circle cx="32" cy="30" r="2.2" fill="#ffffff"/>
+  <circle cx="88" cy="28" r="2" fill="#fef08a"/>
+  <circle cx="92" cy="54" r="1.8" fill="#ffffff"/>
+  <circle cx="28" cy="54" r="1.8" fill="#fef08a"/>
+  <!-- Snowy hills & pine silhouettes -->
+  <path d="M22 82 Q60 68 98 82 C88 96 74 102 60 102 C46 102 32 96 22 82 Z" fill="#f8fafc"/>
+  <polygon points="36,84 44,62 52,84" fill="#166534"/>
+  <polygon points="70,84 78,60 86,84" fill="#15803d"/>
+  <!-- Festive holly sprig at bottom -->
+  <path d="M52 94 Q40 88 38 98 Q46 102 56 98 Z" fill="#16a34a" stroke="#14532d" stroke-width="1.4"/>
+  <path d="M68 94 Q80 88 82 98 Q74 102 64 98 Z" fill="#16a34a" stroke="#14532d" stroke-width="1.4"/>
+  <circle cx="60" cy="96" r="4" fill="#dc2626"/>
+  <circle cx="55" cy="100" r="3.2" fill="#ef4444"/>
+  <circle cx="65" cy="100" r="3.2" fill="#ef4444"/>
+</svg>

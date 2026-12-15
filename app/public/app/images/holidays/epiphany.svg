@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="crownGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="55%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+  </defs>
+  <!-- Star of Bethlehem -->
+  <path d="M60 8 L64 23 L78 27 L64 31 L60 46 L56 31 L42 27 L56 23 Z" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+  <line x1="51" y1="18" x2="69" y2="36" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
+  <line x1="69" y1="18" x2="51" y2="36" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
+  <!-- Royal Crown -->
+  <path d="M20 92 L16 52 L40 68 L60 46 L80 68 L104 52 L100 92 Z" fill="url(#crownGold)" stroke="#92400e" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="20" y="90" width="80" height="14" rx="5" fill="#d97706" stroke="#92400e" stroke-width="2.5"/>
+  <!-- Crown tips -->
+  <circle cx="16" cy="50" r="4.5" fill="#fef08a" stroke="#92400e" stroke-width="2"/>
+  <circle cx="60" cy="44" r="5" fill="#fef08a" stroke="#92400e" stroke-width="2"/>
+  <circle cx="104" cy="50" r="4.5" fill="#fef08a" stroke="#92400e" stroke-width="2"/>
+  <!-- Jewels -->
+  <circle cx="60" cy="76" r="6" fill="#dc2626" stroke="#fef08a" stroke-width="2"/>
+  <circle cx="38" cy="80" r="4.5" fill="#2563eb" stroke="#fef08a" stroke-width="1.8"/>
+  <circle cx="82" cy="80" r="4.5" fill="#16a34a" stroke="#fef08a" stroke-width="1.8"/>
+  <circle cx="40" cy="97" r="2.5" fill="#fef08a"/>
+  <circle cx="60" cy="97" r="2.5" fill="#fef08a"/>
+  <circle cx="80" cy="97" r="2.5" fill="#fef08a"/>
+</svg>

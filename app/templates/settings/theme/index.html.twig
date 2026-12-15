@@ -1,0 +1,89 @@
+{% extends 'settings/_layout.html.twig' %}
+
+{% block settings_title %}Motywy widoku{% endblock %}
+
+{% block settings_content %}
+	<p class="text-muted mb-4">
+		Wybierz szablon kolorystyczny aplikacji. Zmiana wpływa na cały interfejs — nagłówek, karty, formularze, tabele oraz kalendarz czasu pracy — i zostaje zapisana na stałe w bazie danych.
+	</p>
+
+	<form method="post" id="themeSettingsForm">
+		<input type="hidden" name="_token" value="{{ csrf_token('settings_theme') }}">
+		<div class="row g-4">
+			{% for theme in themes %}
+				{% set isActive = currentTheme.value == theme.value %}
+				<div class="col-md-6 col-xl-4">
+					<label class="card theme-card h-100 mb-0{{ isActive ? ' is-active' : '' }}" for="theme_{{ theme.value }}">
+						<input
+							class="visually-hidden theme-radio-input"
+							type="radio"
+							name="theme"
+							id="theme_{{ theme.value }}"
+							value="{{ theme.value }}"
+							{{ isActive ? 'checked' : '' }}
+						>
+						<div class="theme-preview theme-preview--{{ theme.value }}" aria-hidden="true">
+							<div class="theme-preview-nav">
+								<span class="theme-preview-brand"></span>
+								<span class="theme-preview-nav-links">
+									<span></span>
+									<span></span>
+								</span>
+							</div>
+							<div class="theme-preview-canvas">
+								<div class="theme-preview-card">
+									<div class="theme-preview-toolbar">
+										<span class="theme-preview-btn-group">
+											<span></span><span></span>
+										</span>
+										<span class="theme-preview-title"></span>
+										<span class="theme-preview-pill"></span>
+									</div>
+									<div class="theme-preview-grid">
+										<div class="theme-preview-col">
+											<span class="theme-preview-ev theme-preview-ev--lg"></span>
+											<span class="theme-preview-ev theme-preview-ev--sm"></span>
+										</div>
+										<div class="theme-preview-col is-today">
+											<span class="theme-preview-ev theme-preview-ev--md"></span>
+											<span class="theme-preview-ev theme-preview-ev--md"></span>
+										</div>
+										<div class="theme-preview-col">
+											<span class="theme-preview-ev theme-preview-ev--xl"></span>
+										</div>
+										<div class="theme-preview-col is-vacation">
+											<span class="theme-preview-tag"></span>
+										</div>
+										<div class="theme-preview-col is-weekend"></div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="card-body d-flex flex-column">
+							<div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+								<span class="theme-card-title fw-bold">{{ theme.label() }}</span>
+								{% if isActive %}
+									<span class="badge theme-active-badge">
+										<i class="fas fa-check me-1"></i>Aktywny
+									</span>
+								{% endif %}
+							</div>
+							<p class="theme-card-desc text-muted small mb-0">{{ theme.description() }}</p>
+						</div>
+					</label>
+				</div>
+			{% endfor %}
+		</div>
+	</form>
+{% endblock %}
+
+{% block page_javascripts %}
+	<script>
+		document.querySelectorAll('#themeSettingsForm .theme-radio-input').forEach(function (input) {
+			input.addEventListener('change', function () {
+				this.closest('form').submit();
+			});
+		});
+	</script>
+{% endblock %}
