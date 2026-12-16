@@ -6,6 +6,8 @@ namespace App\Enum;
 
 enum Theme: string
 {
+    case Jira = 'jira';
+    case Redmine = 'redmine';
     case Default = 'default';
     case Dark = 'dark';
     case Green = 'green';
@@ -21,7 +23,9 @@ enum Theme: string
     public function label(): string
     {
         return match ($this) {
-            self::Default => 'Domyślny (Niebieski)',
+            self::Jira => 'Jira Cloud (Domyślny)',
+            self::Redmine => 'Redmine (Klasyczny)',
+            self::Default => 'Niebieski (Klasyczny)',
             self::Dark => 'Ciemny (Nocny)',
             self::Green => 'Zielony (Szmaragdowy)',
             self::Purple => 'Fioletowy (Ametyst)',
@@ -49,6 +53,8 @@ enum Theme: string
             self::Winter => 'Mroźny błękit lodowca, chłodne odcienie szronu i delikatne płatki śniegu.',
             self::Christmas => 'Świąteczny klimat z choinkową zielenią, czerwienią, złotymi akcentami i śniegiem.',
             self::Easter => 'Radosne pastelowe barwy pisanki — liliowy fiolet, żonkilowa żółć i wiosenna zieleń.',
+            self::Jira => 'Odwzorowanie interfejsu Jira Cloud (Atlassian Design System).',
+            self::Redmine => 'Odwzorowanie klasycznego interfejsu Redmine.',
         };
     }
 
@@ -58,6 +64,7 @@ enum Theme: string
             self::Default, self::Dark, self::Green, self::Purple, self::Red => ThemeCategory::Color,
             self::Spring, self::Summer, self::Autumn, self::Winter => ThemeCategory::Season,
             self::Christmas, self::Easter => ThemeCategory::Holiday,
+            self::Jira, self::Redmine => ThemeCategory::Application,
         };
     }
 
@@ -68,16 +75,16 @@ enum Theme: string
 
     public static function default(): self
     {
-        return self::Default;
+        return self::Jira;
     }
 
     public static function fromStringOrDefault(?string $value): self
     {
         if (null === $value) {
-            return self::Default;
+            return self::default();
         }
 
-        return self::tryFrom($value) ?? self::Default;
+        return self::tryFrom($value) ?? self::default();
     }
 
     /**

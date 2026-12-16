@@ -6,6 +6,7 @@ namespace App\Enum;
 
 enum ThemeCategory: string
 {
+    case Application = 'application';
     case Color = 'color';
     case Season = 'season';
     case Holiday = 'holiday';
@@ -16,6 +17,7 @@ enum ThemeCategory: string
             self::Color => 'Kolory',
             self::Season => 'Pory roku',
             self::Holiday => 'Święta',
+            self::Application => 'Aplikacje',
         };
     }
 
@@ -25,6 +27,7 @@ enum ThemeCategory: string
             self::Color => 'fas fa-palette',
             self::Season => 'fas fa-leaf',
             self::Holiday => 'fas fa-gift',
+            self::Application => 'fas fa-layer-group',
         };
     }
 
@@ -34,6 +37,7 @@ enum ThemeCategory: string
             self::Color => 'Klasyczne motywy oparte na wiodącym kolorze oraz tryb ciemny.',
             self::Season => 'Kompozycje dopasowane do klimatu poszczególnych pór roku.',
             self::Holiday => 'Okolicznościowe szablony ze świątecznymi detalami i akcentami.',
+            self::Application => 'Motywy odwzorowujące 1:1 wygląd zewnętrznych aplikacji.',
         };
     }
 }

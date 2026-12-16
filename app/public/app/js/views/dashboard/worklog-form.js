@@ -35,11 +35,54 @@ $(function () {
         });
     }
 
+    function polishWord(count, singular, few, many) {
+        if (count === 1) {
+            return singular;
+        }
+        const mod10 = count % 10;
+        const mod100 = count % 100;
+        if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) {
+            return few;
+        }
+        return many;
+    }
+
+    const select2PolishLanguage = {
+        errorLoading: function () {
+            return 'Nie można załadować wyników.';
+        },
+        inputTooLong: function (args) {
+            const over = args.input.length - args.maximum;
+            return 'Usuń ' + over + ' ' + polishWord(over, 'znak', 'znaki', 'znaków');
+        },
+        inputTooShort: function (args) {
+            const remaining = args.minimum - args.input.length;
+            const prefix = args.input.length === 0 ? 'Wpisz co najmniej ' : 'Wpisz jeszcze ';
+            return prefix + remaining + ' ' + polishWord(remaining, 'znak', 'znaki', 'znaków');
+        },
+        loadingMore: function () {
+            return 'Ładowanie kolejnych wyników…';
+        },
+        maximumSelected: function (args) {
+            return 'Możesz wybrać maksymalnie ' + args.maximum + ' ' + polishWord(args.maximum, 'element', 'elementy', 'elementów');
+        },
+        noResults: function () {
+            return 'Brak wyników';
+        },
+        searching: function () {
+            return 'Wyszukiwanie…';
+        },
+        removeAllItems: function () {
+            return 'Usuń wszystkie elementy';
+        }
+    };
+
     function initIssueSelect($select, $modal) {
         $select.select2({
             dropdownParent: $modal,
             allowClear: true,
             theme: 'bootstrap-5',
+            language: select2PolishLanguage,
             placeholder: 'Wpisz szukaną frazę',
             templateSelection: function (item) {
                 const jiraUrl = $select.data('jira-url');

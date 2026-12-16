@@ -491,3 +491,110 @@
 	background-size: 16px 16px;
 	background-position: 0 0, 8px 8px;
 }
+
+.theme-preview--jira {
+	--tp-canvas: #f7f8f9;
+	--tp-nav: #ffffff;
+	--tp-surface: #ffffff;
+	--tp-grid-bg: #ffffff;
+	--tp-border: rgba(9, 30, 66, 0.14);
+	--tp-accent: #0c66e4;
+	--tp-accent-soft: #e9f2ff;
+	--tp-event: #e9f2ff;
+	--tp-today: rgba(12, 102, 228, 0.06);
+	--tp-vacation: #dcfff1;
+	--tp-weekend: #f7f8f9;
+	--tp-text: #172b4d;
+}
+
+.theme-preview--jira .theme-preview-nav {
+	border-bottom: 1px solid rgba(9, 30, 66, 0.14);
+}
+
+.theme-preview--jira .theme-preview-brand {
+	background: #172b4d;
+}
+
+.theme-preview--jira .theme-preview-nav-links span {
+	background: #44546f;
+}
+
+.theme-preview--jira .theme-preview-nav-links span:first-child {
+	background: #0c66e4;
+}
+
+.theme-preview--jira .theme-preview-card {
+	border-top: 1px solid rgba(9, 30, 66, 0.14);
+	border-radius: 3px;
+	box-shadow: 0 1px 1px rgba(9, 30, 66, 0.2), 0 0 1px rgba(9, 30, 66, 0.25);
+}
+
+.theme-preview--jira .theme-preview-btn-group span {
+	background: rgba(9, 30, 66, 0.08);
+	border-radius: 2px;
+}
+
+.theme-preview--jira .theme-preview-btn-group span:first-child {
+	background: #0c66e4;
+}
+
+.theme-preview--jira .theme-preview-ev {
+	border: 1px solid #cce0ff;
+	border-left: 3px solid #0c66e4;
+	border-radius: 2px;
+}
+
+.theme-preview--redmine {
+	--tp-canvas: #eeeeee;
+	--tp-nav: #628db6;
+	--tp-surface: #ffffff;
+	--tp-grid-bg: #ffffff;
+	--tp-border: #d7d7d7;
+	--tp-accent: #628db6;
+	--tp-accent-soft: #e8f1f8;
+	--tp-event: #e8f1f8;
+	--tp-today: #ffffdd;
+	--tp-vacation: #dfffd6;
+	--tp-weekend: #f4f4f4;
+	--tp-text: #333333;
+}
+
+.theme-preview--redmine .theme-preview-nav {
+	border-top: 4px solid #3e5b76;
+	border-bottom: 1px solid #507aaa;
+}
+
+.theme-preview--redmine .theme-preview-brand {
+	background: #f8f8f8;
+}
+
+.theme-preview--redmine .theme-preview-nav-links span {
+	background: #507aaa;
+	border-radius: 2px 2px 0 0;
+}
+
+.theme-preview--redmine .theme-preview-nav-links span:first-child {
+	background: #ffffff;
+}
+
+.theme-preview--redmine .theme-preview-card {
+	border-top: 1px solid #d7d7d7;
+	border-radius: 2px;
+}
+
+.theme-preview--redmine .theme-preview-btn-group span {
+	background: #eeeeee;
+	border: 1px solid #cccccc;
+	border-radius: 2px;
+}
+
+.theme-preview--redmine .theme-preview-btn-group span:first-child {
+	background: #628db6;
+	border-color: #507aaa;
+}
+
+.theme-preview--redmine .theme-preview-ev {
+	border: 1px solid #b8d0e4;
+	border-left: 3px solid #628db6;
+	border-radius: 2px;
+}
