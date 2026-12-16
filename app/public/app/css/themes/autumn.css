@@ -1,0 +1,117 @@
+/* --- MOTYW JESIENNY --- */
+[data-theme="autumn"] {
+    --app-canvas-bg: #f8f2e9;
+    --app-surface: #fffdf9;
+    --app-surface-subtle: #fcf6ee;
+    --app-elevated-bg: #fffdf9;
+    --app-border-color: #e4d0bc;
+    --app-border-subtle: #f2e6d9;
+
+    --app-text-primary: #3b2013;
+    --app-text-heading: #6c2710;
+    --app-text-secondary: #6e4733;
+    --app-text-muted: #8c6956;
+
+    --app-accent: #c2410c;
+    --app-accent-hover: #9a3412;
+    --app-accent-active: #7c2d12;
+    --app-accent-soft: #ffedd5;
+    --app-accent-soft-hover: #fed7aa;
+    --app-accent-ring: rgba(194, 65, 12, 0.26);
+
+    --app-nav-bg: linear-gradient(135deg, #7c2d12 0%, #c2410c 55%, #d97706 100%);
+    --app-nav-border: #f59e0b;
+    --app-nav-shadow: 0 5px 18px rgba(124, 45, 18, 0.28);
+
+    --app-card-accent: #c2410c;
+    --app-card-shadow: 0 5px 18px rgba(108, 39, 16, 0.09);
+
+    --app-cal-grid-bg: #fffdf9;
+    --app-cal-axis-bg: #faf3ea;
+    --app-cal-header-bg: #f6e7d6;
+    --app-cal-header-text: #6c2710;
+    --app-cal-today-header-bg: #fed7aa;
+    --app-cal-today-bg: rgba(234, 88, 12, 0.10);
+    --app-cal-slot-border: #e5d2be;
+    --app-cal-slot-minor-border: #f3e8dc;
+    --app-cal-summary-time: #9a3412;
+
+    --app-cal-event-bg: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+    --app-cal-event-hover-bg: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+    --app-cal-event-border: #92400e;
+    --app-cal-event-accent: #fde68a;
+    --app-cal-event-selected-bg: linear-gradient(135deg, #991b1b 0%, #7f1d1d 100%);
+    --app-cal-event-shadow: 0 2px 8px rgba(180, 83, 9, 0.28);
+    --app-cal-pill-bg: #fffbeb;
+    --app-cal-pill-text: #78350f;
+
+    --app-cal-weekend-bg: #f3ece4;
+    --app-cal-holiday-bg: #f7c5b8;
+    --app-cal-holiday-text: #7f1d1d;
+    --app-cal-vacation-bg: #d8ecd8;
+    --app-cal-vacation-text: #14532d;
+
+    --app-cal-list-header-bg: #f6e7d6;
+    --app-cal-list-event-text: #ffffff;
+    --app-cal-list-dot: #fde68a;
+    --app-cal-list-hover-bg: #ffedd5;
+    --app-cal-list-hover-text: #6c2710;
+
+    --app-summary-ok-bg: #ecfdf5;
+    --app-summary-ok-border: #15803d;
+    --app-summary-ok-text: #14532d;
+    --app-summary-bad-bg: #fef2f2;
+    --app-summary-bad-border: #b91c1c;
+    --app-summary-bad-text: #991b1b;
+
+    --app-report-btn-bg: #7f1d1d;
+    --app-report-btn-hover: #5c1313;
+
+    --app-input-bg: #ffffff;
+    --app-input-readonly-bg: #f9f1e7;
+    --app-table-stripe-bg: #faf4ec;
+    --app-table-hover-bg: #f7e9d8;
+
+    --fc-page-bg-color: var(--app-cal-grid-bg);
+    --fc-neutral-bg-color: var(--app-cal-header-bg);
+    --fc-neutral-text-color: var(--app-text-secondary);
+    --fc-border-color: var(--app-cal-slot-border);
+    --fc-button-text-color: #ffffff;
+    --fc-button-bg-color: var(--app-accent);
+    --fc-button-border-color: var(--app-accent);
+    --fc-button-hover-bg-color: var(--app-accent-hover);
+    --fc-button-hover-border-color: var(--app-accent-hover);
+    --fc-button-active-bg-color: var(--app-accent-active);
+    --fc-button-active-border-color: var(--app-accent-active);
+    --fc-event-bg-color: #d97706;
+    --fc-event-border-color: var(--app-cal-event-border);
+    --fc-event-text-color: #ffffff;
+    --fc-today-bg-color: var(--app-cal-today-bg);
+    --fc-highlight-color: rgba(217, 119, 6, 0.22);
+    --fc-now-indicator-color: #b91c1c;
+    --fc-list-event-hover-bg-color: var(--app-cal-list-hover-bg);
+}
+
+/* Jesienny: ciepłe opadające liście */
+body[data-theme="autumn"],
+body[data-theme="autumn"] .wrapper,
+body[data-theme="autumn"] .main-panel {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cpath d='M20 26 Q24 14 34 18 Q30 28 20 26 Z' fill='%23c2410c' fill-opacity='0.11'/%3E%3Cpath d='M68 70 Q76 58 84 66 Q76 76 68 70 Z' fill='%23d97706' fill-opacity='0.13'/%3E%3Ccircle cx='72' cy='22' r='2' fill='%23b45309' fill-opacity='0.12'/%3E%3Ccircle cx='24' cy='72' r='2' fill='%239a3412' fill-opacity='0.10'/%3E%3C/svg%3E");
+}
+
+body[data-theme="autumn"] .main-header .navbar.app-main-navbar {
+    border-bottom: 2px solid #f59e0b !important;
+}
+
+body[data-theme="autumn"] .card {
+    border-top: 4px solid transparent;
+    background-image:
+        linear-gradient(var(--app-surface), var(--app-surface)),
+        linear-gradient(90deg, #7c2d12 0%, #c2410c 50%, #eab308 100%);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+}
+
+body[data-theme="autumn"] .fc .fc-toolbar.fc-header-toolbar {
+    background: linear-gradient(90deg, #fef3c7 0%, #fffaf2 55%, #ffedd5 100%);
+}

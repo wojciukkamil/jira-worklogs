@@ -1,0 +1,208 @@
+/* --- MOTYW BOŻONARODZENIOWY (Świąteczny) --- */
+[data-theme="christmas"] {
+    --app-canvas-bg: #f6f1e6;
+    --app-surface: #fffdf8;
+    --app-surface-subtle: #f4f7f1;
+    --app-elevated-bg: #fffdf8;
+    --app-border-color: #d9cfb8;
+    --app-border-subtle: #ece5d5;
+
+    --app-text-primary: #1f2d24;
+    --app-text-heading: #14532d;
+    --app-text-secondary: #3f5547;
+    --app-text-muted: #66776c;
+
+    --app-accent: #b91c1c;
+    --app-accent-hover: #991b1b;
+    --app-accent-active: #7f1d1d;
+    --app-accent-soft: #fef2f2;
+    --app-accent-soft-hover: #fee2e2;
+    --app-accent-ring: rgba(185, 28, 28, 0.25);
+
+    --app-nav-bg: linear-gradient(135deg, #0b462b 0%, #166534 52%, #991b1b 100%);
+    --app-nav-border: #eab308;
+    --app-nav-shadow: 0 6px 22px rgba(20, 83, 45, 0.30);
+
+    --app-card-accent: #b91c1c;
+    --app-card-shadow: 0 6px 20px rgba(20, 83, 45, 0.09);
+
+    /* Kalendarz czasu pracy (Bożonarodzeniowy) */
+    --app-cal-grid-bg: #fffefb;
+    --app-cal-axis-bg: #f4f8f3;
+    --app-cal-header-bg: #e7f2ea;
+    --app-cal-header-text: #14532d;
+    --app-cal-today-header-bg: #fef3c7;
+    --app-cal-today-bg: rgba(234, 179, 8, 0.13);
+    --app-cal-slot-border: #d7e2d5;
+    --app-cal-slot-minor-border: #ebf1e8;
+    --app-cal-summary-time: #15803d;
+
+    --app-cal-event-bg: linear-gradient(135deg, #166534 0%, #0f4c28 100%);
+    --app-cal-event-hover-bg: linear-gradient(135deg, #15803d 0%, #166534 100%);
+    --app-cal-event-border: #0c3b20;
+    --app-cal-event-accent: #f59e0b;
+    --app-cal-event-selected-bg: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+    --app-cal-event-shadow: 0 3px 8px rgba(15, 76, 40, 0.26);
+    --app-cal-pill-bg: #fef3c7;
+    --app-cal-pill-text: #92400e;
+
+    --app-cal-weekend-bg: #edf4fa;
+    --app-cal-holiday-bg: #fde8e8;
+    --app-cal-holiday-text: #991b1b;
+    --app-cal-vacation-bg: #d8f0f5;
+    --app-cal-vacation-text: #0c5460;
+
+    --app-cal-list-header-bg: #e7f2ea;
+    --app-cal-list-event-text: #ffffff;
+    --app-cal-list-dot: #fbbf24;
+    --app-cal-list-hover-bg: #fef3c7;
+    --app-cal-list-hover-text: #14532d;
+
+    --app-summary-ok-bg: #e8f8ee;
+    --app-summary-ok-border: #15803d;
+    --app-summary-ok-text: #14532d;
+    --app-summary-bad-bg: #fef2f2;
+    --app-summary-bad-border: #b91c1c;
+    --app-summary-bad-text: #991b1b;
+
+    --app-report-btn-bg: #b45309;
+    --app-report-btn-hover: #92400e;
+
+    --app-input-bg: #ffffff;
+    --app-input-readonly-bg: #f6f2e8;
+    --app-table-stripe-bg: #f7f9f5;
+    --app-table-hover-bg: #fef7e6;
+
+    --fc-page-bg-color: var(--app-cal-grid-bg);
+    --fc-neutral-bg-color: var(--app-cal-header-bg);
+    --fc-neutral-text-color: var(--app-text-secondary);
+    --fc-border-color: var(--app-cal-slot-border);
+    --fc-button-text-color: #ffffff;
+    --fc-button-bg-color: #166534;
+    --fc-button-border-color: #166534;
+    --fc-button-hover-bg-color: #15803d;
+    --fc-button-hover-border-color: #15803d;
+    --fc-button-active-bg-color: #b91c1c;
+    --fc-button-active-border-color: #991b1b;
+    --fc-event-bg-color: #166534;
+    --fc-event-border-color: var(--app-cal-event-border);
+    --fc-event-text-color: #ffffff;
+    --fc-today-bg-color: var(--app-cal-today-bg);
+    --fc-highlight-color: rgba(234, 179, 8, 0.22);
+    --fc-now-indicator-color: #b91c1c;
+    --fc-list-event-hover-bg-color: var(--app-cal-list-hover-bg);
+}
+
+/* Świąteczne detale dla motywu bożonarodzeniowego */
+body[data-theme="christmas"] {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23166534' stroke-opacity='0.075' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M24 12v16M16 20h16M18.3 14.3l11.4 11.4M29.7 14.3L18.3 25.7'/%3E%3Cpath d='M74 58v12M68 64h12M69.8 59.8l8.4 8.4M78.2 59.8l-8.4 8.4'/%3E%3C/g%3E%3Cg fill='%23b91c1c' fill-opacity='0.06'%3E%3Ccircle cx='72' cy='22' r='2'/%3E%3Ccircle cx='22' cy='72' r='1.8'/%3E%3Ccircle cx='50' cy='46' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+body[data-theme="christmas"] .wrapper,
+body[data-theme="christmas"] .main-panel {
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+body[data-theme="christmas"] .main-header .navbar.app-main-navbar {
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.14' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M20 12v14M13 19h14M15 14l10 10M25 14L15 24'/%3E%3Cpath d='M86 28v12M80 34h12M81.8 29.8l8.4 8.4M90.2 29.8l-8.4 8.4'/%3E%3C/g%3E%3Cg fill='%23fde68a' fill-opacity='0.35'%3E%3Ccircle cx='56' cy='16' r='1.8'/%3E%3Ccircle cx='106' cy='14' r='1.5'/%3E%3Ccircle cx='42' cy='46' r='1.4'/%3E%3C/g%3E%3C/svg%3E"),
+        var(--app-nav-bg) !important;
+    border-bottom: 2px solid #eab308 !important;
+}
+
+body[data-theme="christmas"] .card {
+    position: relative;
+    z-index: 2;
+    border-top: 4px solid transparent;
+    background-image:
+        linear-gradient(var(--app-surface), var(--app-surface)),
+        repeating-linear-gradient(135deg, #b91c1c 0 12px, #fef3c7 12px 18px, #166534 18px 30px, #fef3c7 30px 36px);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+}
+
+@media (min-width: 768px) {
+    body[data-theme="christmas"] .settings-menu-card {
+        position: sticky;
+    }
+}
+
+body[data-theme="christmas"] .page-inner > .alert {
+    position: relative;
+    z-index: 2;
+}
+
+/* Realistyczne świąteczne warstwy canvas: śnieg w tle oraz scena 60 FPS na pierwszym planie */
+.christmas-snow-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.christmas-stage-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1040;
+}
+
+.christmas-media-layer {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1040;
+}
+
+.christmas-giphy-actor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: none;
+    pointer-events: none;
+    user-select: none;
+    will-change: transform;
+    filter: drop-shadow(0 10px 16px rgba(15, 23, 42, 0.30));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .christmas-snow-canvas,
+    .christmas-stage-canvas,
+    .christmas-media-layer {
+        display: none !important;
+    }
+}
+
+body[data-theme="christmas"] .fc .fc-toolbar.fc-header-toolbar {
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='48' viewBox='0 0 80 48'%3E%3Cg fill='none' stroke='%23166534' stroke-opacity='0.08' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M18 14v12M12 20h12M13.8 15.8l8.4 8.4M22.2 15.8l-8.4 8.4'/%3E%3C/g%3E%3Ccircle cx='60' cy='32' r='1.6' fill='%23d97706' fill-opacity='0.22'/%3E%3C/svg%3E"),
+        linear-gradient(90deg, #eef6ef 0%, #fffbf0 50%, #fdf0f0 100%);
+    border-color: #d7cfb9;
+}
+
+body[data-theme="christmas"] .fc .fc-col-header-cell.fc-day-today {
+    box-shadow: inset 0 -3px 0 #d97706;
+}
+
+body[data-theme="christmas"] .fc .fc-col-header-cell.fc-day-today .fc-col-header-cell-cushion,
+body[data-theme="christmas"] .fc .fc-col-header-cell.fc-day-today a {
+    color: #92400e !important;
+}
+
+body[data-theme="christmas"] #worklog-summary {
+    border-width: 2px;
+    box-shadow: 0 3px 10px rgba(180, 83, 9, 0.14);
+}
+
+body[data-theme="christmas"] .modal-content {
+    border-top: 4px solid #b91c1c;
+    box-shadow: 0 12px 32px rgba(20, 83, 45, 0.25);
+}

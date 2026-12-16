@@ -1,0 +1,126 @@
+/* --- MOTYW WIOSENNY --- */
+[data-theme="spring"] {
+    --app-canvas-bg: #f3faf1;
+    --app-surface: #ffffff;
+    --app-surface-subtle: #f6fcf4;
+    --app-elevated-bg: #ffffff;
+    --app-border-color: #cde7ce;
+    --app-border-subtle: #e4f4e5;
+
+    --app-text-primary: #1a3525;
+    --app-text-heading: #164e2e;
+    --app-text-secondary: #3f664e;
+    --app-text-muted: #658471;
+
+    --app-accent: #2e9e5b;
+    --app-accent-hover: #227e47;
+    --app-accent-active: #196236;
+    --app-accent-soft: #e6f7eb;
+    --app-accent-soft-hover: #d1f0da;
+    --app-accent-ring: rgba(46, 158, 91, 0.26);
+
+    --app-nav-bg: linear-gradient(135deg, #2e9e5b 0%, #52b788 55%, #ec6b99 100%);
+    --app-nav-border: #f9a8d4;
+    --app-nav-shadow: 0 5px 18px rgba(46, 158, 91, 0.25);
+
+    --app-card-accent: #2e9e5b;
+    --app-card-shadow: 0 5px 18px rgba(22, 78, 46, 0.08);
+
+    --app-cal-grid-bg: #ffffff;
+    --app-cal-axis-bg: #f5fbf4;
+    --app-cal-header-bg: #e7f6ea;
+    --app-cal-header-text: #1c5433;
+    --app-cal-today-header-bg: #fce7f0;
+    --app-cal-today-bg: rgba(224, 82, 134, 0.09);
+    --app-cal-slot-border: #d2ead4;
+    --app-cal-slot-minor-border: #e9f6ea;
+    --app-cal-summary-time: #227e47;
+
+    --app-cal-event-bg: linear-gradient(135deg, #2fb368 0%, #10b981 100%);
+    --app-cal-event-hover-bg: linear-gradient(135deg, #37c775 0%, #14ca8e 100%);
+    --app-cal-event-border: #1e7d47;
+    --app-cal-event-accent: #f9a8d4;
+    --app-cal-event-selected-bg: linear-gradient(135deg, #ec6b99 0%, #d6336c 100%);
+    --app-cal-event-shadow: 0 2px 8px rgba(46, 158, 91, 0.24);
+    --app-cal-pill-bg: #fdf2f8;
+    --app-cal-pill-text: #be185d;
+
+    --app-cal-weekend-bg: #fdf2f7;
+    --app-cal-holiday-bg: #f7c2d0;
+    --app-cal-holiday-text: #881337;
+    --app-cal-vacation-bg: #d4f1f9;
+    --app-cal-vacation-text: #0c5460;
+
+    --app-cal-list-header-bg: #e7f6ea;
+    --app-cal-list-event-text: #ffffff;
+    --app-cal-list-dot: #f9a8d4;
+    --app-cal-list-hover-bg: #fce7f0;
+    --app-cal-list-hover-text: #831843;
+
+    --app-summary-ok-bg: #e8faee;
+    --app-summary-ok-border: #22c55e;
+    --app-summary-ok-text: #166534;
+    --app-summary-bad-bg: #fff1f5;
+    --app-summary-bad-border: #e11d48;
+    --app-summary-bad-text: #9f1239;
+
+    --app-report-btn-bg: #d6336c;
+    --app-report-btn-hover: #b02555;
+
+    --app-input-bg: #ffffff;
+    --app-input-readonly-bg: #f3faf1;
+    --app-table-stripe-bg: #f5fbf4;
+    --app-table-hover-bg: #e8f7ea;
+
+    --fc-page-bg-color: var(--app-cal-grid-bg);
+    --fc-neutral-bg-color: var(--app-cal-header-bg);
+    --fc-neutral-text-color: var(--app-text-secondary);
+    --fc-border-color: var(--app-cal-slot-border);
+    --fc-button-text-color: #ffffff;
+    --fc-button-bg-color: var(--app-accent);
+    --fc-button-border-color: var(--app-accent);
+    --fc-button-hover-bg-color: var(--app-accent-hover);
+    --fc-button-hover-border-color: var(--app-accent-hover);
+    --fc-button-active-bg-color: #d6336c;
+    --fc-button-active-border-color: #b02555;
+    --fc-event-bg-color: #2fb368;
+    --fc-event-border-color: var(--app-cal-event-border);
+    --fc-event-text-color: #ffffff;
+    --fc-today-bg-color: var(--app-cal-today-bg);
+    --fc-highlight-color: rgba(236, 107, 153, 0.2);
+    --fc-now-indicator-color: #e11d48;
+    --fc-list-event-hover-bg-color: var(--app-cal-list-hover-bg);
+}
+
+/* Wiosenny: delikatne płatki kwiatu wiśni i listki */
+body[data-theme="spring"],
+body[data-theme="spring"] .wrapper,
+body[data-theme="spring"] .main-panel {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cellipse cx='24' cy='24' rx='5' ry='2.5' transform='rotate(-28 24 24)' fill='%23ec6b99' fill-opacity='0.14'/%3E%3Cellipse cx='72' cy='68' rx='5.5' ry='2.6' transform='rotate(24 72 68)' fill='%232e9e5b' fill-opacity='0.12'/%3E%3Ccircle cx='74' cy='20' r='2' fill='%23f472b6' fill-opacity='0.16'/%3E%3Ccircle cx='22' cy='74' r='2' fill='%234ade80' fill-opacity='0.18'/%3E%3C/svg%3E");
+}
+
+body[data-theme="spring"] .main-header .navbar.app-main-navbar {
+    border-bottom: 2px solid #f9a8d4 !important;
+}
+
+body[data-theme="spring"] .card {
+    border-top: 4px solid transparent;
+    background-image:
+        linear-gradient(var(--app-surface), var(--app-surface)),
+        linear-gradient(90deg, #2e9e5b 0%, #6ee7b7 50%, #f472b6 100%);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+}
+
+body[data-theme="spring"] .fc .fc-toolbar.fc-header-toolbar {
+    background: linear-gradient(90deg, #eefaf0 0%, #ffffff 55%, #fdf2f8 100%);
+}
+
+body[data-theme="spring"] .fc .fc-col-header-cell.fc-day-today {
+    box-shadow: inset 0 -3px 0 #e05286;
+}
+
+body[data-theme="spring"] .fc .fc-col-header-cell.fc-day-today .fc-col-header-cell-cushion,
+body[data-theme="spring"] .fc .fc-col-header-cell.fc-day-today a {
+    color: #be185d !important;
+}

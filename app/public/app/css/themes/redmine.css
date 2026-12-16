@@ -1,0 +1,1368 @@
+/* --- MOTYW REDMINE (Klasyczny Redmine 1:1) --- */
+[data-theme="redmine"] {
+    --app-canvas-bg: #eeeeee;
+    --app-surface: #ffffff;
+    --app-surface-subtle: #f6f6f6;
+    --app-elevated-bg: #ffffff;
+    --app-border-color: #d7d7d7;
+    --app-border-subtle: #e4e4e4;
+
+    --app-text-primary: #333333;
+    --app-text-heading: #555555;
+    --app-text-secondary: #505050;
+    --app-text-muted: #777777;
+
+    --app-accent: #628db6;
+    --app-accent-hover: #507aaa;
+    --app-accent-active: #3e5b76;
+    --app-accent-soft: #e8f1f8;
+    --app-accent-soft-hover: #d6e6f4;
+    --app-accent-ring: rgba(98, 141, 182, 0.30);
+
+    --app-nav-bg: #628db6;
+    --app-nav-border: #507aaa;
+    --app-nav-shadow: none;
+
+    --app-card-accent: #d7d7d7;
+    --app-card-shadow: none;
+
+    /* Kalendarz czasu pracy (Redmine Calendar 1:1) */
+    --app-cal-grid-bg: #ffffff;
+    --app-cal-axis-bg: #f6f6f6;
+    --app-cal-header-bg: #eeeeee;
+    --app-cal-header-text: #484848;
+    --app-cal-today-header-bg: #fff5b8;
+    --app-cal-today-bg: #ffffdd;
+    --app-cal-slot-border: #d7d7d7;
+    --app-cal-slot-minor-border: #ececec;
+    --app-cal-summary-time: #005f00;
+
+    --app-cal-event-bg: #e8f1f8;
+    --app-cal-event-hover-bg: #ffffdd;
+    --app-cal-event-border: #b8d0e4;
+    --app-cal-event-accent: #628db6;
+    --app-cal-event-selected-bg: #628db6;
+    --app-cal-event-shadow: none;
+    --app-cal-pill-bg: #ffffff;
+    --app-cal-pill-text: #116699;
+
+    --app-cal-weekend-bg: #f4f4f4;
+    --app-cal-holiday-bg: #ffe3e3;
+    --app-cal-holiday-text: #880000;
+    --app-cal-vacation-bg: #dfffd6;
+    --app-cal-vacation-text: #005f00;
+
+    --app-cal-list-header-bg: #eeeeee;
+    --app-cal-list-event-text: #333333;
+    --app-cal-list-dot: #628db6;
+    --app-cal-list-hover-bg: #ffffdd;
+    --app-cal-list-hover-text: #333333;
+
+    --app-summary-ok-bg: #dfffd6;
+    --app-summary-ok-border: #759f75;
+    --app-summary-ok-text: #005f00;
+    --app-summary-bad-bg: #ffe3e3;
+    --app-summary-bad-border: #dd0000;
+    --app-summary-bad-text: #880000;
+
+    --app-report-btn-bg: #3e5b76;
+    --app-report-btn-hover: #2f475d;
+
+    --app-input-bg: #ffffff;
+    --app-input-readonly-bg: #ffffdd;
+    --app-table-stripe-bg: #f6f7f8;
+    --app-table-hover-bg: #ffffdd;
+
+    --fc-page-bg-color: #ffffff;
+    --fc-neutral-bg-color: #eeeeee;
+    --fc-neutral-text-color: #484848;
+    --fc-border-color: #d7d7d7;
+    --fc-button-text-color: #333333;
+    --fc-button-bg-color: #f6f6f6;
+    --fc-button-border-color: #cccccc;
+    --fc-button-hover-bg-color: #e8e8e8;
+    --fc-button-hover-border-color: #b8b8b8;
+    --fc-button-active-bg-color: #628db6;
+    --fc-button-active-border-color: #507aaa;
+    --fc-event-bg-color: #e8f1f8;
+    --fc-event-border-color: #b8d0e4;
+    --fc-event-text-color: #333333;
+    --fc-today-bg-color: #ffffdd;
+    --fc-highlight-color: rgba(98, 141, 182, 0.16);
+    --fc-now-indicator-color: #bb0000;
+    --fc-list-event-hover-bg-color: #ffffdd;
+}
+
+/* --------------------------------------------------------------------------
+   Redmine 1:1 (klasyczny Redmine — pełne odwzorowanie UI)
+   -------------------------------------------------------------------------- */
+
+body[data-theme="redmine"],
+body[data-theme="redmine"] .alert,
+body[data-theme="redmine"] .btn,
+body[data-theme="redmine"] .navbar,
+body[data-theme="redmine"] .modal,
+body[data-theme="redmine"] .swal-modal,
+body[data-theme="redmine"] label,
+body[data-theme="redmine"] p,
+body[data-theme="redmine"] td,
+body[data-theme="redmine"] th,
+body[data-theme="redmine"] a,
+body[data-theme="redmine"] input,
+body[data-theme="redmine"] select,
+body[data-theme="redmine"] textarea,
+body[data-theme="redmine"] button {
+    font-family: Verdana, sans-serif !important;
+}
+
+body[data-theme="redmine"] h1,
+body[data-theme="redmine"] h2,
+body[data-theme="redmine"] h3,
+body[data-theme="redmine"] h4,
+body[data-theme="redmine"] h5,
+body[data-theme="redmine"] h6,
+body[data-theme="redmine"] .card-title,
+body[data-theme="redmine"] .modal-title,
+body[data-theme="redmine"] .fc-toolbar-title {
+    font-family: "Trebuchet MS", Verdana, sans-serif !important;
+}
+
+body[data-theme="redmine"] {
+    color: #333333;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+body[data-theme="redmine"] a {
+    color: #116699;
+    text-decoration: none;
+}
+
+body[data-theme="redmine"] a:hover {
+    color: #c61a1a;
+    text-decoration: underline;
+}
+
+body[data-theme="redmine"] .btn,
+body[data-theme="redmine"] .nav-link,
+body[data-theme="redmine"] .dropdown-item,
+body[data-theme="redmine"] .page-link,
+body[data-theme="redmine"] .settings-menu-section,
+body[data-theme="redmine"] .settings-menu-item,
+body[data-theme="redmine"] .fc a {
+    text-decoration: none !important;
+}
+
+body[data-theme="redmine"] .text-muted {
+    color: #777777 !important;
+}
+
+body[data-theme="redmine"] hr,
+body[data-theme="redmine"] .dropdown-divider {
+    border-color: #d7d7d7;
+    opacity: 1;
+}
+
+/* Nagłówek Redmine: ciemny górny pasek #3E5B76 + stalowoniebieski #628DB6 + białe zakładki */
+body[data-theme="redmine"] .main-header {
+    background: #628db6 !important;
+    border-top: 5px solid #3e5b76 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+body[data-theme="redmine"] .main-header .navbar.app-main-navbar {
+    background: #628db6 !important;
+    border-bottom: 1px solid #507aaa !important;
+    border-radius: 0 !important;
+    min-height: 54px;
+    padding-bottom: 0 !important;
+    align-items: flex-end !important;
+}
+
+body[data-theme="redmine"] .main-header .navbar.app-main-navbar .container-fluid {
+    align-items: flex-end;
+}
+
+body[data-theme="redmine"] .main-header .navbar-header-left {
+    padding-bottom: 8px !important;
+}
+
+body[data-theme="redmine"] .main-header h3 {
+    color: #f8f8f8 !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0;
+}
+
+body[data-theme="redmine"] .main-header .navbar.app-main-navbar .topbar-nav {
+    align-items: flex-end !important;
+    gap: 3px;
+}
+
+body[data-theme="redmine"] .main-header .navbar.app-main-navbar .nav-link {
+    background-color: #507aaa !important;
+    color: #ffffff !important;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 3px 3px 0 0;
+    padding: 7px 12px;
+    margin: 0;
+    border: 0 !important;
+    border-bottom: 0 !important;
+}
+
+body[data-theme="redmine"] .main-header .navbar.app-main-navbar .nav-link:hover {
+    background-color: #759fcf !important;
+    color: #ffffff !important;
+}
+
+body[data-theme="redmine"] .main-header .navbar.app-main-navbar .nav-link.active {
+    background-color: #ffffff !important;
+    color: #555555 !important;
+    font-weight: 700 !important;
+    border-radius: 3px 3px 0 0;
+    border-bottom: 0 !important;
+}
+
+body[data-theme="redmine"] .navbar .navbar-nav .topbar-user {
+    padding-bottom: 6px;
+    margin-left: 6px;
+}
+
+body[data-theme="redmine"] .navbar .navbar-nav .topbar-user .profile-pic {
+    color: #f8f8f8 !important;
+    border-radius: 3px;
+    padding: 4px 8px;
+    font-size: 12px;
+}
+
+body[data-theme="redmine"] .navbar .navbar-nav .topbar-user .profile-pic:hover {
+    background-color: #3e5b76;
+}
+
+body[data-theme="redmine"] .dropdown-user {
+    min-width: 250px;
+    padding: 6px 0;
+}
+
+body[data-theme="redmine"] .dropdown-user .user-box {
+    padding: 8px 14px 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+body[data-theme="redmine"] .dropdown-user .user-box .avatar-lg {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+}
+
+body[data-theme="redmine"] .dropdown-user .user-box .u-text {
+    padding: 0;
+}
+
+body[data-theme="redmine"] .dropdown-user .user-box .u-text h4,
+body[data-theme="redmine"] .dropdown-user .user-box .u-text h4 p {
+    margin: 0;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    color: #333333 !important;
+}
+
+body[data-theme="redmine"] .dropdown-user .user-box .u-text > p {
+    margin: 2px 0 0;
+    font-size: 11px !important;
+    color: #777777 !important;
+}
+
+/* Karty / boksy Redmine (.box) */
+body[data-theme="redmine"] .card {
+    background-color: #ffffff;
+    border: 1px solid #d7d7d7;
+    border-top: 1px solid #d7d7d7;
+    border-radius: 3px;
+    box-shadow: none;
+}
+
+body[data-theme="redmine"] .card .card-header {
+    background-color: #f6f6f6;
+    border-bottom: 1px solid #e4e4e4;
+    border-radius: 3px 3px 0 0;
+    padding: 10px 16px;
+}
+
+body[data-theme="redmine"] .card .card-title {
+    color: #555555;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+body[data-theme="redmine"] .card .card-body {
+    padding: 14px 16px;
+}
+
+/* Przyciski w stylu Redmine */
+body[data-theme="redmine"] .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 3px;
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 18px;
+    padding: 5px 11px;
+    min-height: 30px;
+    border-width: 1px;
+    border-style: solid;
+    box-shadow: none !important;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+body[data-theme="redmine"] .btn-sm {
+    font-size: 12px;
+    line-height: 16px;
+    padding: 4px 9px;
+    min-height: 26px;
+}
+
+body[data-theme="redmine"] .btn-lg {
+    font-size: 13px;
+    line-height: 20px;
+    padding: 7px 14px;
+    min-height: 36px;
+}
+
+body[data-theme="redmine"] .btn:focus-visible {
+    outline: none !important;
+    box-shadow: 0 0 0 2px rgba(98, 141, 182, 0.45) !important;
+}
+
+body[data-theme="redmine"] .btn-primary {
+    background: #628db6 !important;
+    border-color: #507aaa !important;
+    color: #ffffff !important;
+}
+
+body[data-theme="redmine"] .btn-primary:hover {
+    background: #507aaa !important;
+    border-color: #3e5b76 !important;
+    color: #ffffff !important;
+}
+
+body[data-theme="redmine"] .btn-primary:active,
+body[data-theme="redmine"] .btn-primary.active {
+    background: #3e5b76 !important;
+    border-color: #2f475d !important;
+}
+
+body[data-theme="redmine"] .btn-secondary {
+    background: #f6f6f6 !important;
+    border-color: #cccccc !important;
+    color: #333333 !important;
+}
+
+body[data-theme="redmine"] .btn-secondary:hover {
+    background: #e8e8e8 !important;
+    border-color: #b8b8b8 !important;
+    color: #222222 !important;
+}
+
+body[data-theme="redmine"] .btn-secondary:active,
+body[data-theme="redmine"] .btn-secondary.active {
+    background: #dcdcdc !important;
+}
+
+body[data-theme="redmine"] .btn-danger {
+    background: #bb0000 !important;
+    border-color: #990000 !important;
+    color: #ffffff !important;
+}
+
+body[data-theme="redmine"] .btn-danger:hover {
+    background: #990000 !important;
+    border-color: #770000 !important;
+}
+
+body[data-theme="redmine"] .btn-success {
+    background: #4e8a4e !important;
+    border-color: #3d723d !important;
+    color: #ffffff !important;
+}
+
+body[data-theme="redmine"] .btn-success:hover {
+    background: #3d723d !important;
+    border-color: #2e592e !important;
+}
+
+body[data-theme="redmine"] .btn-warning {
+    background: #ffebc1 !important;
+    border-color: #fdbf3b !important;
+    color: #6b4e09 !important;
+}
+
+body[data-theme="redmine"] .btn-warning:hover {
+    background: #ffe09e !important;
+    border-color: #e5a317 !important;
+}
+
+body[data-theme="redmine"] .btn-info {
+    background: #e8f1f8 !important;
+    border-color: #b8d0e4 !important;
+    color: #116699 !important;
+}
+
+body[data-theme="redmine"] .btn-info:hover {
+    background: #d6e6f4 !important;
+    border-color: #628db6 !important;
+    color: #2a5685 !important;
+}
+
+body[data-theme="redmine"] .btn-light {
+    background: #ffffff !important;
+    border-color: #cccccc !important;
+    color: #333333 !important;
+}
+
+body[data-theme="redmine"] .btn-light:hover {
+    background: #f2f2f2 !important;
+    border-color: #b8b8b8 !important;
+}
+
+body[data-theme="redmine"] .btn-outline-primary {
+    background: #ffffff !important;
+    border-color: #628db6 !important;
+    color: #116699 !important;
+}
+
+body[data-theme="redmine"] .btn-outline-primary:hover {
+    background: #e8f1f8 !important;
+    border-color: #507aaa !important;
+    color: #2a5685 !important;
+}
+
+body[data-theme="redmine"] .btn-outline-secondary {
+    background: #ffffff !important;
+    border-color: #cccccc !important;
+    color: #505050 !important;
+}
+
+body[data-theme="redmine"] .btn-outline-secondary:hover {
+    background: #f6f6f6 !important;
+    border-color: #b8b8b8 !important;
+    color: #333333 !important;
+}
+
+body[data-theme="redmine"] .btn-check:checked + .btn-light,
+body[data-theme="redmine"] .btn-check:active + .btn-light {
+    background: #628db6 !important;
+    border-color: #507aaa !important;
+    color: #ffffff !important;
+}
+
+body[data-theme="redmine"] .btn:disabled,
+body[data-theme="redmine"] .btn.disabled {
+    background: #f2f2f2 !important;
+    border-color: #d7d7d7 !important;
+    color: #999999 !important;
+    opacity: 1 !important;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Modale 1:1 Redmine (jQuery UI Dialog z paskiem #628DB6) */
+body[data-theme="redmine"] .modal-backdrop.show {
+    background-color: rgba(0, 0, 0, 0.35);
+    opacity: 1;
+}
+
+body[data-theme="redmine"] #editEventModal .modal-dialog {
+    max-width: 620px;
+}
+
+body[data-theme="redmine"] .modal-content {
+    background-color: #ffffff;
+    border: 1px solid #b8b8b8;
+    border-top: 1px solid #b8b8b8;
+    border-radius: 3px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.20);
+    color: #333333;
+}
+
+body[data-theme="redmine"] .modal-header {
+    background-color: #628db6;
+    border-bottom: 1px solid #507aaa;
+    border-radius: 2px 2px 0 0;
+    padding: 10px 16px;
+    align-items: center;
+}
+
+body[data-theme="redmine"] .modal-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+body[data-theme="redmine"] .modal-header .btn-close {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    margin: -2px -4px -2px auto;
+    border-radius: 3px;
+    filter: invert(1) grayscale(100%) brightness(200%);
+    opacity: 0.85;
+    background-size: 11px 11px;
+}
+
+body[data-theme="redmine"] .modal-header .btn-close:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+    opacity: 1;
+}
+
+body[data-theme="redmine"] .modal-body {
+    padding: 16px 18px;
+    background-color: #ffffff;
+}
+
+body[data-theme="redmine"] .modal-footer {
+    background-color: #f6f6f6;
+    border-top: 1px solid #e4e4e4;
+    border-radius: 0 0 2px 2px;
+    padding: 10px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+body[data-theme="redmine"] .modal-footer > * {
+    margin: 0 !important;
+}
+
+body[data-theme="redmine"] #editEventModal .modal-footer > div:first-child {
+    width: auto !important;
+    margin-right: auto !important;
+}
+
+/* Formularze i kontrolki 1:1 Redmine */
+body[data-theme="redmine"] label,
+body[data-theme="redmine"] .form-label {
+    display: inline-block;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 16px !important;
+    color: #505050 !important;
+    margin-bottom: 4px;
+}
+
+body[data-theme="redmine"] label.required::after,
+body[data-theme="redmine"] .form-label.required::after {
+    content: " *";
+    color: #bb0000;
+    font-weight: 700;
+}
+
+body[data-theme="redmine"] .btn-group label.btn {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 18px !important;
+    margin-bottom: 0;
+}
+
+body[data-theme="redmine"] .modal-body .mb-3,
+body[data-theme="redmine"] .modal-body form > div {
+    margin-bottom: 12px;
+}
+
+body[data-theme="redmine"] .modal-body form > div:last-child {
+    margin-bottom: 0;
+}
+
+body[data-theme="redmine"] .form-control,
+body[data-theme="redmine"] .form-select {
+    border: 1px solid #cccccc;
+    border-radius: 3px;
+    background-color: #ffffff;
+    color: #333333;
+    font-size: 13px;
+    line-height: 18px;
+    padding: 6px 9px;
+    min-height: 32px;
+}
+
+body[data-theme="redmine"] .form-control-sm,
+body[data-theme="redmine"] .form-select-sm {
+    font-size: 12px;
+    padding: 4px 8px;
+    min-height: 28px;
+}
+
+body[data-theme="redmine"] textarea.form-control {
+    min-height: 88px;
+    line-height: 1.45;
+}
+
+body[data-theme="redmine"] .form-control:focus,
+body[data-theme="redmine"] .form-select:focus {
+    background-color: #ffffff;
+    border-color: #628db6 !important;
+    box-shadow: 0 0 0 2px rgba(98, 141, 182, 0.25) !important;
+    color: #333333;
+}
+
+body[data-theme="redmine"] .form-control:disabled,
+body[data-theme="redmine"] .form-select:disabled,
+body[data-theme="redmine"] .form-control[readonly] {
+    background-color: #f6f6f6;
+    border-color: #d7d7d7;
+    color: #777777;
+}
+
+/* Klasyczny kremowo-żółty boks zadania Redmine (.issue #FFFFDD) w modalach Edycja / Podgląd */
+body[data-theme="redmine"] .input-group .input-group-text {
+    background-color: #eeeeee;
+    border: 1px solid #d7d7d7;
+    border-radius: 3px 0 0 3px;
+    color: #505050;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 10px;
+}
+
+body[data-theme="redmine"] .input-group > .form-control.bg-light,
+body[data-theme="redmine"] .form-control.bg-light {
+    background-color: #ffffdd !important;
+    border: 1px solid #d7d7d7 !important;
+    color: #333333 !important;
+    border-radius: 3px;
+    padding: 7px 10px;
+    font-size: 13px;
+    height: auto;
+    min-height: 32px;
+}
+
+body[data-theme="redmine"] .input-group > .form-control.bg-light {
+    border-radius: 0 3px 3px 0;
+    border-left: 0 !important;
+    font-weight: 700;
+}
+
+body[data-theme="redmine"] .form-control.bg-light a {
+    color: #116699;
+    font-weight: 700;
+}
+
+body[data-theme="redmine"] .form-control.bg-light a:hover {
+    color: #c61a1a;
+    text-decoration: underline;
+}
+
+body[data-theme="redmine"] .form-check-input {
+    border: 1px solid #999999;
+    border-radius: 2px;
+}
+
+body[data-theme="redmine"] .form-check-input[type="radio"] {
+    border-radius: 50%;
+}
+
+body[data-theme="redmine"] .form-check-input:checked {
+    background-color: #628db6;
+    border-color: #507aaa;
+}
+
+body[data-theme="redmine"] .form-control.is-invalid,
+body[data-theme="redmine"] .form-select.is-invalid {
+    border-color: #dd0000 !important;
+    box-shadow: 0 0 0 1px #dd0000 !important;
+}
+
+body[data-theme="redmine"] .invalid-feedback,
+body[data-theme="redmine"] .form-error-message {
+    color: #880000;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+body[data-theme="redmine"] fieldset.border {
+    border-color: #e4e4e4 !important;
+    border-radius: 3px !important;
+    background-color: #f6f6f6;
+}
+
+body[data-theme="redmine"] fieldset.border legend {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    color: #484848;
+}
+
+/* Select2 w stylu Redmine */
+body[data-theme="redmine"] .select2-container--bootstrap-5 .select2-selection {
+    border: 1px solid #cccccc;
+    border-radius: 3px;
+    background-color: #ffffff;
+    color: #333333;
+    font-size: 13px;
+    min-height: 32px;
+}
+
+body[data-theme="redmine"] .select2-container--bootstrap-5 .select2-selection--single {
+    height: 32px;
+    padding: 5px 28px 5px 9px;
+}
+
+body[data-theme="redmine"] .select2-container--bootstrap-5.select2-container--focus .select2-selection,
+body[data-theme="redmine"] .select2-container--bootstrap-5.select2-container--open .select2-selection {
+    border-color: #628db6 !important;
+    box-shadow: 0 0 0 2px rgba(98, 141, 182, 0.25) !important;
+}
+
+body[data-theme="redmine"] .select2-container--bootstrap-5 .select2-dropdown {
+    border: 1px solid #b8b8b8;
+    border-radius: 3px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+}
+
+body[data-theme="redmine"] .select2-container--bootstrap-5 .select2-dropdown .select2-search .select2-search__field {
+    border: 1px solid #cccccc;
+    border-radius: 3px;
+    font-size: 13px;
+}
+
+body[data-theme="redmine"] .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option {
+    padding: 6px 10px;
+    font-size: 13px;
+    color: #333333;
+}
+
+body[data-theme="redmine"] .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option.select2-results__option--highlighted {
+    background-color: #ffffdd;
+    color: #333333;
+}
+
+body[data-theme="redmine"] .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option.select2-results__option--selected,
+body[data-theme="redmine"] .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option[aria-selected="true"]:not(.select2-results__option--highlighted) {
+    background-color: #e8f1f8;
+    color: #116699;
+    font-weight: 700;
+}
+
+/* Picker szablonów opisów w stylu Redmine */
+body[data-theme="redmine"] .comment-template-button {
+    border-radius: 3px 3px 0 0;
+    background: #eeeeee !important;
+    border: 1px solid #cccccc !important;
+    border-bottom-color: #d7d7d7 !important;
+    color: #333333 !important;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 10px;
+    min-height: 28px;
+    justify-content: flex-start;
+}
+
+body[data-theme="redmine"] .comment-template-button:hover,
+body[data-theme="redmine"] .comment-template-button.show {
+    background: #e8f1f8 !important;
+    border-color: #628db6 !important;
+    color: #116699 !important;
+}
+
+body[data-theme="redmine"] .js-comment-picker textarea.form-control {
+    border-color: #cccccc;
+    border-radius: 0 0 3px 3px;
+}
+
+body[data-theme="redmine"] .comment-template-menu {
+    border: 1px solid #b8b8b8;
+    border-radius: 3px;
+    padding: 4px 0;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+}
+
+body[data-theme="redmine"] .comment-template-menu .dropdown-item:hover,
+body[data-theme="redmine"] .comment-template-menu .dropdown-item:focus {
+    background: #ffffdd;
+}
+
+body[data-theme="redmine"] .comment-template-menu .template-key {
+    background: #628db6;
+    color: #ffffff;
+    border-radius: 3px;
+    font-size: 11px;
+    padding: 2px 6px;
+}
+
+body[data-theme="redmine"] .comment-template-menu .dropdown-item.text-danger {
+    color: #bb0000 !important;
+}
+
+body[data-theme="redmine"] .comment-template-menu .dropdown-item.text-danger:hover {
+    background: #ffe3e3;
+    color: #880000 !important;
+}
+
+/* Dropdowny i menu kontekstowe (Redmine context-menu) */
+body[data-theme="redmine"] .dropdown-menu {
+    border: 1px solid #b8b8b8;
+    border-radius: 3px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+    padding: 4px 0;
+    background-color: #ffffff;
+}
+
+body[data-theme="redmine"] .dropdown-item {
+    border-radius: 0;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: #333333;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+body[data-theme="redmine"] .dropdown-item i {
+    color: #507aaa;
+    width: 15px;
+    text-align: center;
+}
+
+body[data-theme="redmine"] .dropdown-item:hover,
+body[data-theme="redmine"] .dropdown-item:focus {
+    background-color: #ffffdd;
+    color: #333333;
+}
+
+body[data-theme="redmine"] .dropdown-item.active,
+body[data-theme="redmine"] .dropdown-item:active {
+    background-color: #e8f1f8;
+    color: #116699;
+    font-weight: 700;
+}
+
+body[data-theme="redmine"] .dropdown-item.text-danger,
+body[data-theme="redmine"] .dropdown-item.text-danger i {
+    color: #bb0000 !important;
+}
+
+body[data-theme="redmine"] .dropdown-item.text-danger:hover {
+    background-color: #ffe3e3;
+    color: #880000 !important;
+}
+
+body[data-theme="redmine"] #event-context-menu {
+    background: #ffffff;
+    border: 1px solid #b8b8b8;
+    border-radius: 3px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    min-width: 200px;
+}
+
+body[data-theme="redmine"] #event-context-menu .dropdown-menu {
+    border: 0;
+    box-shadow: none;
+    padding: 4px 0;
+}
+
+/* Alerty (Redmine .flash.notice / .error / .warning) i toasty Bootstrap Notify */
+body[data-theme="redmine"] .alert:not([data-notify="container"]) {
+    border-width: 2px;
+    border-style: solid;
+    border-radius: 3px;
+    padding: 10px 14px;
+    font-size: 13px;
+    box-shadow: none;
+}
+
+body[data-theme="redmine"] .alert-success:not([data-notify="container"]) {
+    background-color: #dfffd6;
+    border-color: #759f75;
+    color: #005f00;
+}
+
+body[data-theme="redmine"] .alert-danger:not([data-notify="container"]) {
+    background-color: #ffe3e3;
+    border-color: #dd0000;
+    color: #880000;
+}
+
+body[data-theme="redmine"] .alert-warning:not([data-notify="container"]) {
+    background-color: #ffebc1;
+    border-color: #fdbf3b;
+    color: #a6750c;
+}
+
+body[data-theme="redmine"] .alert-info:not([data-notify="container"]) {
+    background-color: #edf3fe;
+    border-color: #628db6;
+    color: #2a5685;
+}
+
+body[data-theme="redmine"] [data-notify="container"].alert {
+    background-color: #ffffff !important;
+    color: #333333 !important;
+    border: 2px solid #628db6 !important;
+    border-radius: 3px !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16) !important;
+    padding: 12px 34px 12px 42px !important;
+    min-width: 310px;
+}
+
+body[data-theme="redmine"] [data-notify="container"].alert-success {
+    background-color: #dfffd6 !important;
+    border-color: #759f75 !important;
+}
+
+body[data-theme="redmine"] [data-notify="container"].alert-danger {
+    background-color: #ffe3e3 !important;
+    border-color: #dd0000 !important;
+}
+
+body[data-theme="redmine"] [data-notify="container"].alert-warning {
+    background-color: #ffebc1 !important;
+    border-color: #fdbf3b !important;
+}
+
+body[data-theme="redmine"] [data-notify="container"] [data-notify="title"] {
+    color: #333333 !important;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+body[data-theme="redmine"] [data-notify="container"] [data-notify="message"] {
+    color: #505050 !important;
+    font-size: 12px;
+}
+
+/* Okna potwierdzenia SweetAlert w stylu Redmine */
+body[data-theme="redmine"] .swal-overlay {
+    background-color: rgba(0, 0, 0, 0.35);
+}
+
+body[data-theme="redmine"] .swal-modal {
+    background-color: #ffffff;
+    border: 1px solid #b8b8b8;
+    border-radius: 3px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+    width: 430px;
+    max-width: calc(100% - 32px);
+    padding: 0;
+    overflow: hidden;
+}
+
+body[data-theme="redmine"] .swal-title {
+    background-color: #628db6;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: left;
+    padding: 10px 16px;
+    margin: 0;
+}
+
+body[data-theme="redmine"] .swal-text {
+    color: #333333;
+    font-size: 13px;
+    text-align: left;
+    padding: 16px 18px;
+    max-width: 100%;
+    display: block;
+}
+
+body[data-theme="redmine"] .swal-footer {
+    background-color: #f6f6f6;
+    border-top: 1px solid #e4e4e4;
+    padding: 10px 18px;
+    margin: 0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+body[data-theme="redmine"] .swal-button-container {
+    margin: 0;
+}
+
+body[data-theme="redmine"] .swal-button {
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    box-shadow: none !important;
+}
+
+body[data-theme="redmine"] .swal-button--cancel {
+    background: #f6f6f6 !important;
+    border: 1px solid #cccccc !important;
+    color: #333333 !important;
+}
+
+body[data-theme="redmine"] .swal-button--cancel:hover {
+    background: #e8e8e8 !important;
+}
+
+body[data-theme="redmine"] .swal-button--confirm {
+    background: #bb0000 !important;
+    border: 1px solid #990000 !important;
+    color: #ffffff !important;
+}
+
+body[data-theme="redmine"] .swal-button--confirm:hover {
+    background: #990000 !important;
+}
+
+/* Badges i nagłówki kategorii motywów */
+body[data-theme="redmine"] .badge {
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 7px;
+}
+
+body[data-theme="redmine"] .theme-category-icon {
+    border-radius: 3px;
+    background-color: #e8f1f8;
+    color: #3e5b76;
+    border: 1px solid #c5d9ea;
+}
+
+body[data-theme="redmine"] .theme-category-count {
+    border-radius: 3px;
+    background-color: #eeeeee;
+    color: #505050;
+    border: 1px solid #d7d7d7;
+    font-size: 11px;
+    padding: 3px 8px;
+}
+
+body[data-theme="redmine"] .theme-active-badge {
+    border-radius: 3px;
+    background-color: #628db6;
+    color: #ffffff;
+    font-size: 11px;
+    padding: 3px 8px;
+}
+
+/* Tabele i DataTables 1:1 Redmine (table.list + klasyczny hover #FFFFDD) */
+body[data-theme="redmine"] .table {
+    color: #333333;
+    border: 1px solid #e4e4e4;
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+body[data-theme="redmine"] .table > thead th {
+    background-color: #eeeeee !important;
+    color: #333333 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    border-bottom: 1px solid #d7d7d7 !important;
+    padding: 7px 10px;
+}
+
+body[data-theme="redmine"] .table > tbody td {
+    padding: 6px 10px;
+    border-bottom: 1px solid #e4e4e4;
+    color: #333333;
+    vertical-align: middle;
+}
+
+body[data-theme="redmine"] .table-striped > tbody > tr:nth-of-type(odd) > * {
+    --bs-table-accent-bg: #f6f7f8;
+    background-color: #f6f7f8;
+}
+
+body[data-theme="redmine"] .table-hover > tbody > tr:hover > * {
+    --bs-table-accent-bg: #ffffdd;
+    background-color: #ffffdd !important;
+}
+
+body[data-theme="redmine"] #listTable thead th.sorting_asc::after,
+body[data-theme="redmine"] #listTable thead th.sorting_desc::after,
+body[data-theme="redmine"] #listTable thead th.sorting_asc,
+body[data-theme="redmine"] #listTable thead th.sorting_desc {
+    color: #116699 !important;
+}
+
+body[data-theme="redmine"] #listTable tbody tr:nth-child(odd) td:last-child {
+    background: #f6f7f8;
+}
+
+body[data-theme="redmine"] #listTable tbody tr:hover td:last-child {
+    background: #ffffdd;
+}
+
+body[data-theme="redmine"] .pagination {
+    gap: 3px;
+}
+
+body[data-theme="redmine"] .page-link {
+    border: 1px solid #d7d7d7 !important;
+    border-radius: 3px !important;
+    color: #116699 !important;
+    background-color: #ffffff !important;
+    font-size: 12px;
+    padding: 4px 9px;
+}
+
+body[data-theme="redmine"] .page-link:hover {
+    background-color: #e8f1f8 !important;
+    border-color: #628db6 !important;
+    color: #2a5685 !important;
+}
+
+body[data-theme="redmine"] .page-item.active .page-link {
+    background-color: #628db6 !important;
+    border-color: #507aaa !important;
+    color: #ffffff !important;
+    font-weight: 700;
+}
+
+/* Menu boczne ustawień w stylu Redmine #sidebar */
+body[data-theme="redmine"] .settings-menu-card {
+    background-color: #f6f6f6;
+    border-color: #d7d7d7;
+}
+
+body[data-theme="redmine"] .settings-menu-section,
+body[data-theme="redmine"] .settings-menu-item {
+    border-radius: 3px;
+    color: #116699;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+body[data-theme="redmine"] .settings-menu-section:hover:not(.active),
+body[data-theme="redmine"] .settings-menu-item:hover:not(.active) {
+    background-color: #e8f1f8;
+    color: #c61a1a;
+}
+
+body[data-theme="redmine"] .settings-menu-section.active,
+body[data-theme="redmine"] .settings-menu-item.active {
+    background-color: #628db6 !important;
+    color: #ffffff !important;
+    font-weight: 700;
+}
+
+/* Karty wyboru szablonu widoku */
+body[data-theme="redmine"] .theme-card {
+    border-radius: 3px !important;
+    border-width: 1px !important;
+    border-color: #d7d7d7 !important;
+    box-shadow: none !important;
+}
+
+body[data-theme="redmine"] .theme-card:hover {
+    transform: translateY(-2px);
+    border-color: #628db6 !important;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.10) !important;
+}
+
+body[data-theme="redmine"] .theme-card.is-active {
+    border-color: #628db6 !important;
+    box-shadow: 0 0 0 2px #628db6 !important;
+}
+
+/* Kalendarz czasu pracy i urlopów 1:1 Redmine (table.cal + #FFFFDD dziś) */
+body[data-theme="redmine"] .fc .fc-toolbar.fc-header-toolbar {
+    background: #f6f6f6;
+    border: 1px solid #e4e4e4;
+    border-radius: 3px;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+}
+
+body[data-theme="redmine"] .fc .fc-toolbar-title {
+    color: #555555;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+body[data-theme="redmine"] .fc .fc-button-primary,
+body[data-theme="redmine"] .fc .btn-primary {
+    background: #ffffff !important;
+    border: 1px solid #cccccc !important;
+    color: #333333 !important;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+body[data-theme="redmine"] .fc .fc-button-primary:hover,
+body[data-theme="redmine"] .fc .btn-primary:hover {
+    background: #eeeeee !important;
+    border-color: #b8b8b8 !important;
+    color: #222222 !important;
+}
+
+body[data-theme="redmine"] .fc .fc-button-primary:not(:disabled).fc-button-active,
+body[data-theme="redmine"] .fc .fc-button-primary:not(:disabled):active,
+body[data-theme="redmine"] .fc .btn-primary.active,
+body[data-theme="redmine"] .fc .btn-primary:active {
+    background: #628db6 !important;
+    border-color: #507aaa !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+body[data-theme="redmine"] .fc .fc-exportCsvBtn-button {
+    background: #3e5b76 !important;
+    border-color: #2f475d !important;
+    color: #ffffff !important;
+}
+
+body[data-theme="redmine"] .fc .fc-exportCsvBtn-button:hover {
+    background: #2f475d !important;
+    border-color: #233647 !important;
+    color: #ffffff !important;
+}
+
+body[data-theme="redmine"] .fc .fc-scrollgrid,
+body[data-theme="redmine"] .fc-theme-bootstrap5 .fc-scrollgrid,
+body[data-theme="redmine"] .fc-theme-standard .fc-scrollgrid {
+    border-radius: 3px;
+    border-color: #d7d7d7;
+}
+
+body[data-theme="redmine"] .fc .fc-col-header-cell {
+    background-color: #eeeeee;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+body[data-theme="redmine"] .fc .fc-col-header-cell.fc-day-today {
+    background-color: #fff5b8;
+    box-shadow: inset 0 -2px 0 #d6b600;
+}
+
+body[data-theme="redmine"] .fc-selected-day {
+    box-shadow: inset 0 0 0 2px #628db6 !important;
+    background-color: #e8f1f8 !important;
+}
+
+body[data-theme="redmine"] .holiday-art-card {
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid #d7d7d7;
+    box-shadow: none;
+}
+
+body[data-theme="redmine"] .fc .fc-timegrid-event,
+body[data-theme="redmine"] .fc .fc-daygrid-event {
+    background: #e8f1f8 !important;
+    border: 1px solid #b8d0e4 !important;
+    border-left: 3px solid #628db6 !important;
+    border-radius: 3px !important;
+    box-shadow: none;
+    color: #333333 !important;
+}
+
+body[data-theme="redmine"] .fc .fc-timegrid-event:hover,
+body[data-theme="redmine"] .fc .fc-daygrid-event:hover {
+    background: #ffffdd !important;
+    border-color: #d7c772 !important;
+    border-left-color: #628db6 !important;
+}
+
+body[data-theme="redmine"] .fc .fc-event .fc-event-main {
+    color: #333333 !important;
+}
+
+body[data-theme="redmine"] .fc .fc-event .event-desc {
+    color: #505050;
+    opacity: 1;
+}
+
+body[data-theme="redmine"] .fc .fc-event span.spent-time {
+    background-color: #ffffff !important;
+    border: 1px solid #b8d0e4;
+    color: #116699 !important;
+    border-radius: 3px !important;
+    font-weight: 700;
+}
+
+body[data-theme="redmine"] .fc .fc-event.fc-event-context-active {
+    background: #628db6 !important;
+    border-color: #3e5b76 !important;
+    border-left-color: #ffffdd !important;
+    box-shadow: 0 0 0 2px rgba(98, 141, 182, 0.45) !important;
+}
+
+body[data-theme="redmine"] .fc .fc-event.fc-event-context-active .fc-event-main,
+body[data-theme="redmine"] .fc .fc-event.fc-event-context-active .event-desc {
+    color: #ffffff !important;
+}
+
+body[data-theme="redmine"] .fc .fc-list-event {
+    background: #ffffff !important;
+}
+
+body[data-theme="redmine"] .fc .fc-list-event-title,
+body[data-theme="redmine"] .fc .fc-list-event-graphic,
+body[data-theme="redmine"] .fc .fc-list-event-time {
+    color: #333333;
+}
+
+body[data-theme="redmine"] .fc .fc-list-event-dot {
+    border-color: #628db6;
+}
+
+body[data-theme="redmine"] #worklog-summary {
+    border-radius: 3px;
+    border-width: 2px;
+    box-shadow: none;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+}
+
+body[data-theme="redmine"] #statsHeader {
+    background: #eeeeee !important;
+    border-bottom: 1px solid #d7d7d7;
+}
+
+body[data-theme="redmine"] #statsHeader .card-title {
+    color: #333333 !important;
+}
+
+/* Loader w stylu Redmine */
+body[data-theme="redmine"] .loader-overlay {
+    background-color: rgba(62, 91, 118, 0.35);
+}
+
+body[data-theme="redmine"] .loader {
+    width: 46px;
+    height: 46px;
+    border: 4px solid #d7d7d7;
+    border-top-color: #628db6;
+    background: transparent;
+    animation: rotate 0.8s linear infinite;
+}
+
+body[data-theme="redmine"] .loader::before,
+body[data-theme="redmine"] .loader::after {
+    display: none !important;
+    content: none !important;
+}
+
+body[data-theme="redmine"] ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+body[data-theme="redmine"] ::-webkit-scrollbar-track {
+    background: #eeeeee;
+}
+
+body[data-theme="redmine"] ::-webkit-scrollbar-thumb {
+    background: #b8b8b8;
+    border-radius: 3px;
+}
+
+body[data-theme="redmine"] ::-webkit-scrollbar-thumb:hover {
+    background: #628db6;
+}

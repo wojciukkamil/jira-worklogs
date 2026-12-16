@@ -1,0 +1,126 @@
+/* --- MOTYW WIELKANOCNY --- */
+[data-theme="easter"] {
+    --app-canvas-bg: #fdfaf0;
+    --app-surface: #ffffff;
+    --app-surface-subtle: #faf6ff;
+    --app-elevated-bg: #ffffff;
+    --app-border-color: #dfd2f3;
+    --app-border-subtle: #f0e8fb;
+
+    --app-text-primary: #2d1c4d;
+    --app-text-heading: #4c1d95;
+    --app-text-secondary: #5e4982;
+    --app-text-muted: #7c6b9a;
+
+    --app-accent: #7e22ce;
+    --app-accent-hover: #6b21a8;
+    --app-accent-active: #581c87;
+    --app-accent-soft: #f3e8ff;
+    --app-accent-soft-hover: #e9d5ff;
+    --app-accent-ring: rgba(126, 34, 206, 0.26);
+
+    --app-nav-bg: linear-gradient(135deg, #6d28d9 0%, #9333ea 48%, #16a34a 100%);
+    --app-nav-border: #facc15;
+    --app-nav-shadow: 0 5px 18px rgba(109, 40, 217, 0.28);
+
+    --app-card-accent: #7e22ce;
+    --app-card-shadow: 0 5px 18px rgba(76, 29, 149, 0.08);
+
+    --app-cal-grid-bg: #fffef9;
+    --app-cal-axis-bg: #faf6ff;
+    --app-cal-header-bg: #f3e8ff;
+    --app-cal-header-text: #4c1d95;
+    --app-cal-today-header-bg: #fef08a;
+    --app-cal-today-bg: rgba(250, 204, 21, 0.18);
+    --app-cal-slot-border: #e2d6f4;
+    --app-cal-slot-minor-border: #f2ecfa;
+    --app-cal-summary-time: #15803d;
+
+    --app-cal-event-bg: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+    --app-cal-event-hover-bg: linear-gradient(135deg, #a855f7 0%, #8b5cf6 100%);
+    --app-cal-event-border: #6d28d9;
+    --app-cal-event-accent: #fde047;
+    --app-cal-event-selected-bg: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+    --app-cal-event-shadow: 0 2px 8px rgba(126, 34, 206, 0.24);
+    --app-cal-pill-bg: #fef9c3;
+    --app-cal-pill-text: #854d0e;
+
+    --app-cal-weekend-bg: #fdf2f8;
+    --app-cal-holiday-bg: #fef08a;
+    --app-cal-holiday-text: #854d0e;
+    --app-cal-vacation-bg: #d1fae5;
+    --app-cal-vacation-text: #065f46;
+
+    --app-cal-list-header-bg: #f3e8ff;
+    --app-cal-list-event-text: #ffffff;
+    --app-cal-list-dot: #fde047;
+    --app-cal-list-hover-bg: #fef9c3;
+    --app-cal-list-hover-text: #4c1d95;
+
+    --app-summary-ok-bg: #dcfce7;
+    --app-summary-ok-border: #16a34a;
+    --app-summary-ok-text: #14532d;
+    --app-summary-bad-bg: #fdf2f8;
+    --app-summary-bad-border: #db2777;
+    --app-summary-bad-text: #9d174d;
+
+    --app-report-btn-bg: #16a34a;
+    --app-report-btn-hover: #15803d;
+
+    --app-input-bg: #ffffff;
+    --app-input-readonly-bg: #faf5ff;
+    --app-table-stripe-bg: #faf6ff;
+    --app-table-hover-bg: #fef9e7;
+
+    --fc-page-bg-color: var(--app-cal-grid-bg);
+    --fc-neutral-bg-color: var(--app-cal-header-bg);
+    --fc-neutral-text-color: var(--app-text-secondary);
+    --fc-border-color: var(--app-cal-slot-border);
+    --fc-button-text-color: #ffffff;
+    --fc-button-bg-color: var(--app-accent);
+    --fc-button-border-color: var(--app-accent);
+    --fc-button-hover-bg-color: var(--app-accent-hover);
+    --fc-button-hover-border-color: var(--app-accent-hover);
+    --fc-button-active-bg-color: #16a34a;
+    --fc-button-active-border-color: #15803d;
+    --fc-event-bg-color: #8b5cf6;
+    --fc-event-border-color: var(--app-cal-event-border);
+    --fc-event-text-color: #ffffff;
+    --fc-today-bg-color: var(--app-cal-today-bg);
+    --fc-highlight-color: rgba(250, 204, 21, 0.26);
+    --fc-now-indicator-color: #db2777;
+    --fc-list-event-hover-bg-color: var(--app-cal-list-hover-bg);
+}
+
+/* Wielkanocny: pastelowe akcenty pisanki */
+body[data-theme="easter"],
+body[data-theme="easter"] .wrapper,
+body[data-theme="easter"] .main-panel {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cellipse cx='24' cy='24' rx='4.5' ry='6' fill='%23a855f7' fill-opacity='0.11'/%3E%3Cellipse cx='72' cy='68' rx='4.5' ry='6' fill='%23eab308' fill-opacity='0.16'/%3E%3Ccircle cx='72' cy='22' r='2.5' fill='%2322c55e' fill-opacity='0.14'/%3E%3Ccircle cx='24' cy='72' r='2.5' fill='%23f472b6' fill-opacity='0.15'/%3E%3C/svg%3E");
+}
+
+body[data-theme="easter"] .main-header .navbar.app-main-navbar {
+    border-bottom: 2px solid #facc15 !important;
+}
+
+body[data-theme="easter"] .card {
+    border-top: 4px solid transparent;
+    background-image:
+        linear-gradient(var(--app-surface), var(--app-surface)),
+        repeating-linear-gradient(135deg, #facc15 0 12px, #a855f7 12px 24px, #4ade80 24px 36px, #f472b6 36px 48px);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+}
+
+body[data-theme="easter"] .fc .fc-toolbar.fc-header-toolbar {
+    background: linear-gradient(90deg, #fef9c3 0%, #f3e8ff 50%, #dcfce7 100%);
+}
+
+body[data-theme="easter"] .fc .fc-col-header-cell.fc-day-today {
+    box-shadow: inset 0 -3px 0 #a855f7;
+}
+
+body[data-theme="easter"] .fc .fc-col-header-cell.fc-day-today .fc-col-header-cell-cushion,
+body[data-theme="easter"] .fc .fc-col-header-cell.fc-day-today a {
+    color: #6b21a8 !important;
+}

@@ -1,0 +1,614 @@
+/* ==========================================================================
+   Wspólne reguły bazowe systemu motywów aplikacji Jira Worklogs
+   Korzystają ze zmiennych CSS (--app-* oraz --fc-*) definiowanych w plikach
+   poszczególnych motywów: /app/css/themes/<nazwa-motywu>.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Układ strony, tło i pasek nawigacji
+   -------------------------------------------------------------------------- */
+
+html[data-theme],
+body[data-theme],
+body[data-theme] .wrapper,
+body[data-theme] .main-panel {
+    background-color: var(--app-canvas-bg) !important;
+    color: var(--app-text-primary);
+}
+
+body[data-theme] .main-header {
+    background: transparent !important;
+    box-shadow: var(--app-nav-shadow);
+    border-radius: 0 0 12px 12px;
+    overflow: visible;
+}
+
+body[data-theme] .main-header .navbar.app-main-navbar {
+    background: var(--app-nav-bg) !important;
+    border-bottom: 1px solid var(--app-nav-border) !important;
+    border-radius: 0 0 12px 12px;
+}
+
+body[data-theme] .main-header .navbar.app-main-navbar .nav-link {
+    border-radius: 6px;
+    padding: 8px 12px;
+    transition: background-color .15s ease;
+}
+
+body[data-theme] .main-header .navbar.app-main-navbar .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+/* --------------------------------------------------------------------------
+   2. Karty, nagłówki, linki i teksty
+   -------------------------------------------------------------------------- */
+
+body[data-theme] .card {
+    background-color: var(--app-surface);
+    color: var(--app-text-primary);
+    border: 1px solid var(--app-border-color);
+    border-top: 3px solid var(--app-card-accent);
+    border-radius: 12px;
+    box-shadow: var(--app-card-shadow);
+}
+
+body[data-theme] .card .card-header {
+    background-color: var(--app-surface-subtle);
+    border-bottom: 1px solid var(--app-border-color);
+    border-radius: 9px 9px 0 0;
+}
+
+body[data-theme] .card .card-title,
+body[data-theme] h1,
+body[data-theme] h2,
+body[data-theme] h3,
+body[data-theme] h4,
+body[data-theme] h5,
+body[data-theme] h6 {
+    color: var(--app-text-heading);
+}
+
+body[data-theme] .main-header h3 {
+    color: #ffffff !important;
+}
+
+body[data-theme] .text-muted {
+    color: var(--app-text-muted) !important;
+}
+
+body[data-theme] .text-primary {
+    color: var(--app-accent) !important;
+}
+
+body[data-theme] .bg-primary {
+    background-color: var(--app-accent) !important;
+}
+
+body[data-theme] .border-primary {
+    border-color: var(--app-accent) !important;
+}
+
+body[data-theme] a:not(.btn):not(.nav-link):not(.dropdown-item):not(.fc-event):not(.settings-menu-section):not(.settings-menu-item):not(.logo):not(.profile-pic) {
+    color: var(--app-accent);
+}
+
+body[data-theme] a:not(.btn):not(.nav-link):not(.dropdown-item):not(.fc-event):not(.settings-menu-section):not(.settings-menu-item):not(.logo):not(.profile-pic):hover {
+    color: var(--app-accent-hover);
+}
+
+/* --------------------------------------------------------------------------
+   3. Przyciski, formularze, modale, dropdowny, Select2 i SweetAlert
+   -------------------------------------------------------------------------- */
+
+body[data-theme] .btn-primary {
+    background: var(--app-accent) !important;
+    background-color: var(--app-accent) !important;
+    border-color: var(--app-accent) !important;
+    color: #ffffff !important;
+}
+
+body[data-theme] .btn-primary:hover,
+body[data-theme] .btn-primary:focus {
+    background: var(--app-accent-hover) !important;
+    background-color: var(--app-accent-hover) !important;
+    border-color: var(--app-accent-hover) !important;
+    color: #ffffff !important;
+}
+
+body[data-theme] .btn-primary:active,
+body[data-theme] .btn-primary.active {
+    background: var(--app-accent-active) !important;
+    background-color: var(--app-accent-active) !important;
+    border-color: var(--app-accent-active) !important;
+    color: #ffffff !important;
+}
+
+body[data-theme] .btn-primary:focus-visible {
+    box-shadow: 0 0 0 0.25rem var(--app-accent-ring) !important;
+}
+
+body[data-theme] .btn-outline-primary {
+    color: var(--app-accent) !important;
+    border-color: var(--app-accent) !important;
+    background-color: transparent !important;
+}
+
+body[data-theme] .btn-outline-primary:hover,
+body[data-theme] .btn-outline-primary:focus,
+body[data-theme] .btn-outline-primary.active {
+    background-color: var(--app-accent) !important;
+    border-color: var(--app-accent) !important;
+    color: #ffffff !important;
+}
+
+body[data-theme] .form-control,
+body[data-theme] .form-select {
+    background-color: var(--app-input-bg);
+    border-color: var(--app-border-color);
+    color: var(--app-text-primary);
+}
+
+body[data-theme] .form-control:focus,
+body[data-theme] .form-select:focus {
+    border-color: var(--app-accent);
+    box-shadow: 0 0 0 0.22rem var(--app-accent-ring);
+}
+
+body[data-theme] .form-control.bg-light {
+    background-color: var(--app-input-readonly-bg) !important;
+    color: var(--app-text-primary);
+    border-color: var(--app-border-color);
+}
+
+body[data-theme] .input-group-text {
+    background-color: var(--app-surface-subtle);
+    border-color: var(--app-border-color);
+    color: var(--app-text-secondary);
+}
+
+body[data-theme] .form-check-input:checked {
+    background-color: var(--app-accent);
+    border-color: var(--app-accent);
+}
+
+body[data-theme] .form-check-input:focus {
+    border-color: var(--app-accent);
+    box-shadow: 0 0 0 0.22rem var(--app-accent-ring);
+}
+
+/* Modale */
+body[data-theme] .modal-content {
+    background-color: var(--app-elevated-bg);
+    color: var(--app-text-primary);
+    border: 1px solid var(--app-border-color);
+    border-top: 4px solid var(--app-accent);
+    border-radius: 12px;
+}
+
+body[data-theme] .modal-header {
+    background-color: var(--app-surface-subtle);
+    border-bottom: 1px solid var(--app-border-color);
+    border-radius: 8px 8px 0 0;
+}
+
+body[data-theme] .modal-title {
+    color: var(--app-text-heading);
+    font-weight: 700;
+}
+
+body[data-theme] .modal-footer {
+    border-top: 1px solid var(--app-border-color);
+}
+
+/* Dropdowny */
+body[data-theme] .dropdown-menu {
+    background-color: var(--app-elevated-bg);
+    border: 1px solid var(--app-border-color);
+    color: var(--app-text-primary);
+    border-radius: 10px;
+}
+
+body[data-theme] .dropdown-item {
+    color: var(--app-text-primary);
+    border-radius: 6px;
+}
+
+body[data-theme] .dropdown-item:hover,
+body[data-theme] .dropdown-item:focus {
+    background-color: var(--app-accent-soft);
+    color: var(--app-accent);
+}
+
+body[data-theme] .dropdown-item.active,
+body[data-theme] .dropdown-item:active {
+    background-color: var(--app-accent);
+    color: #ffffff;
+}
+
+body[data-theme] .dropdown-divider {
+    border-top-color: var(--app-border-color);
+}
+
+/* Picker szablonów opisów w modalach */
+body[data-theme] .comment-template-button {
+    background: var(--app-accent-soft);
+    border-color: var(--app-border-color);
+    color: var(--app-accent);
+}
+
+body[data-theme] .comment-template-button:hover,
+body[data-theme] .comment-template-button.show {
+    background: var(--app-accent);
+    border-color: var(--app-accent);
+    color: #ffffff;
+}
+
+body[data-theme] .comment-template-menu .dropdown-item:hover,
+body[data-theme] .comment-template-menu .dropdown-item:focus {
+    background: var(--app-accent-soft);
+}
+
+body[data-theme] .comment-template-menu .template-key {
+    background: var(--app-accent);
+}
+
+body[data-theme] .comment-template-menu .template-message {
+    color: var(--app-text-primary);
+}
+
+body[data-theme] .js-comment-picker textarea {
+    border-color: var(--app-border-color);
+}
+
+/* Select2 */
+body[data-theme] .select2-container--bootstrap-5 .select2-selection {
+    background-color: var(--app-input-bg);
+    border-color: var(--app-border-color);
+    color: var(--app-text-primary);
+}
+
+body[data-theme] .select2-container--bootstrap-5 .select2-selection--single .select2-selection__rendered {
+    color: var(--app-text-primary);
+}
+
+body[data-theme] .select2-container--bootstrap-5.select2-container--focus .select2-selection,
+body[data-theme] .select2-container--bootstrap-5.select2-container--open .select2-selection {
+    border-color: var(--app-accent);
+    box-shadow: 0 0 0 0.22rem var(--app-accent-ring);
+}
+
+body[data-theme] .select2-container--bootstrap-5 .select2-dropdown {
+    background-color: var(--app-elevated-bg);
+    border-color: var(--app-border-color);
+    color: var(--app-text-primary);
+}
+
+body[data-theme] .select2-container--bootstrap-5 .select2-dropdown .select2-search .select2-search__field {
+    background-color: var(--app-input-bg);
+    border-color: var(--app-border-color);
+    color: var(--app-text-primary);
+}
+
+body[data-theme] .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option.select2-results__option--highlighted {
+    background-color: var(--app-accent);
+    color: #ffffff;
+}
+
+/* Loader */
+body[data-theme] .loader {
+    border-top-color: var(--app-accent);
+}
+
+/* --------------------------------------------------------------------------
+   4. KALENDARZ CZASU PRACY (FullCalendar — maksymalny wpływ motywu)
+   -------------------------------------------------------------------------- */
+
+body[data-theme] .fc {
+    color: var(--app-text-primary);
+}
+
+/* Pasek narzędzi kalendarza */
+body[data-theme] .fc .fc-toolbar.fc-header-toolbar {
+    margin-bottom: 1rem;
+    padding: 10px 14px;
+    background: var(--app-surface-subtle);
+    border: 1px solid var(--app-border-color);
+    border-radius: 10px;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+body[data-theme] .fc .fc-toolbar-title {
+    color: var(--app-text-heading);
+    font-weight: 700;
+    font-size: 1.35rem;
+    letter-spacing: -0.01em;
+}
+
+body[data-theme] .fc .fc-button-primary,
+body[data-theme] .fc .btn-primary {
+    background: var(--fc-button-bg-color) !important;
+    background-color: var(--fc-button-bg-color) !important;
+    border-color: var(--fc-button-border-color) !important;
+    color: var(--fc-button-text-color) !important;
+    font-weight: 600;
+    transition: background-color .15s ease, transform .1s ease, box-shadow .15s ease;
+}
+
+body[data-theme] .fc .fc-button-primary:hover,
+body[data-theme] .fc .btn-primary:hover {
+    background: var(--fc-button-hover-bg-color) !important;
+    background-color: var(--fc-button-hover-bg-color) !important;
+    border-color: var(--fc-button-hover-border-color) !important;
+}
+
+body[data-theme] .fc .fc-button-primary:not(:disabled).fc-button-active,
+body[data-theme] .fc .fc-button-primary:not(:disabled):active,
+body[data-theme] .fc .btn-primary.active,
+body[data-theme] .fc .btn-primary:active {
+    background: var(--fc-button-active-bg-color) !important;
+    background-color: var(--fc-button-active-bg-color) !important;
+    border-color: var(--fc-button-active-border-color) !important;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.25) !important;
+}
+
+body[data-theme] .fc .fc-exportCsvBtn-button {
+    background: var(--app-report-btn-bg) !important;
+    border-color: var(--app-report-btn-bg) !important;
+    margin-left: 0.65rem;
+}
+
+body[data-theme] .fc .fc-exportCsvBtn-button:hover {
+    background: var(--app-report-btn-hover) !important;
+    border-color: var(--app-report-btn-hover) !important;
+}
+
+/* Siatka kalendarza */
+body[data-theme] .fc .fc-scrollgrid,
+body[data-theme] .fc-theme-bootstrap5 .fc-scrollgrid,
+body[data-theme] .fc-theme-standard .fc-scrollgrid {
+    background-color: var(--app-cal-grid-bg);
+    border: 1px solid var(--app-cal-slot-border) !important;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+body[data-theme] .fc td,
+body[data-theme] .fc th,
+body[data-theme] .fc-theme-bootstrap5 td,
+body[data-theme] .fc-theme-bootstrap5 th,
+body[data-theme] .fc .table-bordered > :not(caption) > * > * {
+    border-color: var(--app-cal-slot-border) !important;
+}
+
+body[data-theme] .fc .fc-timegrid-slot-minor {
+    border-top-color: var(--app-cal-slot-minor-border) !important;
+    border-top-style: dotted;
+}
+
+/* Nagłówki dni */
+body[data-theme] .fc .fc-col-header-cell {
+    background-color: var(--app-cal-header-bg);
+    padding: 8px 4px;
+    vertical-align: middle;
+}
+
+body[data-theme] .fc .fc-col-header-cell-cushion,
+body[data-theme] .fc .fc-col-header-cell a {
+    color: var(--app-cal-header-text) !important;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+body[data-theme] .fc .fc-col-header-cell.fc-day-today {
+    background-color: var(--app-cal-today-header-bg);
+    box-shadow: inset 0 -3px 0 var(--app-accent);
+}
+
+body[data-theme] .fc .fc-col-header-cell.fc-day-today .fc-col-header-cell-cushion,
+body[data-theme] .fc .fc-col-header-cell.fc-day-today a {
+    color: var(--app-accent) !important;
+}
+
+/* Kolumna godzin (oś Y) */
+body[data-theme] .fc .fc-timegrid-axis,
+body[data-theme] .fc .fc-timegrid-slot-label {
+    background-color: var(--app-cal-axis-bg);
+    color: var(--app-text-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+body[data-theme] .fc .fc-timegrid-axis-cushion,
+body[data-theme] .fc .fc-timegrid-slot-label-cushion {
+    color: var(--app-text-muted);
+}
+
+/* Bieżący dzień */
+body[data-theme] .fc .fc-day-today {
+    background-color: var(--app-cal-today-bg) !important;
+}
+
+/* Wydarzenia (wpisy czasu pracy) */
+body[data-theme] .fc .fc-timegrid-event,
+body[data-theme] .fc .fc-daygrid-event {
+    background: var(--app-cal-event-bg) !important;
+    border: 1px solid var(--app-cal-event-border) !important;
+    border-left: 4px solid var(--app-cal-event-accent) !important;
+    border-radius: 7px !important;
+    box-shadow: var(--app-cal-event-shadow);
+    color: var(--fc-event-text-color) !important;
+    transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+}
+
+body[data-theme] .fc .fc-timegrid-event:hover,
+body[data-theme] .fc .fc-daygrid-event:hover {
+    background: var(--app-cal-event-hover-bg) !important;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.22);
+    z-index: 5;
+}
+
+body[data-theme] .fc .fc-event.fc-event-context-active {
+    background: var(--app-cal-event-selected-bg) !important;
+    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--app-accent) !important;
+}
+
+body[data-theme] .fc .fc-event .fc-event-main {
+    color: #ffffff;
+}
+
+/* Widok listy (listMonth) */
+body[data-theme] .fc .fc-list {
+    border-color: var(--app-cal-slot-border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+body[data-theme] .fc .fc-list-day-cushion {
+    background-color: var(--app-cal-list-header-bg) !important;
+}
+
+body[data-theme] .fc .fc-list-day-text,
+body[data-theme] .fc .fc-list-day-side-text {
+    color: var(--app-cal-header-text) !important;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+body[data-theme] .fc .fc-list-event td {
+    border-color: var(--app-cal-slot-border) !important;
+}
+
+body[data-theme] .fc .fc-list-event:hover .fc-list-event-title,
+body[data-theme] .fc .fc-list-event:hover .fc-list-event-time,
+body[data-theme] .fc .fc-list-event:hover .fc-list-event-graphic {
+    color: var(--app-cal-list-hover-text) !important;
+}
+
+body[data-theme] .fc .fc-list-empty {
+    background-color: var(--app-cal-grid-bg);
+    color: var(--app-text-muted);
+}
+
+/* Kalendarz urlopów (ustawienia) */
+body[data-theme] .fc-selected-day {
+    box-shadow: inset 0 0 0 3px var(--app-accent) !important;
+}
+
+body[data-theme] #vacationCalendar .fc-daygrid-day-number {
+    color: var(--app-text-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Menu kontekstowe wydarzenia */
+body[data-theme] #event-context-menu .dropdown-item {
+    padding: 8px 12px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+body[data-theme] #event-context-menu .dropdown-item i {
+    color: var(--app-accent);
+    width: 16px;
+    text-align: center;
+}
+
+body[data-theme] #event-context-menu .dropdown-item[data-action="delete"] i {
+    color: #ef4444;
+}
+
+/* --------------------------------------------------------------------------
+   5. Menu ustawień, tabele, DataTables i widok Analizy
+   -------------------------------------------------------------------------- */
+
+body[data-theme] .settings-menu-section.active,
+body[data-theme] .settings-menu-item.active {
+    background-color: var(--app-accent) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+body[data-theme] .settings-menu-section:hover:not(.active),
+body[data-theme] .settings-menu-item:hover:not(.active) {
+    background-color: var(--app-accent-soft);
+    color: var(--app-accent);
+}
+
+/* Tabele i DataTables */
+body[data-theme] .table {
+    --bs-table-bg: var(--app-surface);
+    --bs-table-color: var(--app-text-primary);
+    --bs-table-border-color: var(--app-border-color);
+    --bs-table-striped-bg: var(--app-table-stripe-bg);
+    --bs-table-striped-color: var(--app-text-primary);
+    --bs-table-hover-bg: var(--app-table-hover-bg);
+    --bs-table-hover-color: var(--app-text-primary);
+    color: var(--app-text-primary);
+}
+
+body[data-theme] .table thead th {
+    background-color: var(--app-surface-subtle);
+    color: var(--app-text-heading);
+    border-bottom-color: var(--app-border-color);
+}
+
+body[data-theme] .page-link {
+    background-color: var(--app-surface);
+    border-color: var(--app-border-color);
+    color: var(--app-text-primary);
+}
+
+body[data-theme] .page-link:hover {
+    background-color: var(--app-accent-soft);
+    border-color: var(--app-accent);
+    color: var(--app-accent);
+}
+
+body[data-theme] .page-item.active .page-link {
+    background-color: var(--app-accent) !important;
+    border-color: var(--app-accent) !important;
+    color: #ffffff !important;
+}
+
+body[data-theme] .page-item.disabled .page-link {
+    background-color: var(--app-surface-subtle);
+    border-color: var(--app-border-color);
+    color: var(--app-text-muted);
+}
+
+/* Widok Analizy */
+body[data-theme] #listTable thead th.sorting_asc::after,
+body[data-theme] #listTable thead th.sorting_desc::after,
+body[data-theme] #listTable thead th.sorting_asc,
+body[data-theme] #listTable thead th.sorting_desc {
+    color: var(--app-accent);
+}
+
+body[data-theme] #listTable th:last-child,
+body[data-theme] #listTable td:last-child {
+    background: var(--app-surface);
+}
+
+body[data-theme] #listTable tbody tr:nth-child(odd) td:last-child {
+    background: var(--app-table-stripe-bg);
+}
+
+body[data-theme] #listTable tbody tr:hover td:last-child {
+    background: var(--app-table-hover-bg);
+}
+
+body[data-theme] #statsHeader {
+    background: var(--app-nav-bg) !important;
+    border-bottom: 0;
+}
+
+body[data-theme] #statsHeader .card-title {
+    color: #ffffff !important;
+}
+
+body[data-theme] fieldset.border {
+    border-color: var(--app-border-color) !important;
+}

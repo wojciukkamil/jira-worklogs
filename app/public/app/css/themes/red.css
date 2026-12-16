@@ -1,0 +1,95 @@
+/* --- MOTYW CZERWONY (Karmazyn) --- */
+[data-theme="red"] {
+    --app-canvas-bg: #faf1f2;
+    --app-surface: #ffffff;
+    --app-surface-subtle: #fff7f8;
+    --app-elevated-bg: #ffffff;
+    --app-border-color: #efd2d6;
+    --app-border-subtle: #f7e4e7;
+
+    --app-text-primary: #33181e;
+    --app-text-heading: #6e1423;
+    --app-text-secondary: #694149;
+    --app-text-muted: #8a636b;
+
+    --app-accent: #d62839;
+    --app-accent-hover: #b51d2c;
+    --app-accent-active: #8f1421;
+    --app-accent-soft: #fdebed;
+    --app-accent-soft-hover: #fad5da;
+    --app-accent-ring: rgba(214, 40, 57, 0.26);
+
+    --app-nav-bg: linear-gradient(135deg, #881337 0%, #c81e32 55%, #e11d48 100%);
+    --app-nav-border: rgba(255, 255, 255, 0.2);
+    --app-nav-shadow: 0 4px 18px rgba(200, 30, 50, 0.28);
+
+    --app-card-accent: #d62839;
+    --app-card-shadow: 0 5px 18px rgba(110, 20, 35, 0.08);
+
+    /* Kalendarz czasu pracy (Czerwony) */
+    --app-cal-grid-bg: #ffffff;
+    --app-cal-axis-bg: #fff7f8;
+    --app-cal-header-bg: #fcecef;
+    --app-cal-header-text: #7f1d1d;
+    --app-cal-today-header-bg: #f8d4da;
+    --app-cal-today-bg: rgba(214, 40, 57, 0.09);
+    --app-cal-slot-border: #edd3d7;
+    --app-cal-slot-minor-border: #f8eaec;
+    --app-cal-summary-time: #b91c1c;
+
+    --app-cal-event-bg: linear-gradient(135deg, #e11d48 0%, #b91c1c 100%);
+    --app-cal-event-hover-bg: linear-gradient(135deg, #f43f5e 0%, #dc2626 100%);
+    --app-cal-event-border: #991b1b;
+    --app-cal-event-accent: #fecdd3;
+    --app-cal-event-selected-bg: linear-gradient(135deg, #f97316 0%, #dc2626 100%);
+    --app-cal-event-shadow: 0 2px 7px rgba(200, 30, 50, 0.26);
+    --app-cal-pill-bg: #fff1f2;
+    --app-cal-pill-text: #9f1239;
+
+    /* Weekendy w chłodnym odcieniu i święta w ciepłym bursztynie, by nie zlewały się z czerwonymi wpisami */
+    --app-cal-weekend-bg: #f1edf2;
+    --app-cal-holiday-bg: #fde3b4;
+    --app-cal-holiday-text: #92400e;
+    --app-cal-vacation-bg: #d1e7dd;
+    --app-cal-vacation-text: #0f5132;
+
+    --app-cal-list-header-bg: #fcecef;
+    --app-cal-list-event-text: #ffffff;
+    --app-cal-list-dot: #ffffff;
+    --app-cal-list-hover-bg: #fadadd;
+    --app-cal-list-hover-text: #6e1423;
+
+    --app-summary-ok-bg: #eafaf1;
+    --app-summary-ok-border: #16a34a;
+    --app-summary-ok-text: #166534;
+    --app-summary-bad-bg: #fff1f2;
+    --app-summary-bad-border: #be123c;
+    --app-summary-bad-text: #9f1239;
+
+    --app-report-btn-bg: #881337;
+    --app-report-btn-hover: #640d28;
+
+    --app-input-bg: #ffffff;
+    --app-input-readonly-bg: #fdf2f3;
+    --app-table-stripe-bg: #fff7f8;
+    --app-table-hover-bg: #fcecef;
+
+    --fc-page-bg-color: var(--app-cal-grid-bg);
+    --fc-neutral-bg-color: var(--app-cal-header-bg);
+    --fc-neutral-text-color: var(--app-text-secondary);
+    --fc-border-color: var(--app-cal-slot-border);
+    --fc-button-text-color: #ffffff;
+    --fc-button-bg-color: var(--app-accent);
+    --fc-button-border-color: var(--app-accent);
+    --fc-button-hover-bg-color: var(--app-accent-hover);
+    --fc-button-hover-border-color: var(--app-accent-hover);
+    --fc-button-active-bg-color: var(--app-accent-active);
+    --fc-button-active-border-color: var(--app-accent-active);
+    --fc-event-bg-color: #d62839;
+    --fc-event-border-color: var(--app-cal-event-border);
+    --fc-event-text-color: #ffffff;
+    --fc-today-bg-color: var(--app-cal-today-bg);
+    --fc-highlight-color: rgba(214, 40, 57, 0.18);
+    --fc-now-indicator-color: #f59e0b;
+    --fc-list-event-hover-bg-color: var(--app-cal-list-hover-bg);
+}

@@ -1,0 +1,146 @@
+/* --- MOTYW CIEMNY (Midnight Slate) --- */
+[data-theme="dark"] {
+    --app-canvas-bg: #0c1220;
+    --app-surface: #141d2f;
+    --app-surface-subtle: #1a253b;
+    --app-elevated-bg: #1c2841;
+    --app-border-color: #273652;
+    --app-border-subtle: #1e2b44;
+
+    --app-text-primary: #e5edf8;
+    --app-text-heading: #f8fafc;
+    --app-text-secondary: #b7c6dc;
+    --app-text-muted: #8ea1bd;
+
+    --app-accent: #3b82f6;
+    --app-accent-hover: #60a5fa;
+    --app-accent-active: #2563eb;
+    --app-accent-soft: rgba(59, 130, 246, 0.16);
+    --app-accent-soft-hover: rgba(59, 130, 246, 0.26);
+    --app-accent-ring: rgba(96, 165, 250, 0.35);
+
+    --app-nav-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #172554 100%);
+    --app-nav-border: rgba(96, 165, 250, 0.32);
+    --app-nav-shadow: 0 6px 24px rgba(0, 0, 0, 0.48);
+
+    --app-card-accent: #3b82f6;
+    --app-card-shadow: 0 8px 26px rgba(0, 0, 0, 0.38);
+
+    /* Kalendarz czasu pracy (Dark) */
+    --app-cal-grid-bg: #11192a;
+    --app-cal-axis-bg: #151f33;
+    --app-cal-header-bg: #19243a;
+    --app-cal-header-text: #e2e8f0;
+    --app-cal-today-header-bg: #1f3354;
+    --app-cal-today-bg: rgba(59, 130, 246, 0.14);
+    --app-cal-slot-border: #25334d;
+    --app-cal-slot-minor-border: #1b263c;
+    --app-cal-summary-time: #4ade80;
+
+    --app-cal-event-bg: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    --app-cal-event-hover-bg: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    --app-cal-event-border: #1e40af;
+    --app-cal-event-accent: #93c5fd;
+    --app-cal-event-selected-bg: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    --app-cal-event-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+    --app-cal-pill-bg: #0f172a;
+    --app-cal-pill-text: #93c5fd;
+
+    --app-cal-weekend-bg: rgba(244, 63, 94, 0.09);
+    --app-cal-holiday-bg: rgba(239, 68, 68, 0.24);
+    --app-cal-holiday-text: #fca5a5;
+    --app-cal-vacation-bg: rgba(34, 197, 94, 0.20);
+    --app-cal-vacation-text: #86efac;
+
+    --app-cal-list-header-bg: #19243a;
+    --app-cal-list-event-text: #f8fafc;
+    --app-cal-list-dot: #93c5fd;
+    --app-cal-list-hover-bg: #223250;
+    --app-cal-list-hover-text: #ffffff;
+
+    --app-summary-ok-bg: rgba(22, 163, 74, 0.18);
+    --app-summary-ok-border: #22c55e;
+    --app-summary-ok-text: #86efac;
+    --app-summary-bad-bg: rgba(239, 68, 68, 0.18);
+    --app-summary-bad-border: #ef4444;
+    --app-summary-bad-text: #fca5a5;
+
+    --app-report-btn-bg: #0284c7;
+    --app-report-btn-hover: #0369a1;
+
+    --app-input-bg: #0f172a;
+    --app-input-readonly-bg: #19243a;
+    --app-table-stripe-bg: #172236;
+    --app-table-hover-bg: #1f2d47;
+
+    --fc-page-bg-color: var(--app-cal-grid-bg);
+    --fc-neutral-bg-color: var(--app-cal-header-bg);
+    --fc-neutral-text-color: var(--app-text-secondary);
+    --fc-border-color: var(--app-cal-slot-border);
+    --fc-button-text-color: #f8fafc;
+    --fc-button-bg-color: #2563eb;
+    --fc-button-border-color: #2563eb;
+    --fc-button-hover-bg-color: #3b82f6;
+    --fc-button-hover-border-color: #3b82f6;
+    --fc-button-active-bg-color: #1d4ed8;
+    --fc-button-active-border-color: #60a5fa;
+    --fc-event-bg-color: #2563eb;
+    --fc-event-border-color: var(--app-cal-event-border);
+    --fc-event-text-color: #f8fafc;
+    --fc-today-bg-color: var(--app-cal-today-bg);
+    --fc-highlight-color: rgba(59, 130, 246, 0.25);
+    --fc-now-indicator-color: #f87171;
+    --fc-list-event-hover-bg-color: var(--app-cal-list-hover-bg);
+}
+
+/* Dopracowanie specyficznych detali dla motywu ciemnego */
+[data-theme="dark"] .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+[data-theme="dark"] .swal-modal {
+    background-color: var(--app-elevated-bg);
+    border: 1px solid var(--app-border-color);
+}
+
+[data-theme="dark"] .swal-title {
+    color: var(--app-text-heading);
+}
+
+[data-theme="dark"] .swal-text {
+    color: var(--app-text-secondary);
+}
+
+[data-theme="dark"] .swal-footer {
+    background-color: var(--app-surface-subtle);
+    border-top: 1px solid var(--app-border-color);
+}
+
+[data-theme="dark"] .dropdown-user .user-box .u-text h4,
+[data-theme="dark"] .dropdown-user .user-box .u-text b {
+    color: var(--app-text-heading);
+}
+
+[data-theme="dark"] .select2-container--bootstrap-5 .select2-selection--single .select2-selection__placeholder {
+    color: var(--app-text-muted);
+}
+
+[data-theme="dark"] .comment-template-menu .dropdown-item.text-danger:hover {
+    background: rgba(239, 68, 68, 0.18);
+}
+
+[data-theme="dark"] .fc .fc-popover {
+    background-color: var(--app-elevated-bg);
+    border-color: var(--app-border-color);
+    color: var(--app-text-primary);
+}
+
+[data-theme="dark"] .fc .fc-popover-header {
+    background-color: var(--app-cal-header-bg);
+    color: var(--app-cal-header-text);
+}
+
+[data-theme="dark"] .holiday-art-card {
+    background: rgba(15, 23, 42, 0.62);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
