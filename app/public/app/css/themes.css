@@ -3074,6 +3074,10 @@ body[data-theme="jira"] .alert:not([data-notify="container"]) {
     color: #172b4d;
 }
 
+body[data-theme="jira"] .alert-dismissible:not([data-notify="container"]) {
+    padding-right: 44px;
+}
+
 body[data-theme="jira"] .alert-info:not([data-notify="container"]) {
     background-color: #e9f2ff;
     border-left-color: #0c66e4;
@@ -3105,7 +3109,7 @@ body[data-theme="jira"] [data-notify="container"].alert {
     border-left: 4px solid #0c66e4 !important;
     border-radius: 3px !important;
     box-shadow: 0px 8px 12px rgba(9, 30, 66, 0.15), 0px 0px 1px rgba(9, 30, 66, 0.31) !important;
-    padding: 14px 36px 14px 44px !important;
+    padding: 14px 42px 14px 56px !important;
     min-width: 320px;
 }
 
@@ -3125,46 +3129,71 @@ body[data-theme="jira"] [data-notify="container"].alert-info {
     border-left-color: #0c66e4 !important;
 }
 
-body[data-theme="jira"] [data-notify="container"] [data-notify="icon"] {
+body[data-theme="jira"] [data-notify="container"] [data-notify="icon"]::before {
+    position: absolute;
     left: 14px;
-    top: 16px;
-    font-size: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    font-size: 14px;
+    border-radius: 50%;
+    text-align: center;
+    background: #e9f2ff;
     color: #0c66e4;
 }
 
-body[data-theme="jira"] [data-notify="container"].alert-success [data-notify="icon"] {
+body[data-theme="jira"] [data-notify="container"].alert-success [data-notify="icon"]::before {
+    background: #dcfff1;
     color: #1f845a;
 }
 
-body[data-theme="jira"] [data-notify="container"].alert-danger [data-notify="icon"] {
+body[data-theme="jira"] [data-notify="container"].alert-danger [data-notify="icon"]::before {
+    background: #ffeceb;
     color: #c9372c;
 }
 
-body[data-theme="jira"] [data-notify="container"].alert-warning [data-notify="icon"] {
-    color: #e2b203;
+body[data-theme="jira"] [data-notify="container"].alert-warning [data-notify="icon"]::before {
+    background: #fff7d6;
+    color: #cf9f02;
+}
+
+body[data-theme="jira"] [data-notify="container"].alert-info [data-notify="icon"]::before {
+    background: #e9f2ff;
+    color: #0c66e4;
 }
 
 body[data-theme="jira"] [data-notify="container"] [data-notify="title"] {
     color: #172b4d !important;
     font-weight: 600;
     font-size: 14px;
+    line-height: 20px;
     margin-bottom: 2px;
 }
 
 body[data-theme="jira"] [data-notify="container"] [data-notify="message"] {
+    display: block;
     color: #44546f !important;
     font-size: 13px;
+    line-height: 18px;
 }
 
 body[data-theme="jira"] [data-notify="container"] .close {
+    border: 0;
+    background: transparent;
+    padding: 0;
     color: #44546f !important;
     opacity: 0.75;
     top: 10px !important;
     right: 10px !important;
     width: 24px;
     height: 24px;
+    font-size: 18px;
+    line-height: 1;
     border-radius: 3px;
     text-shadow: none;
+    cursor: pointer;
 }
 
 body[data-theme="jira"] [data-notify="container"] .close:hover {
