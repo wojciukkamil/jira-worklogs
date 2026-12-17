@@ -26,15 +26,17 @@ RUN set -eux; \
 
 # Instalacja Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
-COPY ./app/composer.json ./app/composer.lock ./
-
-RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist;
+ENV COMPOSER_ALLOW_SUPERUSER=1
 
 WORKDIR /var/www/html
 
-# Kopiowanie plików aplikacji i instalacja zależności
-COPY . .
-# RUN composer install --no-scripts --optimize-autoloader
+# Instalacja zależności w obrazie (wypełnia także cache Composera dla uruchomienia w kontenerze)
+COPY ./app/composer.json ./app/composer.lock ./
+RUN composer install --no-scripts --no-autoloader --prefer-dist --no-interaction
+
+# Kopiowanie plików aplikacji i konfiguracji PHP
+COPY ./app/ .
+RUN composer dump-autoload --optimize --no-interaction
 COPY docker/php/php.ini /usr/local/etc/php/
 
 COPY docker/php/entrypoint.sh /usr/local/bin/entrypoint.sh
